@@ -26,12 +26,16 @@ $ow_inputs = array(
 				</div>
 
 				<h1 class="an d2">
-					AI-Augmented QA Testing Services Company
+					Best AI Software Testing Company
 				</h1>
 				<p class="hero-sub an d3">
-					AI-augmented QA and AI engineering under one accountable team. From legacy core
-					systems and global mobile estates to autonomous AI agents and production LLM models —
-					validated end to end.
+					AI-augmented QA testing services, with a named engineer signing off every release.
+				</p>
+				<p class="hero-sub an d3">
+					Optimworks is an AI software testing company based in Hyderabad. We bring QA testing
+					services, test automation services, and LLM testing together in one accountable team.
+					AI makes the work faster. An experienced engineer still owns the risk and signs the
+					release.
 				</p>
 				<div class="hero-ctas an d4">
 					<a href="<?php echo esc_url( home_url( '/contact' ) ); ?>" class="btn btn-brand">

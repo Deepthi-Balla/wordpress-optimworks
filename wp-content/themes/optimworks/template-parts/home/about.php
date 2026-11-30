@@ -10,23 +10,17 @@ $ow_office = get_template_directory_uri() . '/assets/images/office.jpg';
 	<div class="wrap about">
 		<div class="reveal">
 			<span class="eyebrow">Who we are</span>
-			<h2 style="margin-bottom: 18px">Quality engineering, accountable end to end.</h2>
+			<h2 style="margin-bottom: 18px">About Optimworks: Quality Engineering, Accountable End to End</h2>
 			<p class="lede">
-				Most engineering teams are already experimenting with AI in their testing. Far fewer
-				have made it a production practice they can sign off. That gap is what Optimworks exists
-				to close.
-			</p>
-			<p class="lede">
-				One accountable partner across your core platforms, your data pipelines and the AI
-				features you&rsquo;re putting in front of customers — Innovative, Optimized &amp;
-				Reliable.
+				Quality engineering, accountable end to end. For seven years, we have helped engineering
+				teams move from AI experiments to AI testing practices they can sign off on. We are one
+				partner across your core platforms, data pipelines, and customer-facing AI features. Our
+				headquarters is at Capital Park, Madhapur, Hyderabad.
 			</p>
 			<div class="principle">
 				<p>
-					<strong>AI accelerates the work. It doesn&rsquo;t own the risk.</strong> Test design,
-					coverage and repetitive execution move faster with AI. The judgment calls that decide
-					whether a release is actually safe still sit with an experienced engineer you can hold
-					accountable for them.
+					<strong>Innovative, Optimized and Reliable (IOR)</strong> — IOR stands for what we aim
+					to be.
 				</p>
 			</div>
 			<a href="<?php echo esc_url( home_url( '/about' ) ); ?>" class="learn">
@@ -57,14 +51,14 @@ $ow_office = get_template_directory_uri() . '/assets/images/office.jpg';
 					<span class="iorL">I</span>
 					<div>
 						<b>Innovative</b>
-						<p>AI-native services and deterministic tools, not table-stakes messaging.</p>
+						<p>AI-native services and deterministic tools.</p>
 					</div>
 				</div>
 				<div class="ior-pill">
 					<span class="iorL">O</span>
 					<div>
 						<b>Optimized</b>
-						<p>Risk-based coverage so effort lands where defects actually escape.</p>
+						<p>Risk-based coverage that lands where defects actually escape.</p>
 					</div>
 				</div>
 				<div class="ior-pill">
@@ -72,7 +66,7 @@ $ow_office = get_template_directory_uri() . '/assets/images/office.jpg';
 					<div>
 						<b>Reliable</b>
 						<p>
-							Experienced engineer sign-off behind every release — not just a green pass rate.
+							Engineer sign-off behind every release, not just a green pass rate.
 						</p>
 					</div>
 				</div>

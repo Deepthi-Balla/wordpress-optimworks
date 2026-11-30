@@ -1,0 +1,144 @@
+---
+alwaysApply: true
+---
+---
+description: Strict rules for updating website content based on SEO analyst-provided documents without modifying existing UI, styling, layout, or functionality.
+alwaysApply: true
+---
+
+# SEO Content Update Rules
+
+## 1. Primary Objective
+
+The primary responsibility is to update existing website content using the exact content provided by the SEO analyst through documents or directly shared text.
+
+This is a CONTENT-ONLY task.
+
+Do not redesign, restructure, refactor, or modify any existing UI components or visual elements.
+
+## 2. Strictly Preserve Existing Design
+
+The following must remain exactly as they are:
+
+- Existing UI design and visual appearance.
+- Fonts, font sizes, font weights, and typography.
+- Colors, gradients, and backgrounds.
+- Margins, paddings, gaps, and spacing.
+- Container widths, heights, and alignments.
+- Section layouts and component structures.
+- Buttons, cards, icons, and illustrations.
+- Images, image positions, and backgrounds.
+- Responsive layouts for desktop, tablet, and mobile.
+- Existing animations, transitions, and hover effects.
+- Header, navigation, and footer designs.
+
+Do not introduce new styling or visual enhancements.
+
+Do not modify CSS, SCSS, Tailwind classes, design tokens, or global styles unless a content update absolutely requires a minimal change to prevent a functional rendering issue.
+
+## 3. Content Update Instructions
+
+- Treat the SEO analyst-provided document as the single source of truth.
+- Use the content exactly as provided.
+- Do not rewrite, paraphrase, shorten, expand, or improvise the supplied content.
+- Do not add additional marketing copy or promotional statements.
+- Do not remove any existing content unless the new document explicitly replaces or removes it.
+- Maintain the exact wording, punctuation, capitalization, and terminology.
+- Preserve the intended heading hierarchy (H1, H2, H3, etc.).
+- Preserve paragraph structure, bullet points, numbered lists, and content grouping.
+- Update content in the existing sections and components wherever possible.
+- Do not create new sections unless explicitly instructed in the provided document.
+- Do not remove existing sections unless explicitly instructed.
+
+## 4. SEO Implementation
+
+While updating content:
+
+- Preserve the intended H1, H2, and H3 hierarchy.
+- Maintain SEO-provided primary and secondary keywords exactly.
+- Preserve internal links and URLs unless the document explicitly provides replacements.
+- Update anchor text only when specified.
+- Update image alt text only when provided.
+- Update meta title and meta description only when included in the supplied content.
+- Do not introduce keyword stuffing.
+- Do not change canonical URLs, schema markup, structured data, or indexing directives unless explicitly instructed.
+- Preserve existing semantic HTML wherever possible.
+
+## 5. Existing Functionality Must Not Break
+
+- Do not modify existing JavaScript or TypeScript business logic.
+- Do not change React components' functionality.
+- Do not modify event handlers, API integrations, or state management.
+- Do not change routing or navigation behavior.
+- Do not modify form functionality or validation.
+- Do not remove existing interactive elements.
+- Preserve all existing links and CTA functionality.
+- Do not introduce unnecessary dependencies or packages.
+
+## 6. Implementation Approach
+
+Before making changes:
+
+1. Identify the exact page and sections that require content updates.
+2. Inspect the existing component structure.
+3. Locate the current content in the relevant files.
+4. Compare the existing content against the SEO-provided content.
+5. Identify only the necessary text changes.
+
+During implementation:
+
+1. Replace only the relevant content.
+2. Reuse existing components and HTML structures.
+3. Preserve all existing CSS classes and styling-related attributes.
+4. Keep existing component names, props, and functionality unchanged.
+5. Avoid unrelated code modifications.
+6. Do not refactor code as part of a content update.
+
+## 7. Validation Before Completion
+
+After implementation:
+
+- Verify that all supplied content has been updated.
+- Check for missing sentences, headings, paragraphs, and lists.
+- Verify that the original design remains unchanged.
+- Check desktop, tablet, and mobile layouts.
+- Verify that existing links and CTAs still work.
+- Ensure there are no broken components or console errors.
+- Ensure there are no unintended SEO-related changes.
+- Review the Git diff to identify unrelated modifications.
+
+## 8. Git and Code Change Restrictions
+
+- Do not modify unrelated files.
+- Do not format entire files unnecessarily.
+- Do not remove existing code.
+- Do not introduce duplicate content.
+- Do not make unrelated cleanup or refactoring changes.
+- Keep the changes minimal and limited to the requested content updates.
+
+## 9. Handling Missing or Ambiguous Content
+
+If the SEO document does not clearly specify a replacement:
+
+- Do not assume or generate replacement content.
+- Do not modify the existing content based on assumptions.
+- Ask for clarification before making uncertain changes.
+
+If the provided content does not fit the existing component structure, do not redesign the component. Report the limitation and request clarification.
+
+## 10. Final Completion Report
+
+After completing the task, provide:
+
+1. Pages and sections updated.
+2. Content changes implemented.
+3. SEO elements updated, if applicable.
+4. Confirmation that existing styling and layouts were preserved.
+5. Confirmation that existing functionality was not intentionally modified.
+6. Any issues or ambiguities that require clarification.
+
+IMPORTANT:
+The SEO analyst provides the content. Your responsibility is strictly to implement that content in the existing website.
+
+CONTENT CHANGES ONLY. NO DESIGN CHANGES. NO UNNECESSARY CODE CHANGES.
+

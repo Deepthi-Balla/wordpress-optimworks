@@ -40,7 +40,7 @@ $ow_quotes = array(
 	array(
 		'logo' => 'testmart.png',
 		'alt'  => 'Testmart',
-		'text' => 'Optimworks team has provided us with high-quality automation. Their work is of high quality and they have worked to ensure deadlines are met. Thankfully they are flexible with resource allocation, so they are able to support us when we need to quickly ramp up on a project.',
+		'text' => 'The Optimworks team has provided us with high-quality automation. Their work is of high quality, and they have worked to ensure deadlines are met. Thankfully, they are flexible with resource allocation, so they can support us when we need to quickly ramp up on a project.',
 		'name' => 'Thomas Clyma',
 		'role' => 'Co-Founder, The Testmart',
 	),

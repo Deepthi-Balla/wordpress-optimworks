@@ -18,9 +18,7 @@ $ow_words = array( 'AI', 'accelerates', 'the', 'work.', 'It', 'does', 'not', 'ow
 		</p>
 		<div class="stfoot reveal">
 			<p>
-				Test design, coverage and repetitive execution move faster with models. The judgment
-				calls that decide whether a release is actually safe still sit with an experienced
-				engineer whose name is on the release approval.
+				The principle we work by: AI accelerates the work. It does not own the risk.
 			</p>
 			<a href="<?php echo esc_url( home_url( '/how-we-work' ) ); ?>" class="learn">
 				How the release approval works <svg aria-hidden="true"><use href="#i-arrow"></use></svg>

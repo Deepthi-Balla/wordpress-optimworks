@@ -8,17 +8,19 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 	<div class="wrap">
 		<div class="qj-head">
 			<div class="reveal">
-				<span class="eyebrow">AI in the quality loop</span>
+				<span class="eyebrow">How AI software testing works</span>
 				<h2 class="qj-title">
-					Models accelerate.
+					Models Accelerate,
 					<br />
-					<em>A person still signs.</em>
+					<em>a Person Signs</em>
 				</h2>
 			</div>
 			<div class="qj-aside reveal">
 				<p>
-					Six phases from raw requirement to signed release. Generation is machine work.
-					Judgement, escalation and the signature stay with a named engineer.
+					Most teams already use AI somewhere in testing. Few have made it a practice they can
+					stand behind. Our IOR-QA approach closes that gap. It splits the work into six clear
+					phases, from raw requirements to signed release. Machines handle generation. People
+					handle judgement and the final signature.
 				</p>
 				<div class="qj-key">
 					<span class="qj-k qj-tool"><i></i>AI tool</span>
@@ -57,8 +59,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 							<path d="M9 21h6M12 17v4" />
 						</svg>
 					</div>
-					<h3>Understand</h3>
-					<p>Requirements, tickets and existing suites are parsed into a risk model of the release.</p>
+					<h3>Understand: Turn Requirements into a Risk Map</h3>
+					<p>We read your requirements, tickets, and existing suites and turn them into a risk map of the release.</p>
 					<span class="qj-out"><i></i>Risk map</span>
 				</li>
 				<li class="qj-phase qj-tool" data-phase="1">
@@ -74,8 +76,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 							<circle cx="15" cy="16" r="1.2" />
 						</svg>
 					</div>
-					<h3>Generate</h3>
-					<p>Candidate cases, data sets and edge conditions are drafted against that risk model.</p>
+					<h3>Generate: Draft Test Cases with TestsBuddi</h3>
+					<p>Candidate test cases, data sets, and edge conditions are drafted against that risk map.</p>
 					<span class="qj-out"><i></i>Draft suite</span>
 				</li>
 				<li class="qj-phase qj-human" data-phase="2">
@@ -89,8 +91,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 							<path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
 						</svg>
 					</div>
-					<h3>Review</h3>
-					<p>An engineer keeps what holds, rewrites what is thin and deletes what is noise.</p>
+					<h3>Review: Engineers Approve the Suite</h3>
+					<p>An engineer keeps what holds, rewrites what is thin, and deletes the noise.</p>
 					<span class="qj-out"><i></i>Approved suite</span>
 				</li>
 				<li class="qj-phase qj-tool" data-phase="3">
@@ -104,8 +106,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 							<path d="M12 4v2.4M12 17.6V20M4 12h2.4M17.6 12H20M6.3 6.3l1.7 1.7M16 16l1.7 1.7M17.7 6.3L16 8M8 16l-1.7 1.7" />
 						</svg>
 					</div>
-					<h3>Automate</h3>
-					<p>Approved cases become maintainable code in your framework, not a throwaway script pile.</p>
+					<h3>Automate: Build Maintainable Tests with the TestRo</h3>
+					<p>Approved cases become maintainable code in your own framework, not a pile of throwaway scripts.</p>
 					<span class="qj-out"><i></i>Committed tests</span>
 				</li>
 				<li class="qj-phase qj-ci" data-phase="4">
@@ -120,8 +122,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 							<path d="M7 8l2 2-2 2M11 12h4" />
 						</svg>
 					</div>
-					<h3>Run</h3>
-					<p>Suites execute on every merge inside your CI, with triage that separates defect from flake.</p>
+					<h3>Run: Triage Results in Your CI</h3>
+					<p>Suites run on every merge inside your CI. Triage separates real defects from flaky tests.</p>
 					<span class="qj-out"><i></i>Triaged results</span>
 				</li>
 				<li class="qj-phase qj-human" data-phase="5">
@@ -135,8 +137,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 							<path d="M9 12l2 2 4-4" />
 						</svg>
 					</div>
-					<h3>Sign</h3>
-					<p>A named engineer puts their name on the release note. Accountability never goes to a model.</p>
+					<h3>Sign: A Named Engineer Approves the Release</h3>
+					<p>A named engineer puts their name on the release note.</p>
 					<span class="qj-out"><i></i>Release sign-off</span>
 				</li>
 			</ol>
@@ -151,8 +153,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 				<div>
 					<strong>Release signed by a named engineer</strong>
 					<p>
-						Every phase leaves an artefact you can audit — risk map, approved suite, committed
-						tests, triaged run, signature.
+						Every phase leaves something you can audit: a risk map, an approved suite, committed
+						tests, triaged results, and a signature. The principle we work by: AI accelerates the
+						work. It does not own the risk.
 					</p>
 				</div>
 				<a href="<?php echo esc_url( home_url( '/ai-managed-qa' ) ); ?>" class="learn">

@@ -11,16 +11,21 @@ $ow_lattice = get_template_directory_uri() . '/assets/textures/texture-lattice.j
 	<div class="wrap reveal">
 		<div class="finale">
 			<div>
-				<h2>See it work on your own codebase first.</h2>
+				<h2>Try It on Your Own Codebase First</h2>
 				<p>
-					Send us your toughest untested corner, your most brittle automation or your newest AI
-					feature. One week, one experienced engineer, real deliverables — no contract, no
+					Send us your toughest untested corner, your most brittle automation, or your newest AI
+					feature. One week, one experienced engineer, real deliverables. No contract, no
 					commitment.
 				</p>
 			</div>
-			<a href="<?php echo esc_url( home_url( '/contact#pilot' ) ); ?>" class="btn btn-brand">
-				Start Your Pilot Week <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
-			</a>
+			<div class="hero-ctas">
+				<a href="<?php echo esc_url( home_url( '/contact#pilot' ) ); ?>" class="btn btn-brand">
+					Try Our Free Pilot Week <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+				</a>
+				<a href="<?php echo esc_url( home_url( '/contact' ) ); ?>" class="btn btn-ghost">
+					Schedule an Enterprise Audit
+				</a>
+			</div>
 		</div>
 	</div>
 </section>

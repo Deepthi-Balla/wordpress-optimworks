@@ -781,7 +781,7 @@ function ow_render_service_buying_page( $p ) {
 					<div class="ow-engagement__cards">
 						<article class="ow-engagement-card">
 							<div class="ow-engagement-card__top">
-								<div class="ow-engagement-card__icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><circle cx="29" cy="35" r="23" stroke="currentColor" stroke-width="5"/><circle cx="29" cy="35" r="14" stroke="currentColor" stroke-width="5"/><circle cx="29" cy="35" r="5" fill="currentColor"/><path d="M29 35 54 10m-13 1 13-1-1 13" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+								<div class="ow-engagement-card__icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><circle cx="29" cy="35" r="23" stroke="currentColor" stroke-width="1.6"/><circle cx="29" cy="35" r="14" stroke="currentColor" stroke-width="1.6"/><circle cx="29" cy="35" r="5" fill="currentColor"/><path d="M29 35 54 10m-13 1 13-1-1 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 								<span class="ow-engagement-card__divider"></span>
 								<p class="ow-engagement-card__stage">ESTABLISH</p>
 							</div>
@@ -790,7 +790,7 @@ function ow_render_service_buying_page( $p ) {
 						</article>
 						<article class="ow-engagement-card">
 							<div class="ow-engagement-card__top">
-								<div class="ow-engagement-card__icon ow-engagement-card__icon--layers" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="m32 5 25 13-25 13L7 18 32 5Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="m8 31 24 13 24-13M8 43l24 13 24-13" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+								<div class="ow-engagement-card__icon ow-engagement-card__icon--layers" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="m32 5 25 13-25 13L7 18 32 5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8 31 24 13 24-13M8 43l24 13 24-13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 								<span class="ow-engagement-card__divider"></span>
 								<p class="ow-engagement-card__stage">BUILD</p>
 							</div>
@@ -799,7 +799,7 @@ function ow_render_service_buying_page( $p ) {
 						</article>
 						<article class="ow-engagement-card">
 							<div class="ow-engagement-card__top">
-								<div class="ow-engagement-card__icon ow-engagement-card__icon--gear" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M26 5h12l2 7a22 22 0 0 1 5 2l6-3 8 9-4 6a22 22 0 0 1 1 6l5 5-5 11-7-1a22 22 0 0 1-5 3l-2 8H25l-2-8a22 22 0 0 1-5-3l-7 1-5-11 5-5a22 22 0 0 1 1-6l-4-6 8-9 6 3a22 22 0 0 1 5-2l2-7Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="32" cy="32" r="9" stroke="currentColor" stroke-width="5"/></svg></div>
+								<div class="ow-engagement-card__icon ow-engagement-card__icon--gear" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M26 5h12l2 7a22 22 0 0 1 5 2l6-3 8 9-4 6a22 22 0 0 1 1 6l5 5-5 11-7-1a22 22 0 0 1-5 3l-2 8H25l-2-8a22 22 0 0 1-5-3l-7 1-5-11 5-5a22 22 0 0 1 1-6l-4-6 8-9 6 3a22 22 0 0 1 5-2l2-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="32" cy="32" r="9" stroke="currentColor" stroke-width="1.6"/></svg></div>
 								<span class="ow-engagement-card__divider"></span>
 								<p class="ow-engagement-card__stage">OPERATE</p>
 							</div>

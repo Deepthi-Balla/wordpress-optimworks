@@ -22,19 +22,19 @@ function ow_seo_data() {
 
 	$data = array(
 		'home' => array(
-			'h1'               => 'AI-Augmented QA Testing Services Company',
-			'meta_title'       => 'AI-Augmented QA Testing Services Company | Optimworks',
-			'meta_description' => 'AI-augmented QA testing services from Optimworks: AI test generation, automation and LLM validation, signed off by ISTQB engineers. Try a free pilot week.',
+			'h1'               => 'Best AI Software Testing Company',
+			'meta_title'       => 'Best AI Software Testing Company | QA Testing Services',
+			'meta_description' => 'Optimworks is an AI software testing company offering QA, test automation, and LLM testing, with every release signed off by an engineer. Try a free pilot.',
 			'keywords'         => array(
-				'AI-augmented software testing services for enterprises',
-				'AI test automation services company',
-				'LLM testing services for generative AI applications',
-				'AI agent testing and validation services',
-				'AI-generated code validation services',
-				'self-healing test automation services',
-				'human-in-the-loop AI QA testing',
-				'QA outsourcing company in Hyderabad',
-				'managed QA services with free pilot week',
+				'Best AI software testing company',
+				'QA testing services',
+				'software testing services',
+				'test automation services',
+				'LLM testing services',
+				'AI application testing',
+				'QA outsourcing company',
+				'API testing services',
+				'mobile app testing services',
 			),
 		),
 		'services' => array(

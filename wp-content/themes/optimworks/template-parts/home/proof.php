@@ -8,37 +8,36 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 	<div class="wrap">
 		<div class="sec-head reveal">
 			<span class="eyebrow">Proof in the work</span>
-			<h2>Real results. Anonymized by client request.</h2>
+			<h2>Real Results from Live QA Engagements</h2>
 			<p>
-				Numbers from live engagements — the actual output of QA that stays embedded, not
-				headcount that disappears when AI budgets shift.
+				These results are anonymized at client request.
 			</p>
 		</div>
 		<div class="proof-grid stag reveal">
 			<div class="proof-card">
 				<div class="proof-num">300+</div>
-				<div class="proof-label">Test cases automated, zero manual touchpoints</div>
+				<div class="proof-label">Tests Automated for a Fintech Team</div>
 				<p class="proof-desc">
-					A fintech team running full regression on every build in Selenium and Playwright —
-					inside a 6-week engagement that converted to a long-term embed.
+					A fintech team now runs full regression on every build in Selenium and Playwright. The
+					6-week engagement became a long-term embed.
 				</p>
 				<span class="proof-anon">Fintech &nbsp;·&nbsp; Active</span>
 			</div>
 			<div class="proof-card">
 				<div class="proof-num">2,000+</div>
-				<div class="proof-label">Test cases, regression cycle cut 3 weeks → 1</div>
+				<div class="proof-label">Regression Cut from 3 Weeks to 1 for a SaaS Platform</div>
 				<p class="proof-desc">
-					A SaaS platform with sprawling manual coverage. Full regression now runs in one week,
-					automated and repeatable on every sprint.
+					A SaaS platform with heavy manual coverage now runs 2,000+ automated test cases in one
+					week, every sprint.
 				</p>
 				<span class="proof-anon">SaaS &nbsp;·&nbsp; Completed</span>
 			</div>
 			<div class="proof-card">
 				<div class="proof-num">500+</div>
-				<div class="proof-label">Test cases across a 3-year sprint-embedded run</div>
+				<div class="proof-label">Tests Across a 3-Year Embedded Run</div>
 				<p class="proof-desc">
-					Selenium, Cucumber and Appium coverage built sprint by sprint. The team stayed through
-					three product pivots and the suite followed.
+					Selenium, Cucumber, and Appium coverage grew sprint by sprint. The suite followed the
+					team through three product pivots.
 				</p>
 				<span class="proof-anon">Product co &nbsp;·&nbsp; 3 years</span>
 			</div>

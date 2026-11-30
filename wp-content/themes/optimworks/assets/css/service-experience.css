@@ -211,7 +211,7 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
   width: 38px;
   height: 38px;
   margin-top: 0;
-  color: var(--ow-orange);
+  color: #111820;
 }
 .ow-problem__icon svg {
   display: block;
@@ -307,22 +307,23 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
 .ow-aitc-hero-eyebrow {
   margin: 0 0 14px;
   color: #f0520a;
-  font: 800 18px/1.2 'Inter', Arial, sans-serif;
-  letter-spacing: .08em;
+  font: 600 11px/1.7 'JetBrains Mono', monospace;
+  letter-spacing: .22em;
+  text-transform: uppercase;
 }
 .ow-aitc-hero-copy h1 {
   margin: 0 0 16px;
   color: #17232d;
-  font: 700 clamp(42px, 3.6vw, 70px)/1.06 'Sora', 'Inter', Arial, sans-serif;
-  letter-spacing: -.05em;
+  font: 700 clamp(38px, 4.2vw, 58px)/1.06 'Plus Jakarta Sans', Inter, sans-serif;
+  letter-spacing: -.03em;
 }
 .ow-aitc-hero-copy h1 span { color: #f15a00; }
 .ow-aitc-hero-description {
   max-width: 550px;
   margin: 0;
   color: #27333d;
-  font: 400 clamp(18px, 1.3vw, 24px)/1.48 'Inter', Arial, sans-serif;
-  letter-spacing: -.01em;
+  font: 400 19px/1.6 Inter, system-ui, sans-serif;
+  letter-spacing: normal;
 }
 .ow-aitc-hero-actions {
   display: flex;
@@ -335,22 +336,24 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
   min-height: 56px;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 0 20px;
-  border: 1px solid #f15a00;
-  border-radius: 8px;
-  font: 700 17px/1 'Inter', Arial, sans-serif;
+  gap: 9px;
+  padding: 16px 30px;
+  border: 0;
+  border-radius: 3px;
+  font: 600 15px/1 Inter, system-ui, sans-serif;
+  letter-spacing: .01em;
   text-decoration: none;
 }
 .ow-aitc-hero-button--primary {
   color: #fff;
-  background: linear-gradient(105deg, #e84b00 0%, #ff7900 100%);
+  background: linear-gradient(135deg, #F06A2E 0%, #F58A4A 48%, #F9A86C 100%);
 }
 .ow-aitc-hero-button--secondary {
-  color: #17232d;
-  background: rgba(251, 244, 242, .72);
+  color: var(--fg, #151515);
+  background: var(--card, #fff);
+  border: 1px solid var(--line-2, #e5e5e5);
 }
-.ow-aitc-hero-button span { font-size: 19px; line-height: 1; }
+.ow-aitc-hero-button span { font-size: 15px; line-height: 1; }
 .ow-aitc-hero-button:focus-visible {
   outline: 3px solid #17232d;
   outline-offset: 3px;
@@ -369,8 +372,8 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
   .ow-aitc-hero-copy {
     width: min(100%, 520px);
   }
-  .ow-aitc-hero-copy h1 { font-size: clamp(38px, 8.5vw, 50px); }
-  .ow-aitc-hero-description { font-size: 18px; }
+  .ow-aitc-hero-copy h1 { font-size: clamp(32px, 8vw, 42px); }
+  .ow-aitc-hero-description { font-size: 17px; }
   .ow-aitc-hero-actions { gap: 10px; }
   .ow-aitc-hero-button { min-height: 50px; padding: 0 14px; font-size: 15px; }
 }
@@ -683,7 +686,7 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
   justify-content: center;
   width: 39px;
   height: 39px;
-  color: var(--ow-orange);
+  color: #111820;
 }
 .ow-ownership__icon svg {
   display: block;
@@ -842,7 +845,7 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
   width: 34px;
   height: 34px;
   margin-bottom: 10px;
-  color: var(--ow-orange);
+  color: #111820;
 }
 .ow-scope__icon svg {
   display: block;
@@ -1115,11 +1118,12 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
   width: 55px;
   height: 55px;
   stroke: currentColor;
-  stroke-width: 2.4;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.ow-evidence__card-icon--document { color: #f3f5f6; }
+.ow-evidence__card-icon,
+.ow-evidence__card-icon--document,
 .ow-evidence__card-icon--grid { color: #f3f5f6; }
 .ow-evidence__card-divider {
   display: block;
@@ -1181,7 +1185,7 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
   width: 31px;
   height: 31px;
   stroke: var(--ow-orange);
-  stroke-width: 4;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -1458,7 +1462,7 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
 .ow-tools__flow-arrow path {
   fill: none;
   stroke: #f45b0a;
-  stroke-width: 4.5;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -1560,7 +1564,8 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
 }
 .ow-engagement-card {
   min-width: 0;
-  min-height: 334px;
+  min-height: 0;
+  height: 100%;
   padding: clamp(28px, 1.65vw, 36px) clamp(30px, 2.85vw, 60px) 34px;
   border: 2px solid rgba(205, 210, 215, .48);
   border-radius: clamp(27px, 2vw, 42px);
@@ -1580,7 +1585,7 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
   flex: 0 0 62px;
   width: 62px;
   height: 62px;
-  color: #ff710d;
+  color: #f3f5f6;
 }
 .ow-engagement-card__icon svg { display: block; width: 62px; height: 62px; }
 .ow-engagement-card__icon--layers svg { width: 60px; height: 60px; }
@@ -1717,7 +1722,7 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
   height: 26px;
   fill: none;
   stroke: #f45b0a;
-  stroke-width: 3.8;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
   transform: rotate(180deg);
@@ -1829,26 +1834,28 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
   gap: 25px;
 }
 .ow-pilot__button {
-  width: 362px;
-  min-height: 71px;
-  padding: 0 28px;
-  border-radius: 13px;
-  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 56px;
+  padding: 16px 30px;
+  border-radius: 3px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 9px;
   color: #fff;
   text-decoration: none;
-  background: #ff5708;
-  font: 700 25px/1 "Sora";
-  letter-spacing: -.035em;
+  border: 0;
+  background: linear-gradient(135deg, #F06A2E 0%, #F58A4A 48%, #F9A86C 100%);
+  font: 600 15px/1 Inter, system-ui, sans-serif;
+  letter-spacing: .01em;
 }
 .ow-pilot__button svg {
-  width: 24px;
-  height: 24px;
+  width: 16px;
+  height: 16px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
   flex: none;
@@ -1857,8 +1864,8 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
   color: #14213b;
   text-decoration: underline;
   text-underline-offset: 3px;
-  font: 500 21px/1.35 "Sora";
-  letter-spacing: -.025em;
+  font: 600 15px/1.35 Inter, system-ui, sans-serif;
+  letter-spacing: .01em;
 }
 @media (max-width: 1450px) {
   .ow-pilot__inner { grid-template-columns: minmax(0, 1fr) 140px 310px; column-gap: 24px; }
@@ -1867,8 +1874,8 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
   .ow-pilot__description { font-size: 18px; }
   .ow-pilot__chevrons { width: 140px; height: 220px; }
   .ow-pilot__chevrons img { width: 150px; height: 220px; }
-  .ow-pilot__button { width: 310px; min-height: 64px; font-size: 21px; }
-  .ow-pilot__secondary { font-size: 18px; }
+  .ow-pilot__button { width: fit-content; min-height: 56px; font-size: 15px; }
+  .ow-pilot__secondary { font-size: 15px; }
 }
 @media (max-width: 1300px) {
   .ow-pilot__title { white-space: normal; }
@@ -1883,7 +1890,7 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
   .ow-pilot__chevrons { height: 190px; }
   .ow-pilot__chevrons img { height: 190px; width: auto; max-width: 100%; }
   .ow-pilot__actions { padding-top: 58px; }
-  .ow-pilot__button { width: 260px; min-height: 58px; font-size: 18px; padding: 0 16px; }
+  .ow-pilot__button { width: fit-content; min-height: 56px; font-size: 15px; padding: 16px 24px; }
   .ow-pilot__secondary { font-size: 15px; text-align: center; }
 }
 @media (max-width: 700px) {
@@ -1895,21 +1902,21 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
   .ow-pilot__description { font-size: 15px; line-height: 1.55; letter-spacing: -.02em; }
   .ow-pilot__chevrons { display: none; }
   .ow-pilot__actions { padding: 8px 0 0; align-items: flex-start; gap: 17px; }
-  .ow-pilot__button { width: min(100%, 330px); min-height: 58px; font-size: 17px; border-radius: 10px; }
+  .ow-pilot__button { width: fit-content; max-width: 100%; min-height: 56px; font-size: 15px; border-radius: 3px; }
   .ow-pilot__secondary { font-size: 15px; }
 }
 
-/* AITC page rhythm: match Section 05 across the supplied section designs. */
+/* AITC page rhythm: match predictive-risk / shared service-page type. */
 .ow-aitc-design-system {
   --ow-ac-content-width: calc(100% - 16%);
   --ow-ac-section-top: 66px;
   --ow-ac-section-bottom: 70px;
-  --ow-ac-eyebrow-size: 22px;
-  --ow-ac-title-size: clamp(34px, 3.05vw, 56px);
-  --ow-ac-description-size: clamp(15px, 1.18vw, 23px);
-  --ow-ac-card-title-size: clamp(25px, 2.1vw, 42px);
-  --ow-ac-card-subtitle-size: clamp(16px, 1.35vw, 25px);
-  --ow-ac-card-body-size: clamp(14px, 1.12vw, 22px);
+  --ow-ac-eyebrow-size: 11px;
+  --ow-ac-title-size: clamp(26px, 2.6vw, 38px);
+  --ow-ac-description-size: 17px;
+  --ow-ac-card-title-size: clamp(18px, 1.5vw, 22px);
+  --ow-ac-card-subtitle-size: 19px;
+  --ow-ac-card-body-size: 14.5px;
 }
 
 /* Section 05 defines these page-wide type roles and desktop section edges. */
@@ -1987,48 +1994,62 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
 }
 
 /* Shared section eyebrow, heading and body styles; section colours stay intact. */
+.ow-aitc-design-system h1,
+.ow-aitc-design-system h2,
+.ow-aitc-design-system h3,
+.ow-aitc-design-system h4 {
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+}
+.ow-aitc-design-system h1,
+.ow-aitc-design-system h2 { font-weight: 700; }
+.ow-aitc-design-system h3,
+.ow-aitc-design-system h4 { font-weight: 600; }
 .ow-aitc-design-system .ow-problem__eyebrow,
 .ow-aitc-design-system .ow-scope__eyebrow,
 .ow-aitc-design-system .ow-delivery__eyebrow,
 .ow-aitc-design-system .ow-ownership__eyebrow,
+.ow-aitc-design-system .ow-evidence__eyebrow,
 .ow-aitc-design-system .ow-tools__eyebrow,
 .ow-aitc-design-system .ow-engagement__eyebrow,
 .ow-aitc-design-system .ow-faq__eyebrow,
 .ow-aitc-design-system .ow-pilot__eyebrow {
-  margin-bottom: 18px;
-  font-family: "Inter", sans-serif;
+  margin-bottom: 15px;
+  font-family: "JetBrains Mono", monospace;
   font-size: var(--ow-ac-eyebrow-size);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: .15px;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: .22em;
+  text-transform: uppercase;
 }
 .ow-aitc-design-system .ow-problem__intro h2,
 .ow-aitc-design-system .ow-scope__header h2,
 .ow-aitc-design-system .ow-delivery__intro h2,
 .ow-aitc-design-system .ow-ownership__left h2,
+.ow-aitc-design-system .ow-evidence__intro h2,
 .ow-aitc-design-system .ow-tools__intro h2,
 .ow-aitc-design-system .ow-engagement__title,
 .ow-aitc-design-system .ow-faq__title,
 .ow-aitc-design-system .ow-pilot__title {
-  font-family: "Sora", sans-serif;
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
   font-size: var(--ow-ac-title-size);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -1.8px;
+  line-height: 1.18;
+  letter-spacing: -.038em;
 }
 .ow-aitc-design-system .ow-problem__description,
 .ow-aitc-design-system .ow-scope__description,
 .ow-aitc-design-system .ow-delivery__description,
 .ow-aitc-design-system .ow-ownership__description,
+.ow-aitc-design-system .ow-evidence__description,
 .ow-aitc-design-system .ow-tools__description,
 .ow-aitc-design-system .ow-engagement-card__description,
 .ow-aitc-design-system .ow-faq-item__answer,
 .ow-aitc-design-system .ow-pilot__description {
-  font-family: "Inter", sans-serif;
+  font-family: Inter, system-ui, sans-serif;
   font-size: var(--ow-ac-description-size);
   font-weight: 400;
-  line-height: 1.48;
-  letter-spacing: -.1px;
+  line-height: 1.68;
+  letter-spacing: normal;
 }
 .ow-aitc-design-system .ow-problem__description { max-width: 48ch; margin-top: 14px; }
 .ow-aitc-design-system .ow-scope__description { max-width: 75ch; margin-top: 14px; }
@@ -2053,16 +2074,67 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
 .ow-aitc-design-system .ow-tools__testrail strong,
 .ow-aitc-design-system .ow-engagement-card h2,
 .ow-aitc-design-system .ow-faq-item__question {
-  font-family: "Sora", sans-serif;
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
   font-size: var(--ow-ac-card-subtitle-size);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -.45px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.02em;
 }
-.ow-aitc-design-system .ow-problem__item h3 { font-weight: 700; }
-.ow-aitc-design-system .ow-problem__icon svg { stroke-width: 3.8; }
+.ow-aitc-design-system .ow-problem__item h3 { font-weight: 600; }
+.ow-aitc-design-system .ow-engagement-card h2 { font-weight: 700; }
+.ow-aitc-design-system .ow-problem__icon svg,
 .ow-aitc-design-system .ow-scope__icon svg,
-.ow-aitc-design-system .ow-ownership__icon svg { stroke-width: 3.8; }
+.ow-aitc-design-system .ow-ownership__icon svg,
+.ow-aitc-design-system .ow-evidence__card-icon svg,
+.ow-aitc-design-system .ow-evidence__connector svg,
+.ow-aitc-design-system .ow-faq-item__toggle svg,
+.ow-aitc-design-system .ow-tools__flow-arrow path,
+.ow-aitc-design-system .ow-pilot__button svg,
+.ow-aitc-design-system .ow-engagement-card__icon svg,
+.ow-aitc-design-system .ow-engagement-card__icon svg * {
+  stroke-width: 1.6;
+}
+
+/* Shared CTA button type + softer brand orange (match service-page .btn). */
+.ow-aitc-design-system .ow-aitc-hero-button,
+.ow-aitc-design-system .ow-pilot__button {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  line-height: 1;
+  border-radius: 3px;
+}
+.ow-aitc-design-system .ow-aitc-hero-button--primary,
+.ow-aitc-design-system .ow-pilot__button {
+  color: #fff;
+  border: 0;
+  background: linear-gradient(135deg, #F06A2E 0%, #F58A4A 48%, #F9A86C 100%);
+}
+.ow-aitc-design-system .ow-pilot__button {
+  width: fit-content;
+  max-width: 100%;
+}
+.ow-aitc-design-system .ow-evidence__card-icon,
+.ow-aitc-design-system .ow-engagement-card__icon {
+  color: #f3f5f6;
+}
+.ow-aitc-design-system .ow-problem__icon,
+.ow-aitc-design-system .ow-scope__icon,
+.ow-aitc-design-system .ow-ownership__icon {
+  color: #111820;
+}
+.ow-aitc-design-system .ow-aitc-hero-button--secondary {
+  color: var(--fg, #151515);
+  border: 1px solid var(--line-2, #e5e5e5);
+  background: var(--card, #fff);
+}
+.ow-aitc-design-system .ow-pilot__secondary {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
 .ow-aitc-design-system .ow-scope__step h3 { max-width: none; }
 .ow-aitc-design-system .ow-tools__panel h3 { white-space: normal; }
 .ow-aitc-design-system .ow-tools__tool-name { white-space: normal; }
@@ -2072,12 +2144,39 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
 .ow-aitc-design-system .ow-delivery__phase p,
 .ow-aitc-design-system .ow-ownership__copy p,
 .ow-aitc-design-system .ow-evidence__card p { font-size: var(--ow-ac-card-body-size); line-height: 1.42; }
-.ow-aitc-design-system .ow-delivery__output strong { font-size: var(--ow-ac-card-subtitle-size); }
+.ow-aitc-design-system .ow-delivery__output strong {
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-size: var(--ow-ac-card-subtitle-size);
+  font-weight: 600;
+}
 .ow-aitc-design-system .ow-problem__item { min-height: 82px; align-items: center; }
 .ow-aitc-design-system .ow-ownership__item { min-height: 0; padding-top: 20px; padding-bottom: 20px; }
-.ow-aitc-design-system .ow-ownership__principle { font-size: var(--ow-ac-card-title-size); }
+.ow-aitc-design-system .ow-ownership__principle {
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-size: var(--ow-ac-card-title-size);
+  font-weight: 700;
+}
+.ow-aitc-design-system .ow-engagement__cards {
+  align-items: stretch;
+}
+.ow-aitc-design-system .ow-engagement-card {
+  min-height: 0;
+  height: 100%;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
 .ow-aitc-design-system .ow-engagement-card h2 { margin-top: 16px; font-size: var(--ow-ac-card-title-size); }
 .ow-aitc-design-system .ow-faq-item__question { font-size: var(--ow-ac-card-subtitle-size); }
+.ow-aitc-design-system .ow-evidence__card h3 {
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-weight: 600;
+}
+.ow-aitc-design-system .ow-evidence__card h4 {
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-weight: 600;
+}
+.ow-aitc-design-system .ow-evidence__description { margin-top: 14px; }
 
 /* Section 02 keeps shared page typography while its steps fill the row evenly. */
 .ow-aitc-design-system .ow-scope__content {
@@ -2116,10 +2215,10 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
     --ow-ac-content-width: calc(100% - 44px);
     --ow-ac-section-top: 38px;
     --ow-ac-section-bottom: 42px;
-    --ow-ac-eyebrow-size: 12px;
-    --ow-ac-title-size: clamp(29px, 8vw, 38px);
-    --ow-ac-description-size: 14px;
-    --ow-ac-card-title-size: 26px;
+    --ow-ac-eyebrow-size: 11px;
+    --ow-ac-title-size: clamp(26px, 7vw, 32px);
+    --ow-ac-description-size: 15px;
+    --ow-ac-card-title-size: 18px;
     --ow-ac-card-subtitle-size: 16px;
     --ow-ac-card-body-size: 14px;
   }

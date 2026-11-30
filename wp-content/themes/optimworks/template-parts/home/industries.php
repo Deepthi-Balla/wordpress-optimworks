@@ -8,10 +8,10 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 	<div class="wrap">
 		<div class="sec-head reveal">
 			<span class="eyebrow">Industries</span>
-			<h2>Where we&rsquo;ve earned the track record.</h2>
+			<h2>Industries We Test</h2>
 			<p>
-				Domain context is half of good testing. These are the sectors our engineers already know
-				the failure modes of.
+				Domain knowledge is half of good testing. Our engineers already know the failure modes in
+				these sectors.
 			</p>
 		</div>
 		<div class="indwall stag reveal">
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 					<svg aria-hidden="true"><use href="#i-bank"></use></svg>
 				</div>
 				<h3>Financial Services</h3>
-				<p>Payments, wealth platforms and trading flows where a defect is a regulatory event.</p>
+				<p>Payments, wealth platforms, and trading flows, where a defect can be a regulatory event.</p>
 				<div class="indtags">
 					<span>Payments</span>
 					<span>Wealth</span>
@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 					<svg aria-hidden="true"><use href="#i-pulse"></use></svg>
 				</div>
 				<h3>Healthcare</h3>
-				<p>Clinical and e-prescribing systems tested against privacy and patient-safety constraints.</p>
+				<p>Clinical, EHR, and e-prescribing systems tested against privacy and patient-safety needs, including HIPAA.</p>
 				<div class="indtags">
 					<span>HIPAA</span>
 					<span>EHR</span>
@@ -46,8 +46,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 				<div class="indico">
 					<svg aria-hidden="true"><use href="#i-cart"></use></svg>
 				</div>
-				<h3>eCommerce &amp; Retail</h3>
-				<p>Checkout, catalog and peak-load journeys that hold up on the busiest day of the year.</p>
+				<h3>eCommerce and Retail</h3>
+				<p>Checkout, catalog, and peak-load journeys that hold up on your busiest day.</p>
 				<div class="indtags">
 					<span>Checkout</span>
 					<span>Peak load</span>
@@ -60,7 +60,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 					<svg aria-hidden="true"><use href="#i-truck"></use></svg>
 				</div>
 				<h3>Supply Chain</h3>
-				<p>Order, warehouse and logistics integrations across systems that were never designed together.</p>
+				<p>Order, warehouse, and logistics integrations across systems never designed to work together.</p>
 				<div class="indtags">
 					<span>WMS</span>
 					<span>EDI</span>
@@ -73,7 +73,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 					<svg aria-hidden="true"><use href="#i-book"></use></svg>
 				</div>
 				<h3>Education</h3>
-				<p>Learning platforms and alumni networks tested for scale, accessibility and data integrity.</p>
+				<p>Learning platforms and alumni networks tested for scale, accessibility, and data integrity.</p>
 				<div class="indtags">
 					<span>LMS</span>
 					<span>Accessibility</span>
@@ -81,10 +81,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 				</div>
 			</article>
 			<article class="indtile indtile--cta">
-				<h3>Not on the list?</h3>
+				<h3>Your industry not listed?</h3>
 				<p>
-					We&rsquo;ve tested regulated, real-time and data-heavy systems outside these five. Tell
-					us what you ship.
+					We have also tested regulated, real-time, and data-heavy systems beyond these five.
 				</p>
 				<a href="<?php echo esc_url( home_url( '/contact' ) ); ?>" class="learn">
 					Talk to an engineer <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
