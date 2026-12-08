@@ -16,130 +16,141 @@ $ow_img = get_template_directory_uri() . '/assets/images';
 $faq = array(
 	array(
 		'q' => 'Do we need to write automation code?',
-		'a' => 'No. Journeys are captured by performing the actions on the application. Framework code is not the starting point.',
+		'a' => 'No. You record journeys by doing the steps in your app. Elements use plain, readable commands.',
 	),
 	array(
 		'q' => 'Does it cover APIs as well as the user interface?',
-		'a' => 'Yes. Web journeys and backend APIs can be validated in the same platform so end to end checks do not require two toolchains.',
+		'a' => 'Yes. theTestRo checks web journeys and backend APIs together in one platform.',
 	),
 	array(
-		'q' => 'Is healing or NLP the same as using a language model?',
-		'a' => 'No. theTestRo does not depend on an AI or LLM model. Self healing and human-readable commands follow deterministic rules so execution stays lightweight and inspectable.',
+		'q' => 'Is self-healing the same as using a language model?',
+		'a' => 'No. Self-healing follows written rules. No LLM runs your tests.',
 	),
 	array(
 		'q' => 'Can tests run in parallel?',
-		'a' => 'Yes. Suites can be executed in parallel on cloud infrastructure to shorten the cycle when the scope requires it.',
+		'a' => 'Yes. You can run many cases at once on cloud systems to shorten the run time.',
 	),
 	array(
 		'q' => 'Is this a theTestRo licence?',
-		'a' => 'No. theTestRo was built in house and is used by Optimworks on client engagements. It is not licensed or white labelled.',
+		'a' => 'No. This page describes how we use theTestRo on an engagement. Product details are at thetestro.com.',
 	),
 	array(
 		'q' => 'How does TestsBuddi fit?',
-		'a' => 'TestsBuddi supports test generation, review and management. theTestRo records, runs and maintains the automation. Engineers review generated steps before they are used.',
+		'a' => 'TestsBuddi helps draft and review test cases. theTestRo then records, runs, and maintains the approved automation.',
 	),
 	array(
 		'q' => 'Who owns the suite when you leave?',
-		'a' => 'Ownership and storage of test assets are agreed during scoping and documented for the engagement.',
+		'a' => 'We agree this before recording begins. The engagement sets where flows are held and who maintains them.',
 	),
 	array(
 		'q' => 'Where is the product documentation?',
-		'a' => 'theTestRo has its own product site at thetestro.com.',
+		'a' => 'Product information is on thetestro.com.',
 	),
 );
 
 $p = array(
-	'crumb'        => 'theTestRo',
-	'crumbParent'  => array(
+	'crumb'           => 'theTestRo',
+	'crumbParent'     => array(
 		'label' => 'AI Accelerators',
 		'href'  => '/accelerators',
 	),
-	'kicker'       => 'AI Accelerators',
-	'title'        => 'No-Code Test Automation Platform for Web and API Testing',
-	'signalIcon'   => 'i-gear',
-	'signal'       => array( 'No code', 'No LLM', 'Web and API' ),
-	'lede'         => "theTestRo is Optimworks' in house no code test automation platform. Teams record journeys, replay them across environments, validate web and APIs together and keep suites stable with self healing. Execution is deterministic and rules based rather than dependent on an LLM.",
-	'covers'       => array(
+	'kicker'          => 'AI Accelerators',
+	'title'           => 'No-Code Test Automation Platform for Web and API Testing',
+	'heroTitleHtml'   => 'No-Code Test Automation<br><span>Platform</span><br>for Web and API Testing',
+	'heroDescription' => 'theTestRo is the no-code test automation platform built in-house by Optimworks. Your team records journeys and replays them in any environment. You can test web and APIs together. Self-healing keeps suites stable. Tests run by fixed rules, not by an LLM.',
+	'heroCta'         => 'Talk to an engineer',
+	'ghostCta'        => 'See how it works',
+	'signalIcon'      => 'i-gear',
+	'signal'          => array( 'No code', 'No LLM', 'Web and API' ),
+	'lede'            => 'theTestRo is the no-code test automation platform built in-house by Optimworks. Your team records journeys and replays them in any environment. You can test web and APIs together. Self-healing keeps suites stable. Tests run by fixed rules, not by an LLM.',
+	'covers'          => array(
 		'No code',
 		'Capture and replay',
 		'Web and API',
-		'Self healing',
+		'Self-healing',
 		'Cloud parallel',
 		'Reporting',
 	),
-	'cta'          => 'Talk to an engineer',
-	'ghostCta'     => 'See how it works',
-	'scopeId'      => 'testro-scope',
-	'image'        => $ow_img . '/thetestro-concept.jpg',
-	'imageAlt'     => 'Path from record and replay through heal and report to a named review',
-	'triggerTitle' => 'Automation stalls when it depends on code and constant repair.',
-	'triggerText'  => 'theTestRo is built for teams that need faster coverage without a large automation codebase or an LLM in the execution path.',
-	'triggers'     => array(
+	'cta'             => 'Talk to an engineer',
+	'scopeId'         => 'testro-scope',
+	'image'           => $ow_img . '/thetestro-concept.jpg',
+	'imageAlt'        => 'Path from record and replay through heal and report to a named review',
+	'triggerTitle'    => 'Why Automation Stalls',
+	'triggerText'     => 'Automation stalls when it relies on code and constant repair. theTestRo helps teams get coverage faster. You do not need a large automation codebase. You do not need an LLM in the run.',
+	'triggers'        => array(
 		array(
 			'icon'  => 'i-tools',
 			'title' => 'Script development is slow',
-			'text'  => 'New coverage waits on people who can write and maintain framework code. Test creation takes longer than the release cycle allows.',
+			'text'  => 'New coverage waits for people who can write and maintain framework code. Writing tests takes longer than the release cycle allows.',
 		),
 		array(
 			'icon'  => 'i-gear',
 			'title' => 'Small UI changes break the suite',
-			'text'  => 'Flaky runs and locator repairs consume the sprint. Results lose trust even when the product is fine.',
+			'text'  => 'Flaky runs and locator fixes eat the sprint. Results lose trust, even when the product is fine.',
 		),
 		array(
 			'icon'  => 'i-users',
 			'title' => 'Too few people can contribute',
-			'text'  => 'A large coded suite creates a bottleneck on specialist automation engineers and leaves the rest of the team on manual work.',
+			'text'  => 'A large coded suite creates a bottleneck. Only a few specialists can work on it. The rest of the team stays on manual testing.',
 		),
 		array(
 			'icon'  => 'i-bot',
-			'title' => 'LLM dependent execution is not suitable',
-			'text'  => 'The team needs lightweight, repeatable automation with inspectable behaviour rather than a model deciding how a test runs.',
+			'title' => 'LLM-dependent execution is not suitable',
+			'text'  => 'Some teams need light, repeatable automation. They want behavior they can inspect, not a model that decides how a test runs.',
 		),
 	),
-	'scopeEyebrow' => 'What it does',
-	'scopeTitle'   => 'Record once. Replay. Keep the suite moving.',
-	'scopeText'    => 'A no code platform for creating, running and maintaining web and API automation without an LLM.',
-	'scope'        => array(
+	'scopeEyebrow'    => 'What it does',
+	'scopeTitle'      => 'What theTestRo Does',
+	'scopeText'       => 'Record once. Replay. Keep the suite moving. It is a no-code platform to create, run, and maintain web and API automation, with no LLM.',
+	'scope'           => array(
 		array(
 			'icon'   => 'i-monitor',
-			'title'  => 'No code recording',
-			'text'   => 'Capture complete journeys by performing the actions on the application. Elements are addressed with human-readable commands rather than hand-written locators.',
-			'output' => 'Recorded flows',
+			'title'  => 'No-Code Record and Replay Test Automation',
+			'text'   => 'You record a full journey by doing the steps in your app. Elements are named in plain, readable commands. You do not write locators by hand.',
+			'output' => 'recorded flows',
 		),
 		array(
 			'icon'   => 'i-globe',
-			'title'  => 'Capture once, replay anywhere',
-			'text'   => 'Record a flow and replay it across environments and cycles. Reusable components and parameterized data keep the same steps from being rewritten.',
-			'output' => 'Reusable replay',
+			'title'  => 'Capture Once, Replay Anywhere',
+			'text'   => 'Record a flow once. Replay it in any environment and in every cycle. Reusable parts and parameterized data mean you never rewrite the same steps.',
+			'output' => 'reusable replay',
 		),
 		array(
 			'icon'   => 'i-cloud',
-			'title'  => 'Web and API together',
-			'text'   => 'Validate user journeys and backend APIs in one platform rather than splitting the check across two toolchains.',
-			'output' => 'End to end coverage',
+			'title'  => 'Web and API Test Automation Together',
+			'text'   => 'Check user journeys and backend APIs in one platform. You do not need two separate toolchains.',
+			'output' => 'end-to-end coverage',
 		),
 		array(
 			'icon'   => 'i-shield',
-			'title'  => 'Self healing tests',
-			'text'   => 'Detect interface changes and repair broken locators through rules so maintenance does not stall the suite.',
-			'output' => 'Stable runs',
+			'title'  => 'Self-Healing Test Automation',
+			'text'   => 'The platform spots interface changes and fixes broken locators by rules. Maintenance does not stall the suite.',
+			'output' => 'stable runs',
 		),
 		array(
 			'icon'   => 'i-pulse',
-			'title'  => 'Parallel cloud execution',
-			'text'   => 'Run many cases at once on cloud infrastructure to shorten the execution window before a release.',
-			'output' => 'Faster cycles',
+			'title'  => 'Parallel Cloud Test Execution',
+			'text'   => 'Run many cases at the same time on cloud systems. This shortens the run time before a release.',
+			'output' => 'faster cycles',
 		),
 		array(
 			'icon'   => 'i-book',
-			'title'  => 'Execution reports',
-			'text'   => 'Watch live replay, then read pass and fail results with logs, screenshots and enough context to debug without guesswork.',
-			'output' => 'Inspectable evidence',
+			'title'  => 'Execution Reports',
+			'text'   => 'Watch a live replay. Then read pass and fail results with logs and screenshots. You get enough detail to debug without guessing.',
+			'output' => 'inspectable evidence',
 		),
 	),
-	'boundaryLabel' => 'What this is',
-	'boundary'      => 'This is the in house automation platform. It does not replace Functional Testing or a coded suite when that suite is the better lasting fit. The matching service is <a href="' . ow_home( '/services/test-automation-services' ) . '">Test Automation</a>. Playwright in an existing repository can still be considered during scoping.',
-	'spotlight'     => function () {
+	'boundaryLabel'   => 'What This Is',
+	'boundary'        => 'This is our in-house automation platform. It does not replace Functional Testing. It does not replace a coded suite when that suite is the better long-term fit. The matching service is <a href="' . ow_home( '/services/test-automation-services' ) . '">Test Automation</a>. Playwright in an existing repository can still be considered when we scope the work.',
+	'spotlight'       => function () {
+		?>
+		<div class="fr-callout reveal">
+			<div>
+				<h2>Where the Draft Comes From: TestsBuddi</h2>
+				<p>TestsBuddi supports test design and review. theTestRo records, runs, and maintains the automation, with no LLM. Both tools are built and used in-house by Optimworks.</p>
+			</div>
+		</div>
+		<?php
 		ow_accelerator_callout(
 			array(
 				'kicker' => 'Where the draft comes from',
@@ -147,87 +158,87 @@ $p = array(
 				'icon'   => 'i-bot',
 				'href'   => ow_home( '/testsbuddi' ),
 				'link'   => 'See the governed platform',
-				'text'   => 'TestsBuddi supports test design and review. theTestRo records, runs and maintains the automation without an LLM.',
+				'text'   => 'TestsBuddi supports test design and review. theTestRo records, runs, and maintains the automation, with no LLM.',
 				'steps'  => array(
 					array(
 						'n'     => 'Draft',
-						'title' => 'Cases from knowledge you own',
-						'text'  => 'Use approved sources to prepare draft test cases for review.',
+						'title' => 'Draft',
+						'text'  => 'Cases come from knowledge you own. Approved sources are used to prepare draft test cases for review.',
 					),
 					array(
 						'n'     => 'Run',
-						'title' => 'theTestRo records and replays approved work',
-						'text'  => 'No code capture, web and API checks and self healing follow deterministic rules.',
+						'title' => 'Run',
+						'text'  => 'theTestRo records and replays approved work. No-code capture, web and API checks, and self-healing follow fixed rules.',
 					),
 					array(
 						'n'     => 'Sign',
-						'title' => 'An engineer reviews evidence',
-						'text'  => 'Reports, logs and screenshots are considered with product context and release risk.',
+						'title' => 'Sign',
+						'text'  => 'An engineer reviews the evidence. Reports, logs and screenshots are read with product context and release risk in mind.',
 					),
 				),
-				'footer' => 'Both tools are built and used in house by Optimworks.',
+				'footer' => 'Both tools are built and used in-house by Optimworks.',
 			)
 		);
 	},
-	'deliveryTitle'  => 'Record, replay and review on an agreed scope.',
-	'deliveryText'   => 'The delivery approach is agreed around the product, environments and the evidence your team needs.',
-	'delivery'       => array(
+	'deliveryTitle'   => 'How the Work Runs',
+	'deliveryText'    => 'We record, replay, and review within an agreed scope. We agree the approach around your product, your environments, and the evidence your team needs.',
+	'delivery'        => array(
 		array(
-			'phase'  => 'Record',
+			'phase'  => 'Record (QA engineer)',
 			'owner'  => 'QA engineer',
-			'text'   => 'Capture the agreed journeys by performing the actions. Reusable steps are stored without making framework code the starting point.',
-			'output' => 'Recorded flows',
+			'text'   => 'Capture the agreed journeys by doing the actions. Reusable steps are stored, so framework code is not the starting point.',
+			'output' => 'recorded flows',
 		),
 		array(
-			'phase'  => 'Replay',
+			'phase'  => 'Replay (QA engineer)',
 			'owner'  => 'QA engineer',
-			'text'   => 'Run the same flows across the agreed environments, including web and API checks and parallel cloud execution where the scope requires it.',
-			'output' => 'Execution results',
+			'text'   => 'Run the same flows in the agreed environments. Include web and API checks, and parallel cloud runs when the scope needs them.',
+			'output' => 'execution results',
 		),
 		array(
-			'phase'  => 'Keep',
+			'phase'  => 'Keep (QA engineer)',
 			'owner'  => 'QA engineer',
-			'text'   => 'Apply self healing and reusable components when the interface changes so maintenance does not stall the next cycle.',
-			'output' => 'Maintained suite',
+			'text'   => 'Apply self-healing and reusable parts when the interface changes. Maintenance does not stall the next cycle.',
+			'output' => 'maintained suite',
 		),
 		array(
-			'phase'  => 'Review',
+			'phase'  => 'Review (QA engineer)',
 			'owner'  => 'QA engineer',
-			'text'   => 'Read reports, logs and screenshots and communicate residual risk in product context.',
-			'output' => 'Test evidence',
+			'text'   => 'Read reports, logs, and screenshots. Explain the risk that remains, in the context of your product.',
+			'output' => 'test evidence',
 		),
 	),
-	'ownershipTitle' => 'Agree ownership before recording begins.',
-	'ownershipHead'  => 'Assets, execution and review should have named owners.',
-	'ownershipText'  => 'The engagement defines where recorded flows are held, who reviews results and how ongoing maintenance is handled.',
-	'ownershipItems' => array(
-		array( 'Recording', 'Agree the journeys, environments and data used for capture and replay.' ),
-		array( 'Execution', 'Use deterministic, rules based behaviour with no LLM in the run path.' ),
+	'ownershipTitle'  => 'Who Owns the Outcome',
+	'ownershipHead'   => 'Agree ownership before recording begins.',
+	'ownershipText'   => 'Assets, runs and reviews should each have a named owner. The engagement sets where recorded flows live, who reviews results, and how maintenance works.',
+	'ownershipItems'  => array(
+		array( 'Recording', 'Agree the journeys, environments, and data used for capture and replay.' ),
+		array( 'Execution', 'Runs are deterministic and rules-based. There is no LLM in the run path.' ),
 		array( 'Review', 'Assess reports and failures in the context of the product.' ),
-		array( 'Continuity', 'Document responsibilities for maintenance and handover.' ),
+		array( 'Continuity', 'Write down who is responsible for maintenance and handover.' ),
 	),
-	'ownershipIcon'  => 'i-gear',
-	'proofTitle'     => 'Faster cycles without handing the run to a model.',
-	'proofText'      => 'Product capabilities from theTestRo. They describe how the platform is designed to work, not a forecast for every engagement.',
-	'proofLeft'      => array(
+	'ownershipIcon'   => 'i-gear',
+	'proofTitle'      => 'What You Receive',
+	'proofText'       => 'Faster cycles without handing the run to a model. These are product capabilities of theTestRo. They show how the platform is designed to work. They are not a forecast for every engagement.',
+	'proofLeft'       => array(
 		'kicker' => '40x',
-		'title'  => 'Faster test creation',
-		'text'   => 'Built so people can create and run automated tests without waiting on a coding specialist.',
+		'title'  => '40x faster test creation',
+		'text'   => 'People can create and run automated tests without waiting for a coding specialist.',
 	),
-	'proofMid'       => array(
+	'proofMid'        => array(
 		'from'  => 'Hours',
 		'to'    => 'Minutes',
-		'title' => 'Shorter testing cycles',
-		'text'  => 'Recording, replay and parallel cloud execution cut the time spent creating and running checks.',
+		'title' => 'Hours to minutes',
+		'text'  => 'Recording, replay, and parallel cloud runs cut the time spent creating and running checks.',
 	),
-	'proofRight'     => array(
+	'proofRight'      => array(
 		'kicker' => 'One',
-		'title'  => 'Web and API platform',
-		'text'   => 'User journeys and backend APIs are validated together, with reports, logs and screenshots on every replay.',
+		'title'  => 'One web and API platform',
+		'text'   => 'User journeys and backend APIs are checked together. Every replay gives reports, logs, and screenshots.',
 	),
-	'ecoTitle' => 'Assess the fit with your existing stack.',
-	'ecoText'  => 'Current frameworks, repositories and CI pipelines are reviewed during scoping. Recorded flows can sit alongside a coded suite when that is the better lasting fit.',
-	'tools'    => array(
+	'ecoTitle'        => 'Tools on the Engagement',
+	'ecoText'         => 'We check the fit with your current stack. We review your frameworks, repositories, and CI pipelines when we scope the work. Recorded flows can sit next to a coded suite when that is the better long-term fit.',
+	'tools'           => array(
 		array(
 			't'     => 'Automation',
 			'tools' => array(
@@ -254,26 +265,26 @@ $p = array(
 			),
 		),
 	),
-	'extra' => function () {
+	'extra'           => function () {
 		?>
 		<aside class="acc-ext reveal">
 			<strong>theTestRo has its own product site.</strong>
-			<p>Visit thetestro.com for product information.</p>
+			<p>Visit thetestro.com for product details.</p>
 			<a href="https://thetestro.com" rel="noopener" target="_blank">Visit thetestro.com</a>
 		</aside>
 		<?php
 	},
-	'engageTitle'  => 'Choose an engagement model that fits the scope.',
-	'engage'       => array(
+	'engageTitle'     => 'How to Start',
+	'engage'          => array(
 		array(
 			'label' => 'Establish',
 			'title' => 'Pilot Week',
-			'text'  => 'Assess a focused automation need within an agreed one week scope.',
+			'text'  => 'We assess one focused automation need, within an agreed one-week scope.',
 		),
 		array(
 			'label' => 'Build',
 			'title' => 'Embedded automation',
-			'text'  => 'Engineers work within your delivery cadence on agreed automation priorities.',
+			'text'  => 'Our engineers work in your delivery cycle, on the automation priorities you agree on.',
 		),
 		array(
 			'label' => 'Operate',
@@ -281,12 +292,14 @@ $p = array(
 			'text'  => 'Optimworks manages an agreed automation scope and reports results to your team.',
 		),
 	),
-	'faqTitle'     => 'Questions about fit and ownership.',
-	'faq'          => $faq,
-	'closeEyebrow' => 'Start with one journey',
-	'closeTitle'   => 'Record one valuable flow in the real environment.',
-	'closeText'    => 'Tell us about the journeys you need to automate, whether the scope is web, API or both, and how you handle maintenance today.',
-	'closeLink'    => 'Discuss the current suite',
+	'faqTitle'        => 'Frequently Asked Questions',
+	'faq'             => $faq,
+	'closeEyebrow'    => 'Start with One Journey',
+	'closeTitle'      => 'Record one valuable flow in the real environment.',
+	'closeText'       => 'Tell us which journeys you need to automate, whether the scope is web, API, or both, and how you handle maintenance today.',
+	'closeLink'       => 'Discuss your current suite',
+	'closeCta'        => 'Start a Pilot Week',
+	'closeHref'       => '/contact#pilot',
 );
 
 get_header();

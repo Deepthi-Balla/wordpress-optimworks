@@ -18,10 +18,8 @@ $ow_office = get_template_directory_uri() . '/assets/images/office.jpg';
 				headquarters is at Capital Park, Madhapur, Hyderabad.
 			</p>
 			<div class="principle">
-				<p>
-					<strong>Innovative, Optimized and Reliable (IOR)</strong> — IOR stands for what we aim
-					to be.
-				</p>
+				<h3>Innovative, Optimized and Reliable (IOR)</h3>
+				<p>IOR stands for what we aim to be:</p>
 			</div>
 			<a href="<?php echo esc_url( home_url( '/about' ) ); ?>" class="learn">
 				Learn more about us <svg aria-hidden="true"><use href="#i-arrow"></use></svg>

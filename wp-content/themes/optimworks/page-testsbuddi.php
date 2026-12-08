@@ -16,115 +16,126 @@ $ow_img = get_template_directory_uri() . '/assets/images';
 $faq = array(
 	array(
 		'q' => 'Does anything run silently?',
-		'a' => 'No. Drafts are an input. An experienced engineer reviews, revises or rejects before a case becomes a release check. Scripts from approved steps are reviewed by a person, stored and reused.',
+		'a' => 'No. A person approves every case. Scripts from approved steps are read before they run.',
 	),
 	array(
 		'q' => 'Is this a TestsBuddi licence?',
-		'a' => 'No. TestsBuddi is the in house platform we use to draft, review and gate. You are not buying a seat. You keep the cases in your systems.',
+		'a' => 'No. TestsBuddi is built and used in-house by Optimworks. We use it on our engagements.',
 	),
 	array(
 		'q' => 'Which sources do you connect?',
-		'a' => 'The work already lives in Jira and GitHub. TestsBuddi meets the team there, then keeps knowledge, approved cases and the gate in one place. We do not open with a catalogue of every import.',
+		'a' => 'Jira, GitHub, and the knowledge your team already owns. Manual writing stays when a draft would add noise.',
 	),
 	array(
 		'q' => 'How does theTestRo fit?',
-		'a' => 'TestsBuddi drafts and governs. theTestRo runs what was approved when the pack needs automation. A named engineer still signs.',
+		'a' => 'TestsBuddi governs the case. theTestRo runs the approved steps, with rules-based healing you can inspect.',
 	),
 	array(
 		'q' => 'Who owns the cases when you leave?',
-		'a' => 'You do from the first day. Approved cases remain in your repository or the place you already keep them. Handover includes a practical walkthrough and a named owner on your team.',
+		'a' => 'Your team does. A named owner receives the sources, the review record, and the release signal.',
 	),
 	array(
 		'q' => 'Is there a public product site?',
-		'a' => 'No. TestsBuddi is used on Optimworks engagements. theTestRo is the accelerator with a public site, at thetestro.com.',
+		'a' => 'No. TestsBuddi has no public site. It is used on Optimworks engagements.',
 	),
 );
 
 $p = array(
-	'crumb'        => 'TestsBuddi',
-	'crumbParent'  => array(
+	'crumb'           => 'TestsBuddi',
+	'crumbParent'     => array(
 		'label' => 'AI Accelerators',
 		'href'  => '/accelerators',
 	),
-	'kicker'       => 'AI Accelerators',
-	'title'        => 'AI Test Management Platform with Human Approval and Release Gates',
-	'signalIcon'   => 'i-bot',
-	'signal'       => array( 'Intake mapped', 'Human approved', 'Never silent' ),
-	'lede'         => 'Drafts from what you already have. A living knowledge base. A person still moves a case from draft to approved. Scripts never run silently.',
-	'covers'       => array( 'Intake', 'Knowledge', 'Review', 'Gate', 'Signal', 'Handover' ),
-	'cta'          => 'Talk to an engineer',
-	'ghostCta'     => 'See how it works',
-	'scopeId'      => 'buddi-scope',
-	'image'        => $ow_img . '/testsbuddi-concept.jpg',
-	'imageAlt'     => 'Path from intake and draft through approval and gate to a named signal',
-	'triggerTitle' => 'A generated list is not a release signal.',
-	'triggerText'  => 'Problems usually show up in review, knowledge and unsigned scripts long before a missed journey becomes a production defect.',
-	'triggers'     => array(
+	'kicker'          => 'AI Accelerators',
+	'title'           => 'AI Test Management Platform with Human Approval and Release Gates',
+	'heroTitleHtml'   => 'AI Test Management Platform<br><span>with Human Approval</span><br>and Release Gates',
+	'heroDescription' => 'TestsBuddi is an AI test management platform built in-house by Optimworks. It drafts test cases from what you already have. It keeps a living knowledge base. A person moves each case from draft to approved. Scripts never run silently.',
+	'heroCta'         => 'Talk to an engineer',
+	'ghostCta'        => 'See how it works',
+	'signalIcon'      => 'i-bot',
+	'signal'          => array( 'Intake mapped', 'Human approved', 'Never silent' ),
+	'lede'            => 'TestsBuddi is an AI test management platform built in-house by Optimworks. It drafts test cases from what you already have. It keeps a living knowledge base. A person moves each case from draft to approved. Scripts never run silently.',
+	'covers'          => array( 'Intake', 'Knowledge', 'Review', 'Gate', 'Signal', 'Handover' ),
+	'cta'             => 'Talk to an engineer',
+	'scopeId'         => 'buddi-scope',
+	'image'           => $ow_img . '/testsbuddi-concept.jpg',
+	'imageAlt'        => 'Path from intake and draft through approval and gate to a named signal',
+	'triggerTitle'    => 'Why a Generated List Is Not a Release Signal',
+	'triggerText'     => 'Problems show up in review, knowledge, and unsigned scripts. They show up long before a missed journey becomes a production bug.',
+	'triggers'        => array(
 		array(
 			'icon'  => 'i-bot',
 			'title' => 'Cases appear faster than anyone can read them',
-			'text'  => 'A generator fills a folder. Nobody can say which drafts were accepted, which were wrong and which never matched the product.',
+			'text'  => 'A generator fills a folder. Nobody can say which drafts were accepted, which were wrong, and which never matched the product.',
 		),
 		array(
 			'icon'  => 'i-book',
 			'title' => 'Knowledge lives in chat',
-			'text'  => "The next draft is generic because last week's labels, flows and business rules never entered a place the platform can reuse.",
+			'text'  => "The next draft is generic. Last week's labels, flows, and business rules never reached a place the platform can reuse.",
 		),
 		array(
 			'icon'  => 'i-shield',
-			'title' => 'The gate has no defined criteria',
-			'text'  => 'Impact and defects sit in two tools. Nobody can say PASS, WARN or BLOCK on the cut.',
+			'title' => 'The gate has no clear criteria',
+			'text'  => 'Impact and defects sit in two tools. Nobody can call PASS, WARN, or BLOCK for a release.',
 		),
 		array(
 			'icon'  => 'i-gear',
 			'title' => 'Scripts run unsigned',
-			'text'  => 'Automation is generated from a draft and executed because the model was confident. A person never read the steps.',
+			'text'  => 'Automation is built from a draft and run because the model sounded sure. No person read the steps.',
 		),
 	),
-	'scopeEyebrow' => 'What it does',
-	'scopeTitle'   => 'What you already have, then a person who decides.',
-	'scopeText'    => 'Not a blank prompt. Not a generator that auto merges. One governed path from intake to a release signal. Enough surface to connect. Not a catalogue.',
-	'scope'        => array(
+	'scopeEyebrow'    => 'What it does',
+	'scopeTitle'      => 'What TestsBuddi Does',
+	'scopeText'       => 'It starts with what you already have. Then a person decides. This is not a blank prompt. It is not a generator that merges on its own. It is one governed path from intake to a release signal.',
+	'scope'           => array(
 		array(
 			'icon'   => 'i-compass',
-			'title'  => 'Intake from what you have',
-			'text'   => 'Jira, GitHub and the knowledge the team already owns. Manual authoring stays when the draft would be noise.',
-			'output' => 'Source map',
+			'title'  => 'AI Test Case Generation from Jira and GitHub',
+			'text'   => 'TestsBuddi drafts cases from Jira, GitHub, and the knowledge your team already owns. Manual writing stays when a draft would only add noise.',
+			'output' => 'source map',
 		),
 		array(
 			'icon'   => 'i-book',
-			'title'  => 'A living knowledge base',
-			'text'   => 'Better knowledge in means better tests out. The base grows as the product and the suite evolve, so the next draft is less generic than the last.',
-			'output' => 'Reusable knowledge',
+			'title'  => 'A Living Test Knowledge Base',
+			'text'   => 'Better knowledge in means better tests out. The base grows as your product and suite change. The next draft is less generic than the last.',
+			'output' => 'reusable knowledge',
 		),
 		array(
 			'icon'   => 'i-users',
-			'title'  => 'Coverage review',
-			'text'   => 'Completeness scored. Missing scenarios suggested. Duplicates flagged. A person still chooses what enters the pack.',
-			'output' => 'Review record',
+			'title'  => 'Test Coverage Review',
+			'text'   => 'TestsBuddi scores how complete your coverage is. It suggests missing scenarios and flags duplicates. A person still chooses what enters the pack.',
+			'output' => 'review record',
 		),
 		array(
 			'icon'   => 'i-shield',
-			'title'  => 'Draft, ready, approved',
-			'text'   => 'A workflow with a human in the loop. Nothing becomes a release check because a model was confident.',
-			'output' => 'Approved cases',
+			'title'  => 'Human-Approved AI Test Generation',
+			'text'   => 'Each case moves from draft to ready to approved. A human stays in the loop. Nothing becomes a release check because a model sounded sure.',
+			'output' => 'approved cases',
 		),
 		array(
 			'icon'   => 'i-tools',
-			'title'  => 'Plans and runs',
-			'text'   => 'The same place you approve a case is the place you plan and execute it. Pass, fail and skip stay visible.',
-			'output' => 'Planned run',
+			'title'  => 'Test Planning and Run Management',
+			'text'   => 'You approve a case in the same place where you plan and run it. Pass, fail, and skip all stay visible.',
+			'output' => 'planned run',
 		),
 		array(
 			'icon'   => 'i-globe',
-			'title'  => 'Release signal',
-			'text'   => 'Impact and defects through GitHub and Jira. PASS / WARN / BLOCK on the cut. Scripts from approved steps are reviewed, stored and reused.',
+			'title'  => 'QA Release Gate: PASS, WARN or BLOCK',
+			'text'   => 'TestsBuddi reads impact and defects through GitHub and Jira. It gives a PASS, WARN, or BLOCK signal for the release. Scripts from approved steps are reviewed, stored, and reused.',
 			'output' => 'PASS / WARN / BLOCK',
 		),
 	),
-	'boundaryLabel' => 'What this is',
-	'boundary'      => 'This is the in house platform. The matching service is <a href="' . ow_home( '/services/ai-assisted-test-case-generation' ) . '">AI assisted cases</a>. theTestRo runs approved steps when the pack needs automation. There is no public product site.',
-	'spotlight'     => function () {
+	'boundaryLabel'   => 'What This Is',
+	'boundary'        => 'This is our in-house platform. The matching service is <a href="' . ow_home( '/services/ai-assisted-test-case-generation' ) . '">AI-Assisted Test Case Generation</a>. theTestRo runs approved steps when the pack needs automation. There is no public product site.',
+	'spotlight'       => function () {
+		?>
+		<div class="fr-callout reveal">
+			<div>
+				<h2>Where Approved Steps Run: theTestRo</h2>
+				<p>TestsBuddi governs the case. theTestRo runs the signed pack. Healing follows rules you can inspect. A person still signs.</p>
+			</div>
+		</div>
+		<?php
 		ow_accelerator_callout(
 			array(
 				'kicker' => 'Where approved steps run',
@@ -136,89 +147,89 @@ $p = array(
 				'steps'  => array(
 					array(
 						'n'     => 'Approve',
-						'title' => 'A human moves the case',
-						'text'  => 'Draft to ready to approved. Unsigned model output is not a test strategy.',
+						'title' => 'Approve',
+						'text'  => 'A human moves the case from draft to ready to approved. Unsigned model output is not a test strategy.',
 					),
 					array(
 						'n'     => 'Run',
-						'title' => 'theTestRo executes what was signed',
-						'text'  => 'Heals are logged. Failures name a step. Playwright export exists when the repo needs code.',
+						'title' => 'Run',
+						'text'  => 'theTestRo runs what was signed. Heals are logged. Failures name a step. Playwright export is available when the repo needs code.',
 					),
 					array(
 						'n'     => 'Gate',
-						'title' => 'PASS, WARN or BLOCK',
-						'text'  => 'The cut gets a signal a release owner can read. Green is not safe until a named engineer approves the recommendation.',
+						'title' => 'Gate',
+						'text'  => 'The release gets a PASS, WARN, or BLOCK signal that a release owner can read. Green is not safe until a named engineer approves the recommendation.',
 					),
 				),
 				'footer' => 'Both tools are built and used by Optimworks. They are not licensed or rebadged. Nothing runs silently.',
 			)
 		);
 	},
-	'deliveryTitle'  => 'Review the draft before it becomes a gate.',
-	'deliveryText'   => 'Each phase has a named owner and an output your engineering team can inspect.',
-	'delivery'       => array(
+	'deliveryTitle'   => 'How the Work Runs',
+	'deliveryText'    => 'Review the draft before it becomes a gate. Each step has a named owner and an output your engineering team can inspect.',
+	'delivery'        => array(
 		array(
-			'phase'  => 'Intake',
-			'owner'  => 'QA lead + product owner',
-			'text'   => 'Connect Jira, GitHub and the knowledge already in the team. Name the coverage whose absence would cost the most.',
-			'output' => 'Intake map',
+			'phase'  => 'Intake (QA lead and product owner)',
+			'owner'  => 'QA lead and product owner',
+			'text'   => 'Connect Jira, GitHub, and the knowledge your team already has. Name the coverage that would cost the most if it were missing.',
+			'output' => 'intake map',
 		),
 		array(
-			'phase'  => 'Draft',
+			'phase'  => 'Draft (QA engineer)',
 			'owner'  => 'QA engineer',
-			'text'   => 'Produce first pass cases from that material. Drafts remain drafts until review.',
-			'output' => 'Draft set',
+			'text'   => 'Create first-pass cases from that material. Drafts stay drafts until review.',
+			'output' => 'draft set',
 		),
 		array(
-			'phase'  => 'Approve',
+			'phase'  => 'Approve (experienced QA engineer)',
 			'owner'  => 'Experienced QA engineer',
-			'text'   => 'Review, revise or reject. Record why a draft did not enter the pack.',
-			'output' => 'Approved cases',
+			'text'   => 'Review, revise, or reject each draft. Record why a draft did not enter the pack.',
+			'output' => 'approved cases',
 		),
 		array(
-			'phase'  => 'Gate',
+			'phase'  => 'Gate (named QA owner)',
 			'owner'  => 'Named QA owner',
-			'text'   => 'Plan, run and attach a PASS / WARN / BLOCK signal. Scripts from approved steps are read before they run.',
-			'output' => 'Release signal',
+			'text'   => 'Plan and run the pack, then attach a PASS, WARN, or BLOCK signal. Scripts from approved steps are read before they run.',
+			'output' => 'release signal',
 		),
 		array(
-			'phase'  => 'Handover',
+			'phase'  => 'Handover (named QA owner)',
 			'owner'  => 'Named QA owner',
 			'text'   => 'Leave a named owner who can explain the last approval and the next intake.',
-			'output' => 'Owned pack',
+			'output' => 'owned pack',
 		),
 	),
-	'ownershipTitle' => 'The next story should not depend on the original drafter.',
-	'ownershipHead'  => 'A generated folder is not useful if nobody can defend it at the gate.',
-	'ownershipText'  => 'TestsBuddi work is complete when the sources, the review record and the release signal can be understood by the people who inherit them.',
-	'ownershipItems' => array(
-		array( 'Sources', 'Drafts start from Jira, GitHub and knowledge your team already owns.' ),
-		array( 'Review', 'Every case that enters the pack has a human decision attached.' ),
-		array( 'Gate', 'PASS, WARN or BLOCK is written. A feeling is not a release signal.' ),
+	'ownershipTitle'  => 'Who Owns the Outcome',
+	'ownershipHead'   => 'The next story should not depend on the original drafter.',
+	'ownershipText'   => 'A generated folder is not useful if nobody can defend it at the gate. The work is done when the people who inherit it can understand the sources, the review record, and the release signal.',
+	'ownershipItems'  => array(
+		array( 'Sources', 'Drafts start from Jira, GitHub, and knowledge your team already owns.' ),
+		array( 'Review', 'Every case in the pack has a human decision attached.' ),
+		array( 'Gate', 'PASS, WARN, or BLOCK is written down. A feeling is not a release signal.' ),
 		array( 'Continuity', 'A named owner can explain the last approval and the next gap.' ),
 	),
-	'ownershipIcon'  => 'i-bot',
-	'proofTitle'     => 'A review record, not a remembered prompt.',
-	'proofText'      => 'You receive a source map, reviewed coverage and a release signal your team can own.',
-	'proofLeft'      => array(
+	'ownershipIcon'   => 'i-bot',
+	'proofTitle'      => 'What You Receive',
+	'proofText'       => 'You get a review record, not a remembered prompt. That means a source map, reviewed coverage, and a release signal your team can own.',
+	'proofLeft'       => array(
 		'kicker' => 'Intake',
 		'title'  => 'Sources you already have',
-		'text'   => 'Jira, GitHub and knowledge written so drafts cannot invent a parallel product.',
+		'text'   => 'Jira, GitHub, and team knowledge are written down, so drafts cannot invent a parallel product.',
 	),
-	'proofMid'       => array(
+	'proofMid'        => array(
 		'from'  => 'Draft',
 		'to'    => 'Approve',
 		'title' => 'Decisions you can inspect',
-		'text'  => 'Accepted, revised and rejected cases remain visible so ownership is clear.',
+		'text'  => 'Accepted, revised, and rejected cases stay visible, so ownership is clear.',
 	),
-	'proofRight'     => array(
+	'proofRight'      => array(
 		'kicker' => 'Gate',
 		'title'  => 'What still needs a person',
-		'text'   => 'What entered coverage, what was deferred and what still needs a human.',
+		'text'   => 'You see what entered coverage, what was deferred, and what still needs a human.',
 	),
-	'ecoTitle' => 'Connect where the team already lives.',
-	'ecoText'  => 'Clients already file work in Jira and ship from GitHub. TestsBuddi meets them there. We do not open with an import catalogue.',
-	'tools'    => array(
+	'ecoTitle'        => 'Tools on the Engagement',
+	'ecoText'         => 'Connect where the team already works. Clients file work in Jira and ship from GitHub. TestsBuddi meets them there. We do not open with an import catalog.',
+	'tools'           => array(
 		array(
 			't'     => 'Platform',
 			'tools' => array(
@@ -244,30 +255,32 @@ $p = array(
 			),
 		),
 	),
-	'engageTitle'  => 'Start with the coverage whose absence would cost the most.',
-	'engage'       => array(
+	'engageTitle'     => 'How to Start',
+	'engage'          => array(
 		array(
 			'label' => 'Establish',
 			'title' => 'Pilot Week',
-			'text'  => 'Draft and review coverage for one critical area in your tools before committing to a broader programme.',
+			'text'  => 'We draft and review coverage for one critical area in your tools before you commit to a wider program.',
 		),
 		array(
 			'label' => 'Build',
 			'title' => 'Embedded case design',
-			'text'  => 'Engineers work inside your cadence to keep intake, review and approved coverage current as stories change.',
+			'text'  => 'Our engineers work in your cadence. Intake, review, and approved coverage stay current as stories change.',
 		),
 		array(
 			'label' => 'Operate',
 			'title' => 'Managed coverage design',
-			'text'  => 'Optimworks operates the agreed drafting and review while your team retains the suite and the release decision.',
+			'text'  => 'Optimworks runs the agreed drafting and review. Your team keeps the suite and the release decision.',
 		),
 	),
-	'faqTitle'     => 'Set the review rule before the draft grows.',
-	'faq'          => $faq,
-	'closeEyebrow' => 'Start with one area',
-	'closeTitle'   => 'Prove one slice of reviewed coverage in your tools.',
-	'closeText'    => 'Bring the stories, the existing suite and the gap that concerns your team. We will identify the smallest useful slice for drafting that an engineer can stand behind.',
-	'closeLink'    => 'Or discuss the current suite',
+	'faqTitle'        => 'Frequently Asked Questions',
+	'faq'             => $faq,
+	'closeEyebrow'    => 'Start with One Area',
+	'closeTitle'      => 'Prove one slice of reviewed coverage in your tools.',
+	'closeText'       => 'Bring the stories, your existing suite, and the gap that worries your team. We will find the smallest useful slice for drafting that an engineer can stand behind.',
+	'closeLink'       => 'Discuss your current suite',
+	'closeCta'        => 'Start a Pilot Week',
+	'closeHref'       => '/contact#pilot',
 );
 
 get_header();

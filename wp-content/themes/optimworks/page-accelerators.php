@@ -15,28 +15,24 @@ $ow_img = get_template_directory_uri() . '/assets/images';
 
 $faq = array(
 	array(
-		'q' => 'Are these products we licence?',
-		'a' => 'No. Both were built in house and are used by Optimworks on client engagements. They are not licensed or white labelled products.',
+		'q' => 'What is theTestRo?',
+		'a' => 'theTestRo is our no-code test automation tool for web and APIs. It records tests, replays them across environments, and repairs broken locators with written rules.',
 	),
 	array(
-		'q' => 'Do we have to use both?',
-		'a' => 'No. They address different needs. theTestRo supports deterministic test automation. TestsBuddi supports test generation, review, management and release gates.',
+		'q' => 'What is TestsBuddi?',
+		'a' => 'TestsBuddi is our governed QA platform. It drafts tests from your sources, manages review and holds plans, runs, and release gates.',
+	),
+	array(
+		'q' => 'Does a language model run my tests?',
+		'a' => 'No. theTestRo does not use an LLM in the run. Its self-healing follows written rules, and every change is logged.',
+	),
+	array(
+		'q' => 'Who approves AI-generated test cases?',
+		'a' => 'An experienced engineer reviews every draft. Only approved cases become scripts. A named engineer signs the release.',
 	),
 	array(
 		'q' => 'Can we keep our existing Playwright or Selenium suite?',
-		'a' => 'Existing automation is reviewed as part of scoping. The recommended approach depends on your current suite, frameworks and ownership requirements.',
-	),
-	array(
-		'q' => 'Does TestsBuddi have a public product site?',
-		'a' => 'No. It is used on Optimworks engagements. theTestRo has a public site at thetestro.com.',
-	),
-	array(
-		'q' => 'How is this different from the AI services?',
-		'a' => 'The accelerators support delivery. The services define the engineering work, scope and outcomes agreed with the client.',
-	),
-	array(
-		'q' => 'Where does AI Managed QA sit?',
-		'a' => 'It is an engagement model in which Optimworks manages an agreed QA scope, including planning, execution, reporting and recommendations.',
+		'a' => 'Yes. Your current tools stay first-class. We consider them when we scope the work, and our tools are options, not requirements.',
 	),
 );
 
@@ -61,22 +57,13 @@ ow_service_frame_start();
 							<?php echo ow_icon( 'i-tools' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<span>Not licensed</span>
 							<i aria-hidden="true"></i>
-							<span>Not white labelled</span>
+							<span>Not white-labeled</span>
 							<i aria-hidden="true"></i>
 							<span>Used on the work</span>
 						</div>
 						<p class="fr-lede an d3">
-							theTestRo provides no code automation for web and APIs, with capture, replay and
-							rules based self healing. Execution does not depend on an LLM. TestsBuddi supports
-							test generation, knowledge, review, plans, runs and release gates. Engineers
-							review generated test steps before scripts are used.
+							Optimworks builds its own AI-powered QA tools. theTestRo gives you no-code test automation for web and APIs. TestsBuddi helps draft, review, and release tests. Both are used on real client work. They are not licensed or white-labeled. Engineers review the output, and a named engineer signs the release.
 						</p>
-						<div class="fr-covers an d3" aria-label="Accelerator coverage">
-							<span>theTestRo</span>
-							<span>TestsBuddi</span>
-							<span>Managed QA</span>
-							<span>Audit trail</span>
-						</div>
 						<div class="hero-ctas an d4">
 							<a href="<?php echo ow_home( '/contact#form' ); ?>" class="btn btn-brand">
 								Talk to an engineer <?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -104,8 +91,8 @@ ow_service_frame_start();
 				ow_flow_head(
 					'01',
 					'Where they help',
-					'Use automation without losing review.',
-					'The tools support test design, execution and release evidence while engineers remain responsible for product context and recommendations.'
+					'Where These Tools Help',
+					'Use automation without losing review. The tools support test design, running tests, and release evidence. Engineers stay responsible for product context and for the final advice.'
 				);
 				?>
 				<div class="ac-triggers stag reveal">
@@ -115,37 +102,34 @@ ow_service_frame_start();
 						</span>
 						<h3>Test design needs a faster first draft</h3>
 						<p>
-							Existing requirements, issues and product knowledge can provide the starting point
-							for structured test cases.
+							Your requirements, issues, and product notes can be the starting point for structured test cases.
 						</p>
 					</article>
 					<article>
 						<span class="fr-trigger-mark" aria-hidden="true">
 							<?php echo ow_icon( 'i-bot' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</span>
-						<h3>Interface changes disrupt automation</h3>
+						<h3>Interface changes break automation</h3>
 						<p>
-							Deterministic self healing can reduce locator maintenance while keeping changes
-							inspectable.
+							Deterministic self-healing cuts the work of fixing locators. Every change stays inspectable.
 						</p>
 					</article>
 					<article>
 						<span class="fr-trigger-mark" aria-hidden="true">
 							<?php echo ow_icon( 'i-gear' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</span>
-						<h3>Review needs clear governance</h3>
+						<h3>Review needs clear rules</h3>
 						<p>
-							Generated tests move through human review before approved steps become scripts.
+							Generated tests go through human review. Only approved steps become scripts.
 						</p>
 					</article>
 					<article>
 						<span class="fr-trigger-mark" aria-hidden="true">
 							<?php echo ow_icon( 'i-shield' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</span>
-						<h3>Release evidence is fragmented</h3>
+						<h3>Release evidence is scattered</h3>
 						<p>
-							Plans, runs and connected delivery information can support a clearer release
-							signal.
+							Plans, runs, and delivery data come together to give a clearer release signal.
 						</p>
 					</article>
 				</div>
@@ -158,24 +142,25 @@ ow_service_frame_start();
 				ow_flow_head(
 					'02',
 					'The two tools',
-					'One governs the draft. One keeps the suite alive.',
-					'TestsBuddi supports governed test design and theTestRo provides deterministic automation.'
+					'The Two Tools',
+					'One tool governs the draft. The other keeps the suite alive. TestsBuddi supports governed test design. theTestRo provides deterministic automation.'
 				);
 				?>
 				<div class="acc-pair reveal">
 					<article class="acc-prod is-featured">
 						<span class="acc-mono" aria-hidden="true">tR</span>
 						<span class="eyebrow">Deterministic runner</span>
-						<h3>theTestRo</h3>
+						<h3>theTestRo: No-Code Test Automation for Web and APIs</h3>
 						<p>
-							No code test automation for web and APIs. Record once, replay across environments
-							and keep suites stable with rules based self healing. No LLM in the run path.
+							theTestRo is a no-code test automation tool for web and APIs. You record a test once and replay it across environments. Rules-based self-healing keeps your suite stable.
 						</p>
 						<ul>
-							<li>No code recording and replay</li>
-							<li>Web and API in one platform</li>
-							<li>Rules based self healing, no LLM</li>
+							<li>No-code recording and replay</li>
+							<li>Web and API checks in one platform</li>
+							<li>Parallel runs</li>
+							<li>Self-healing you can inspect</li>
 						</ul>
+						<p>theTestRo has a public site at <a href="https://thetestro.com" rel="noopener" target="_blank">thetestro.com</a>.</p>
 						<a class="learn" href="<?php echo ow_home( '/thetestro' ); ?>">
 							theTestRo <?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</a>
@@ -183,29 +168,46 @@ ow_service_frame_start();
 					<article class="acc-prod">
 						<span class="acc-mono" aria-hidden="true">TB</span>
 						<span class="eyebrow">Governed platform</span>
-						<h3>TestsBuddi</h3>
+						<h3>TestsBuddi: AI Test Case Generation Tool</h3>
 						<p>
-							Generate structured tests from existing sources, maintain product knowledge and
-							manage human review before approved steps become scripts.
+							TestsBuddi is an AI test case generation tool with built-in governance. It drafts structured tests from sources you already have, such as Jira issues and product knowledge. It keeps a living knowledge base for each product.
 						</p>
 						<ul>
-							<li>Connections with Jira, GitHub and existing knowledge</li>
-							<li>PASS / WARN / BLOCK on the cut</li>
-							<li>Used on engagements. No public product site</li>
+							<li>Links with Jira and GitHub</li>
+							<li>Plans, runs, and reviews in one place</li>
+							<li>A release gate with PASS, WARN, or BLOCK</li>
 						</ul>
+						<p>TestsBuddi has no public product site. We use it on Optimworks engagements.</p>
 						<a class="learn" href="<?php echo ow_home( '/testsbuddi' ); ?>">
 							TestsBuddi <?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</a>
 					</article>
 				</div>
+				<div class="fr-callout reveal">
+					<div>
+						<h3>Self-Healing Test Automation Without an LLM</h3>
+						<p>Many tools let a language model rewrite your tests. theTestRo does not. Its self-healing follows written rules. That makes it deterministic test automation. You can see what changed and why, and no model runs in the test path.</p>
+					</div>
+				</div>
+				<div class="fr-callout reveal">
+					<div>
+						<h3>Human-Reviewed AI Test Generation</h3>
+						<p>TestsBuddi never moves a draft into the suite on its own. A person must accept, edit, or reject each case. Only approved cases become scripts. That is human-reviewed AI test generation.</p>
+					</div>
+				</div>
+				<div class="fr-callout reveal">
+					<div>
+						<h3>AI Test Management Platform and QA Release Gate</h3>
+						<p>As an AI test management platform, TestsBuddi holds your plans, runs, and results. It also acts as a QA release gate. It gives a clear PASS, WARN, or BLOCK signal, so release decisions rest on evidence. A person still makes the final call.</p>
+					</div>
+				</div>
 				<div class="au-boundary reveal">
-					<span>What this is</span>
+					<h2>What These Tools Are</h2>
 					<p>
-						Both tools were built and are used in house. They are not licensed or white
-						labelled. The matching services are
-						<a href="<?php echo ow_home( '/services/ai-assisted-test-automation' ); ?>">AI Assisted Test Automation</a>
+						Both tools were built in-house, and we use both. They are not licensed or white-labeled. The matching services are
+						<a href="<?php echo ow_home( '/services/ai-assisted-test-automation' ); ?>">AI-Assisted Test Automation</a>
 						and
-						<a href="<?php echo ow_home( '/services/ai-assisted-test-case-generation' ); ?>">AI assisted cases</a>.
+						<a href="<?php echo ow_home( '/services/ai-assisted-test-case-generation' ); ?>">AI-Assisted Test Case Generation</a>.
 					</p>
 				</div>
 			</div>
@@ -216,54 +218,54 @@ ow_service_frame_start();
 				<?php
 				ow_flow_head(
 					'03',
-					'How they sit',
-					'Understand, review, automate and assess.',
-					'A governed path from source material to reviewed tests, execution evidence and a release recommendation.'
+					'How they work',
+					'How They Work Together',
+					'The path runs from source material to reviewed tests, run evidence, and a release recommendation.'
 				);
 				?>
 				<ol class="ac-delivery">
 					<li class="reveal">
 						<div class="au-delivery-copy">
 							<span>TestsBuddi</span>
-							<h3>Understand</h3>
-							<p>Read the product, the stories and the suite you already have.</p>
+							<h3>Understand (TestsBuddi)</h3>
+							<p>Read the product, the stories, and the suite you already have.</p>
 						</div>
 						<div class="au-delivery-output">
 							<span>Output</span>
-							<b>Intake map</b>
+							<b>intake map</b>
 						</div>
 					</li>
 					<li class="reveal">
 						<div class="au-delivery-copy">
 							<span>Experienced engineer</span>
-							<h3>Review</h3>
-							<p>Accept, edit or reject drafts before they become approved tests.</p>
+							<h3>Review (experienced engineer)</h3>
+							<p>Accept, edit, or reject each draft before it becomes an approved test.</p>
 						</div>
 						<div class="au-delivery-output">
 							<span>Output</span>
-							<b>Approved cases</b>
+							<b>approved cases</b>
 						</div>
 					</li>
 					<li class="reveal">
 						<div class="au-delivery-copy">
 							<span>theTestRo</span>
-							<h3>Automate</h3>
-							<p>Record, replay and maintain approved automation without an LLM.</p>
+							<h3>Automate (theTestRo)</h3>
+							<p>Record, replay, and maintain approved automation, with no LLM in the run.</p>
 						</div>
 						<div class="au-delivery-output">
 							<span>Output</span>
-							<b>Runnable pack</b>
+							<b>runnable pack</b>
 						</div>
 					</li>
 					<li class="reveal">
 						<div class="au-delivery-copy">
 							<span>Named engineer</span>
-							<h3>Review evidence</h3>
+							<h3>Review evidence (named engineer)</h3>
 							<p>Use test results and release context to make a recommendation.</p>
 						</div>
 						<div class="au-delivery-output">
 							<span>Output</span>
-							<b>Release evidence</b>
+							<b>release evidence</b>
 						</div>
 					</li>
 				</ol>
@@ -276,8 +278,8 @@ ow_service_frame_start();
 				ow_flow_head(
 					'04',
 					'Compare',
-					'Which tool does which job.',
-					'Complementary problems. Neither tool makes the final call.'
+					'Which Tool Does Which Job',
+					'The two tools solve different problems. Neither makes the final call.'
 				);
 				?>
 				<div class="reveal" style="overflow-x: auto;">
@@ -292,28 +294,18 @@ ow_service_frame_start();
 						<tbody>
 							<tr>
 								<td>Job</td>
-								<td>No code web and API automation that stays runnable</td>
-								<td>Governed QA from a requirement to a release signal</td>
+								<td>No-code web and API automation that stays runnable</td>
+								<td>Governed QA from requirement to release signal</td>
 							</tr>
 							<tr>
-								<td>How it thinks</td>
-								<td>
-									Record, replay and rules based heals. Not a silent language model rewrite.
-								</td>
-								<td>
-									Knowledge backed drafts. A person still moves a case from draft to approved.
-								</td>
+								<td>How it works</td>
+								<td>Record, replay, and rules-based heals</td>
+								<td>Knowledge-backed drafts, reviewed by a person</td>
 							</tr>
 							<tr>
 								<td>You get</td>
-								<td>
-									No code recording, web and API checks, parallel runs and inspectable self
-									healing
-								</td>
-								<td>
-									Intake from what you have, a living knowledge base and a PASS / WARN / BLOCK
-									gate
-								</td>
+								<td>Recording, web and API checks, parallel runs, inspectable heals</td>
+								<td>Intake from your sources, a knowledge base and a PASS, WARN or BLOCK gate</td>
 							</tr>
 							<tr>
 								<td>Public site</td>
@@ -322,7 +314,7 @@ ow_service_frame_start();
 										thetestro.com
 									</a>
 								</td>
-								<td>None. Used on Optimworks engagements.</td>
+								<td>None. Used on our engagements</td>
 							</tr>
 							<tr>
 								<td></td>
@@ -348,30 +340,28 @@ ow_service_frame_start();
 				<?php
 				ow_flow_head(
 					'05',
-					'The other side of the work',
-					'Testing for AI systems and generated code.',
-					'Related services cover LLM features, agents and AI generated code.'
+					'Related services',
+					'Testing for AI Systems and AI-Written Code',
+					'These tools help with QA work. Other services cover the AI you ship.'
 				);
 				?>
 				<div class="acc-keep reveal">
 					<article class="split-card">
-						<h3>AI authored code</h3>
+						<h3>AI-generated code validation</h3>
 						<p>
-							Independent testing of AI generated code for correctness, edge cases and security
-							risks.
+							Independent checks of AI-written code for correctness, edge cases, and security risks.
 						</p>
 						<a class="learn" href="<?php echo ow_home( '/services/ai-generated-code-validation' ); ?>">
-							AI generated code validation <?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							AI-generated code validation <?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</a>
 					</article>
 					<article class="split-card">
-						<h3>The features you ship</h3>
+						<h3>GenAI and LLM application testing</h3>
 						<p>
-							GenAI applications, agents and prompts need testing against intended behaviour and
-							product risk.
+							Tests for AI features, agents, and prompts against the behavior and risks you expect.
 						</p>
 						<a class="learn" href="<?php echo ow_home( '/services/genai-llm-application-testing' ); ?>">
-							GenAI and LLM testing <?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							GenAI and LLM application testing <?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</a>
 					</article>
 				</div>
@@ -383,18 +373,16 @@ ow_service_frame_start();
 				<?php
 				ow_flow_head(
 					'06',
-					'When we run the function',
-					'A managed option for ongoing QA.',
-					'Optimworks can manage an agreed QA scope while testing assets remain in the systems agreed with the client.'
+					'Managed QA',
+					'Managed QA with AI Tools',
+					'Optimworks can run an agreed QA scope for you, with the tools above. Test assets stay in the systems you choose.'
 				);
 				?>
 				<div class="au-ownership reveal">
 					<div>
-						<span class="eyebrow">Ownership principle</span>
-						<h3>Defined scope and clear responsibilities.</h3>
+						<span class="eyebrow">Ownership</span>
 						<p>
-							The managed model covers agreed planning, execution, reporting and release
-							recommendations.
+							Optimworks can run an agreed QA scope for you, with the tools above. Test assets stay in the systems you choose.
 						</p>
 					</div>
 					<div class="au-ownership-list">
@@ -402,32 +390,30 @@ ow_service_frame_start();
 							<?php echo ow_icon( 'i-shield' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<div>
 								<h4>You keep</h4>
-								<p>Repositories, pipelines and test assets held in agreed client systems.</p>
+								<p>Repositories, pipelines, and test assets, held in systems you agree on.</p>
 							</div>
 						</article>
 						<article>
 							<?php echo ow_icon( 'i-gear' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<div>
 								<h4>We run</h4>
-								<p>The agreed testing cadence, evidence review and reporting.</p>
+								<p>The agreed testing cadence, evidence review, and reporting.</p>
 							</div>
 						</article>
 						<article>
 							<?php echo ow_icon( 'i-users' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<div>
 								<h4>Who reviews</h4>
-								<p>
-									Named engineering contacts review evidence and communicate recommendations.
-								</p>
+								<p>Named engineers review evidence and share the recommendation.</p>
 							</div>
 						</article>
 						<article>
 							<?php echo ow_icon( 'i-compass' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<div>
-								<h4>The door</h4>
+								<h4>How it starts</h4>
 								<p>
-									Pilot Week is still how we start. <a href="<?php echo ow_home( '/how-we-work' ); ?>">How we work</a>
-									explains the three shapes.
+									Pilot Week is still how we start. <a href="<?php echo ow_home( '/how-we-work' ); ?>">How We Work</a>
+									explains the three options.
 								</p>
 							</div>
 						</article>
@@ -447,13 +433,13 @@ ow_service_frame_start();
 				ow_flow_head(
 					'07',
 					'Technology fit',
-					'Your stack stays first class.',
-					'Existing tools and frameworks are considered when the engagement is scoped.'
+					'Your Stack Stays First-Class',
+					'We look at your existing tools and frameworks when we scope the work.'
 				);
 				ow_logo_bench(
 					array(
 						array(
-							't'     => 'In house',
+							't'     => 'In-house',
 							'tools' => array(
 								array( 'name' => 'theTestRo', 'mark' => 'tR' ),
 								array( 'name' => 'TestsBuddi', 'mark' => 'TB' ),
@@ -483,7 +469,7 @@ ow_service_frame_start();
 
 		<section class="band">
 			<div class="wrap">
-				<?php ow_flow_head( '08', 'Questions', 'Clarify scope, ownership and tool fit.' ); ?>
+				<?php ow_flow_head( '08', 'Questions', 'Frequently Asked Questions' ); ?>
 				<?php ow_service_faq( $faq ); ?>
 			</div>
 		</section>
@@ -493,15 +479,15 @@ ow_service_frame_start();
 				<div class="fr-finale">
 					<div>
 						<span class="eyebrow">Start with proof</span>
-						<h2>Start with a focused scope.</h2>
-						<p>Tell us about your current suite, product risks and delivery priorities.</p>
+						<h2>Start with a Focused Scope</h2>
+						<p>Start with proof. Tell us about your current suite, your product risks, and your delivery priorities. We will propose a focused scope.</p>
 					</div>
 					<div class="fr-close-actions">
 						<a href="<?php echo ow_home( '/contact#pilot' ); ?>" class="btn btn-brand">
 							Start a Pilot Week <?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</a>
 						<a href="<?php echo ow_home( '/contact#form' ); ?>" class="fr-close-link">
-							Or discuss the current suite
+							Discuss your current suite
 						</a>
 					</div>
 				</div>

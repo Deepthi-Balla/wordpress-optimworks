@@ -3,7 +3,7 @@
 Template Name: Accessibility Testing
 */
 /**
- * Accessibility Testing — custom Core QA page (not ServiceBuyingPage).
+ * Accessibility Testing — ServiceBuyingPage via ow_render_service_buying_page.
  *
  * @package OptimWorks
  */
@@ -11,479 +11,239 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$ow_img = get_template_directory_uri() . '/assets/images';
-
-$faq = array(
-	array(
-		'q' => 'Do you only run an automated scan?',
-		'a' => 'A scan can be an input. The service exercises agreed journeys with keyboard and assistive technology, with evidence a later engineer can verify and a named view of residual risk against the agreed standard.',
+$p = array(
+	'crumb'           => 'Accessibility testing',
+	'kicker'          => 'Core QA Services',
+	'title'           => 'Accessibility Testing Services Company',
+	'heroTitleHtml'   => 'Accessibility Testing<br><span>Services</span><br>Company',
+	'heroDescription' => 'Optimworks provides accessibility testing services for websites and web apps. We test keyboard use, screen readers, contrast, and forms against a named WCAG level. Every finding comes with evidence another engineer can verify. Your owner keeps the release decision.',
+	'heroCta'         => 'Talk to an engineer',
+	'ghostCta'        => 'See what this covers',
+	'signalIcon'      => 'i-users',
+	'signal'          => array( 'Standard agreed', 'Keyboard exercised', 'Reader evidenced' ),
+	'lede'            => 'Optimworks provides accessibility testing services for websites and web apps. We test keyboard use, screen readers, contrast, and forms against a named WCAG level. Every finding comes with evidence another engineer can verify. Your owner keeps the release decision.',
+	'covers'          => array( 'WCAG 2.2', 'Keyboard', 'Screen readers', 'Contrast', 'Forms', 'Evidence' ),
+	'cta'             => 'Talk to an engineer',
+	'scopeId'         => 'a11y-scope',
+	'image'           => 'accessibility-testing-concept.jpg',
+	'imageAlt'        => 'Accessibility path from audit and keyboard through screen reader and contrast to a named conformance report',
+	'heroBg'          => 'accessibility-testing-background.jpg',
+	'triggerTitle'    => 'When a Journey Works with a Mouse but Blocks Other Users',
+	'triggerText'     => 'Keyboard, focus, screen reader, and contrast checks give evidence that scans cannot. That evidence matters for real users and for web accessibility compliance.',
+	'triggers'        => array(
+		array(
+			'icon'  => 'i-monitor',
+			'title' => 'Keyboard users cannot complete key journeys',
+			'text'  => 'Mouse-based checks pass. Tab order, focus and keyboard use were never verified.',
+		),
+		array(
+			'icon'  => 'i-compass',
+			'title' => 'Automated scan results lack context',
+			'text'  => 'You have a list of issues. There are no agreed journeys, no named standard, and no evidence your owner can act on.',
+		),
+		array(
+			'icon'  => 'i-users',
+			'title' => 'Design review has not verified the build',
+			'text'  => 'Labels and colours look right. Screen reader announcements were never tested.',
+		),
+		array(
+			'icon'  => 'i-gear',
+			'title' => 'Fixes are closed without a retest',
+			'text'  => 'A ticket changes status. Nobody repeated the original keyboard or screen reader path.',
+		),
 	),
-	array(
-		'q' => 'Which WCAG level do you test against?',
-		'a' => 'The brief names the standard. WCAG 2.2 Level AA is the usual commercial target. A different level is used when your product owner requires it. We do not substitute a generic badge for that agreement.',
+	'scopeTitle' => 'What We Cover: WCAG 2.2 AA Testing for Agreed Journeys',
+	'scopeText'  => 'Our accessibility testing services check the journeys that matter against a named standard. Functional Testing still covers typical user behaviour.',
+	'scope'      => array(
+		array(
+			'icon'   => 'i-compass',
+			'title'  => 'Agreed Journeys and Standard',
+			'text'   => 'We record the journeys, platforms, and WCAG level before testing starts. Every finding then ties to a clear brief.',
+			'output' => 'named standard',
+		),
+		array(
+			'icon'   => 'i-monitor',
+			'title'  => 'Keyboard Accessibility Testing',
+			'text'   => 'Our keyboard accessibility testing checks tab order, visible focus, traps, and use without a pointer. A person must be able to finish the journey from the keyboard.',
+			'output' => 'keyboard results',
+		),
+		array(
+			'icon'   => 'i-users',
+			'title'  => 'Screen Reader Testing',
+			'text'   => 'Our screen reader testing checks names, roles, states, and announcements on the agreed journeys. We use the screen readers we agree with you.',
+			'output' => 'reader results',
+		),
+		array(
+			'icon'   => 'i-pulse',
+			'title'  => 'Contrast and Alternatives',
+			'text'   => 'We check colour contrast, text alternatives and control names. Content should not depend on sight alone.',
+			'output' => 'contrast evidence',
+		),
+		array(
+			'icon'   => 'i-gear',
+			'title'  => 'Forms and Errors',
+			'text'   => 'We check labels, required fields, error text, and recovery. A blocked form must be announced and easy to fix.',
+			'output' => 'form evidence',
+		),
+		array(
+			'icon'   => 'i-book',
+			'title'  => 'WCAG Compliance Testing and Evidence',
+			'text'   => 'Our WCAG compliance testing logs each issue by criterion. The report names what held, what failed, and the risk that remains. Your authorised owner keeps the release decision.',
+			'output' => 'named report',
+		),
 	),
-	array(
-		'q' => 'How is this different from Functional Testing?',
-		'a' => 'Functional Testing asks whether a journey works as a typical user or operator experiences it. Accessibility testing asks whether the same journey can be completed with keyboard and assistive technology, against the agreed standard.',
+	'boundaryLabel' => 'Where this service stops',
+	'boundary'      => 'This service tests access with keyboard and assistive technology against a named standard. Typical user journeys belong to <a href="' . ow_home( '/services/functional-regression-testing' ) . '">Functional Testing</a>. Repeatable execution of approved checks belongs to <a href="' . ow_home( '/services/test-automation-services' ) . '">Automation Testing</a>.',
+	'spotlight'     => '<div class="fr-callout reveal"><div><h2>Why Website Accessibility Testing Needs More Than a Scan</h2><p>A scan is a good start. It cannot tell you whether a person can finish a task. Website accessibility testing needs engineers who work the real journeys with real assistive technology. Our accessibility audit services use both. Scans give the input. Engineers give the proof. Laws such as the ADA and the European Accessibility Act make that proof valuable. Testing gives you evidence. It does not replace legal advice.</p></div></div><div class="fr-callout reveal"><div><h2>Accessibility Testing for Websites and Web Apps</h2><p>Our accessibility testing for websites covers sign-in, search, checkout, forms, and content pages. We test on the browsers and platforms you agree with us. The method stays the same on every journey. We name the standard first, test second, and report third.</p></div></div>',
+	'deliveryTitle' => 'How the Work Runs: Name the Standard Before Testing',
+	'deliveryText'  => 'Each phase has a named owner and an output your product owner can inspect.',
+	'delivery'      => array(
+		array(
+			'phase'  => 'Scope (QA lead and product owner)',
+			'owner'  => 'QA lead and product owner',
+			'text'   => 'Agree on the journeys, platforms, assistive technology, and WCAG level. Testing does not start until that agreement is written.',
+			'output' => 'accessibility brief',
+		),
+		array(
+			'phase'  => 'Audit (QA engineer)',
+			'owner'  => 'QA engineer',
+			'text'   => 'Run automated checks as an input. Rank the results against your agreed journeys. A scan list is not the result.',
+			'output' => 'candidate list',
+		),
+		array(
+			'phase'  => 'Exercise (QA team)',
+			'owner'  => 'QA team',
+			'text'   => 'Work the agreed journeys with a keyboard and screen readers. Capture enough context for another engineer to reproduce each finding.',
+			'output' => 'findings and evidence',
+		),
+		array(
+			'phase'  => 'Report (named QA owner)',
+			'owner'  => 'Named QA owner',
+			'text'   => 'Rank findings by their effect on the agreed journeys. State the risk that remains against the named standard.',
+			'output' => 'accessibility report',
+		),
+		array(
+			'phase'  => 'Retest (named QA owner)',
+			'owner'  => 'Named QA owner',
+			'text'   => 'Retest agreed fixes on the same journeys. Update the risk view. Your authorised owner decides on release.',
+			'output' => 'updated recommendation',
+		),
 	),
-	array(
-		'q' => 'Do you test with real assistive technology?',
-		'a' => 'Yes on the agreed journeys and platforms. Automated checks find candidates. Keyboard and screen reader exercise produces the evidence used in the report.',
+	'ownershipTitle' => 'Who Owns the Outcome: Evidence and Retest Steps Stay with You',
+	'ownershipHead'  => 'Your team receives evidence it can reproduce and retest.',
+	'ownershipText'  => 'Our accessibility testing services leave the standard, journeys, evidence, and retest status with your product and engineering teams.',
+	'ownershipItems' => array(
+		array( 'Standard', 'Testing is measured against a named WCAG level and agreed journeys.' ),
+		array( 'Evidence', 'Each finding has enough context for another engineer to reproduce it.' ),
+		array( 'Report', 'The remaining risk is named. Your owner keeps the release decision.' ),
+		array( 'Continuity', 'A named owner on your team can explain the last report and the next retest.' ),
 	),
-	array(
-		'q' => 'What do we receive?',
-		'a' => 'The agreed standard and journeys, findings with enough evidence to reproduce them and a named view of residual risk. Your authorised owner retains the decision on what to fix and when to release.',
+	'ownershipIcon' => 'i-users',
+	'proofTitle'    => 'What You Keep: Reproducible Findings Against a Named WCAG Level',
+	'proofText'     => 'A generic pass rate does not show whether users can finish key journeys. We give you the agreed standard, the evidence, the impact, and the retest status.',
+	'proofLeft'     => array(
+		'kicker' => 'Standard',
+		'title'  => 'Standard named before work starts',
+		'text'   => 'Journeys, platforms, and WCAG level are recorded, so the work cannot drift into a generic scan.',
 	),
-	array(
-		'q' => 'Who owns the findings when you leave?',
-		'a' => 'You do from the first day. Evidence and the report remain in your systems. Handover includes a practical walkthrough and a named owner on your team.',
+	'proofMid' => array(
+		'from'  => 'Keyboard',
+		'to'    => 'Reader',
+		'title' => 'Findings you can reproduce',
+		'text'  => 'Each finding has enough context for another engineer to confirm it on the same journey.',
 	),
-);
-
-$scope = array(
-	array(
-		'icon'   => 'i-compass',
-		'title'  => 'Agreed journeys and standard',
-		'text'   => 'Journeys, platforms and the WCAG level recorded before testing starts so findings are tied to a clear brief.',
-		'output' => 'Named standard',
+	'proofRight' => array(
+		'kicker' => 'Verdict',
+		'title'  => 'Access still blocked',
+		'text'   => 'You see what held, what failed, and the risk that remains against the agreed standard.',
 	),
-	array(
-		'icon'   => 'i-monitor',
-		'title'  => 'Keyboard and focus',
-		'text'   => 'Tab order, visible focus, traps and operation without a pointer checked so a journey can be completed from the keyboard.',
-		'output' => 'Keyboard results',
+	'ecoTitle' => 'Tools on the Engagement',
+	'ecoText'  => 'We choose checks and platforms for your product. We work with the browsers, platforms, and delivery tools your team already uses and can own.',
+	'tools'    => array(
+		array(
+			't'     => 'Assessment',
+			'tools' => array(
+				ow_tool( 'lighthouse', 'Lighthouse' ),
+				ow_tool( 'w3c', 'W3C' ),
+				ow_tool( 'storybook', 'Storybook' ),
+				ow_tool( 'figma', 'Figma' ),
+			),
+		),
+		array(
+			't'     => 'Browsers',
+			'tools' => array(
+				ow_tool( 'chrome', 'Chrome' ),
+				ow_tool( 'firefox', 'Firefox' ),
+				ow_tool( 'safari', 'Safari' ),
+				ow_tool( 'edge', 'Edge' ),
+			),
+		),
+		array(
+			't'     => 'Platforms',
+			'tools' => array(
+				ow_tool( 'apple', 'Apple' ),
+				ow_tool( 'android', 'Android' ),
+			),
+		),
+		array(
+			't'     => 'CI and runners',
+			'tools' => array(
+				ow_tool( 'playwright', 'Playwright' ),
+				ow_tool( 'githubactions', 'GitHub Actions' ),
+				ow_tool( 'jenkins', 'Jenkins' ),
+				ow_tool( 'azuredevops', 'Azure DevOps' ),
+			),
+		),
 	),
-	array(
-		'icon'   => 'i-users',
-		'title'  => 'Screen reader behaviour',
-		'text'   => 'Names, roles, states and announcements exercised on agreed journeys with the selected screen readers.',
-		'output' => 'Reader results',
+	'engageTitle' => 'How to Start: Begin with the Journey That Costs Most to Get Wrong',
+	'engage'      => array(
+		array(
+			'label' => 'Establish',
+			'title' => 'Pilot Week',
+			'text'  => 'Prove one agreed journey with a keyboard and a screen reader in your environment. Do it before you commit to a broader programme.',
+		),
+		array(
+			'label' => 'Build',
+			'title' => 'Embedded Accessibility Testing',
+			'text'  => 'Our engineers work inside your release cadence. Keyboard, reader, and evidence stay current as the product changes.',
+		),
+		array(
+			'label' => 'Operate',
+			'title' => 'Managed Accessibility Quality',
+			'text'  => 'Optimworks runs the agreed testing and reporting. Your team keeps the product and the release decision.',
+		),
 	),
-	array(
-		'icon'   => 'i-pulse',
-		'title'  => 'Contrast and alternatives',
-		'text'   => 'Colour contrast, text alternatives and control names checked so content is not left as a visual assumption.',
-		'output' => 'Contrast evidence',
+	'faqTitle' => 'Frequently Asked Questions',
+	'faq'      => array(
+		array(
+			'q' => 'What are accessibility testing services?',
+			'a' => 'They check whether people can use your site with a keyboard, a screen reader, and other assistive technology. We test against a named WCAG level and give evidence your team can repeat.',
+		),
+		array(
+			'q' => 'What is WCAG 2.2 AA testing?',
+			'a' => 'WCAG 2.2 AA testing checks your journeys against the AA level of the Web Content Accessibility Guidelines, version 2.2. We log each issue by criterion, so you can see what to fix first.',
+		),
+		array(
+			'q' => 'Is an automated scan enough for website accessibility testing?',
+			'a' => 'No. A scan flags possible issues but cannot judge whether a person can finish a task. Engineers must work the real journeys with a keyboard and screen readers.',
+		),
+		array(
+			'q' => 'What do keyboard accessibility testing and screen reader testing cover?',
+			'a' => 'Keyboard accessibility testing checks tab order, focus, and use without a mouse. Screen reader testing checks names, roles, states, and announcements. Both run on journeys we agree with you.',
+		),
+		array(
+			'q' => 'What do accessibility audit services deliver?',
+			'a' => 'You get a report of findings by criterion, with evidence, impact, and fix priority. We retest agreed fixes. It is evidence against a named standard, not legal advice.',
+		),
 	),
-	array(
-		'icon'   => 'i-gear',
-		'title'  => 'Forms and errors',
-		'text'   => 'Labels, required fields, error text and recovery checked so a blocked form is announced and recoverable.',
-		'output' => 'Form evidence',
-	),
-	array(
-		'icon'   => 'i-book',
-		'title'  => 'Evidence and recommendation',
-		'text'   => 'A named report of what held, what failed and residual risk against the agreed standard. Your authorised owner retains the release decision.',
-		'output' => 'Named report',
-	),
-);
-
-$delivery = array(
-	array(
-		'phase'  => 'Scope',
-		'owner'  => 'QA lead + product owner',
-		'text'   => 'Agree journeys, platforms, assistive technology and the WCAG level. Testing does not start until that agreement is written.',
-		'output' => 'Accessibility brief',
-	),
-	array(
-		'phase'  => 'Audit',
-		'owner'  => 'QA engineer',
-		'text'   => 'Run automated checks as an input. Rank candidates against the agreed journeys rather than treating a scan list as the result.',
-		'output' => 'Candidate list',
-	),
-	array(
-		'phase'  => 'Exercise',
-		'owner'  => 'QA team',
-		'text'   => 'Work the agreed journeys with keyboard and screen readers. Capture enough context for another engineer to reproduce each finding.',
-		'output' => 'Findings and evidence',
-	),
-	array(
-		'phase'  => 'Report',
-		'owner'  => 'Named QA owner',
-		'text'   => 'Rank findings by impact to the agreed journeys. State residual risk against the named standard.',
-		'output' => 'Accessibility report',
-	),
-	array(
-		'phase'  => 'Retest',
-		'owner'  => 'Named QA owner',
-		'text'   => 'Retest agreed fixes on the same journeys and update the residual risk view. The decision to release remains with your authorised owner.',
-		'output' => 'Updated recommendation',
-	),
-);
-
-$triggers = array(
-	array(
-		'icon'  => 'i-monitor',
-		'title' => 'Keyboard users cannot complete key journeys',
-		'text'  => 'Mouse based checks pass, but tab order, focus and keyboard operation have not been verified.',
-	),
-	array(
-		'icon'  => 'i-compass',
-		'title' => 'Automated scan results lack context',
-		'text'  => 'A list of issues exists without agreed journeys, a named standard or evidence that helps an owner act.',
-	),
-	array(
-		'icon'  => 'i-users',
-		'title' => 'Design review has not verified implementation',
-		'text'  => 'Labels, alternatives and colour contrast may look correct while screen reader announcements remain untested.',
-	),
-	array(
-		'icon'  => 'i-gear',
-		'title' => 'Fixes are closed without retesting',
-		'text'  => 'A tracker status changes, but the original keyboard or screen reader path has not been repeated.',
-	),
-);
-
-$ownership = array(
-	array( 'Standard', 'Testing is measured against a named WCAG level and agreed journeys.' ),
-	array( 'Evidence', 'A finding includes enough context for another engineer to reproduce it.' ),
-	array( 'Report', 'Residual risk is named. Your owner retains the release decision.' ),
-	array( 'Continuity', 'A named owner on your team can explain the last report and the next retest.' ),
-);
-
-$engage = array(
-	array(
-		'label' => 'Establish',
-		'title' => 'Pilot Week',
-		'text'  => 'Prove one agreed journey with keyboard and a screen reader in your environment before committing to a broader programme.',
-	),
-	array(
-		'label' => 'Build',
-		'title' => 'Embedded accessibility testing',
-		'text'  => 'Engineers work inside your release cadence to keep keyboard, reader and evidence current as the product changes.',
-	),
-	array(
-		'label' => 'Operate',
-		'title' => 'Managed accessibility quality',
-		'text'  => 'Optimworks operates the agreed testing and reporting while your team retains the product and the release decision.',
-	),
+	'closeEyebrow' => 'Start with One Journey',
+	'closeTitle'   => 'Assess one agreed journey with a keyboard and a screen reader.',
+	'closeText'    => 'Bring the journey, the platforms, and the issue that worries your team. We will find the smallest useful slice for keyboard and screen reader evidence against a named standard.',
+	'closeLink'    => 'Or discuss the current access risk',
+	'closeCta'     => 'Start a Pilot Week',
+	'closeHref'    => '/contact#pilot',
 );
 
 get_header();
-ow_service_frame_start();
-?>
-	<div class="service-page fr-enterprise au-enterprise ac-page">
-		<section class="fr-hero">
-			<div class="wrap">
-				<nav class="sv-crumb" aria-label="Breadcrumb">
-					<a href="<?php echo ow_home( '/' ); ?>">Home</a>
-					<span>/</span>
-					<a href="<?php echo ow_home( '/services' ); ?>">Services</a>
-					<span>/</span>
-					<strong>Accessibility testing</strong>
-				</nav>
-				<div class="fr-hgrid fr-hgrid-visual">
-					<div class="fr-hcopy">
-						<div class="kicker an d1">Core QA Services</div>
-						<h1 class="an d2">
-							Accessibility Testing Services Company
-						</h1>
-						<div class="fr-ai-signal an d3">
-							<?php echo ow_icon( 'i-users' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<span>Standard agreed</span>
-							<i aria-hidden="true"></i>
-							<span>Keyboard exercised</span>
-							<i aria-hidden="true"></i>
-							<span>Reader evidenced</span>
-						</div>
-						<p class="fr-lede an d3">
-							Keyboard, screen reader, contrast and forms tested against a named WCAG level,
-							with evidence another engineer can verify.
-						</p>
-						<div class="fr-covers an d3" aria-label="Service coverage">
-							<span>WCAG 2.2</span>
-							<span>Keyboard</span>
-							<span>Screen readers</span>
-							<span>Contrast</span>
-							<span>Forms</span>
-							<span>Evidence</span>
-						</div>
-						<div class="hero-ctas an d4">
-							<a href="<?php echo ow_home( '/contact#form' ); ?>" class="btn btn-brand">
-								Talk to an engineer <?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							</a>
-							<a href="#a11y-scope" class="btn btn-ghost">
-								See what this covers
-							</a>
-						</div>
-					</div>
-					<figure class="fr-hero-art an d3">
-						<?php ow_service_workflow_hero( 'accessibility-testing-concept.jpg', 'Accessibility path from audit and keyboard through screen reader and contrast to a named conformance report' ); ?>
-					</figure>
-				</div>
-			</div>
-		</section>
-
-		<section class="band fr-trigger-band">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'01',
-					'The problem this service solves',
-					'A journey that works with a mouse may still block other users.',
-					'Keyboard, focus, screen reader and contrast checks provide evidence that automated scans alone cannot supply.'
-				);
-				?>
-				<div class="ac-triggers stag reveal">
-					<?php foreach ( $triggers as $item ) : ?>
-						<article>
-							<span class="fr-trigger-mark" aria-hidden="true">
-								<?php echo ow_icon( $item['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							</span>
-							<h3><?php echo esc_html( $item['title'] ); ?></h3>
-							<p><?php echo esc_html( $item['text'] ); ?></p>
-						</article>
-					<?php endforeach; ?>
-				</div>
-			</div>
-		</section>
-
-		<section class="band" id="a11y-scope">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'02',
-					'What we cover',
-					'Agreed journeys against a named standard.',
-					'The service proves keyboard, reader and contrast on the journeys that matter. Functional Testing remains responsible for typical user behaviour.'
-				);
-				?>
-				<div class="ac-scope stag reveal">
-					<?php foreach ( $scope as $item ) : ?>
-						<article>
-							<span class="ac-card-icon">
-								<?php echo ow_icon( $item['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							</span>
-							<h3><?php echo esc_html( $item['title'] ); ?></h3>
-							<p><?php echo esc_html( $item['text'] ); ?></p>
-							<b><?php echo esc_html( $item['output'] ); ?></b>
-						</article>
-					<?php endforeach; ?>
-				</div>
-				<div class="au-boundary reveal">
-					<span>Where this service stops</span>
-					<p>
-						This service tests access with keyboard and assistive technology against a named
-						standard. Typical user journeys belong to
-						<a href="<?php echo ow_home( '/services/functional-regression-testing' ); ?>">Functional Testing</a>. Repeatable
-						execution of approved checks belongs to
-						<a href="<?php echo ow_home( '/services/test-automation-services' ); ?>">Automation Testing</a>.
-					</p>
-				</div>
-			</div>
-		</section>
-
-		<section class="band band--alt">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'03',
-					'How the work runs',
-					'Name the standard before anything is exercised.',
-					'Each phase has a named owner and an output your product owner can inspect.'
-				);
-				?>
-				<ol class="ac-delivery">
-					<?php foreach ( $delivery as $i => $item ) : ?>
-						<li class="reveal">
-							<div class="au-delivery-copy">
-								<span><?php echo esc_html( $item['owner'] ); ?></span>
-								<h3><?php echo esc_html( $item['phase'] ); ?></h3>
-								<p><?php echo esc_html( $item['text'] ); ?></p>
-							</div>
-							<div class="au-delivery-output">
-								<span>Output</span>
-								<b><?php echo esc_html( $item['output'] ); ?></b>
-							</div>
-						</li>
-					<?php endforeach; ?>
-				</ol>
-			</div>
-		</section>
-
-		<section class="band">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'04',
-					'Who owns the outcome',
-					'Evidence and retest steps remain with your team.'
-				);
-				?>
-				<div class="au-ownership reveal">
-					<div>
-						<span class="eyebrow">Ownership principle</span>
-						<h3>Your team receives evidence it can reproduce and retest.</h3>
-						<p>
-							The standard, journeys, evidence and retest status remain available to product and
-							engineering teams after handover.
-						</p>
-					</div>
-					<div class="au-ownership-list">
-						<?php foreach ( $ownership as $row ) : ?>
-							<article>
-								<?php echo ow_icon( 'i-users' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-								<div>
-									<h4><?php echo esc_html( $row[0] ); ?></h4>
-									<p><?php echo esc_html( $row[1] ); ?></p>
-								</div>
-							</article>
-						<?php endforeach; ?>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<section class="band au-proof-band">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'05',
-					'What you keep',
-					'Reproducible findings against a named WCAG level.',
-					'Generic pass rates do not explain whether users can complete key journeys. We provide the agreed standard, evidence, impact and retest status.'
-				);
-				?>
-				<div class="au-proof reveal">
-					<article>
-						<strong>Standard</strong>
-						<h3>Named before work starts</h3>
-						<p>
-							Journeys, platforms and WCAG level recorded so the exercise cannot drift into a generic
-							scan.
-						</p>
-					</article>
-					<article class="is-featured">
-						<div>
-							<strong>Keyboard</strong>
-							<?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<strong>Reader</strong>
-						</div>
-						<h3>Findings you can reproduce</h3>
-						<p>
-							Each finding includes enough context for another engineer to confirm it on the same
-							journey.
-						</p>
-					</article>
-					<article>
-						<strong>Verdict</strong>
-						<h3>Access still blocked</h3>
-						<p>What held, what failed and the risk that remains against the agreed standard.</p>
-					</article>
-				</div>
-			</div>
-		</section>
-
-		<section class="band band--alt">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'06',
-					'Tools on the engagement',
-					'Checks and platforms selected for your product.',
-					'We work with the browsers, platforms and delivery tools your engineering team already uses and can own.'
-				);
-				ow_logo_bench(
-					array(
-						array(
-							't'     => 'Assessment',
-							'tools' => array(
-								ow_tool( 'lighthouse', 'Lighthouse' ),
-								ow_tool( 'w3c', 'W3C' ),
-								ow_tool( 'storybook', 'Storybook' ),
-								ow_tool( 'figma', 'Figma' ),
-							),
-						),
-						array(
-							't'     => 'Browsers',
-							'tools' => array(
-								ow_tool( 'chrome', 'Chrome' ),
-								ow_tool( 'firefox', 'Firefox' ),
-								ow_tool( 'safari', 'Safari' ),
-								ow_tool( 'edge', 'Edge' ),
-							),
-						),
-						array(
-							't'     => 'Platforms',
-							'tools' => array(
-								ow_tool( 'apple', 'Apple' ),
-								ow_tool( 'android', 'Android' ),
-							),
-						),
-						array(
-							't'     => 'CI and runners',
-							'tools' => array(
-								ow_tool( 'playwright', 'Playwright' ),
-								ow_tool( 'githubactions', 'GitHub Actions' ),
-								ow_tool( 'jenkins', 'Jenkins' ),
-								ow_tool( 'azuredevops', 'Azure DevOps' ),
-							),
-						),
-					)
-				);
-				?>
-			</div>
-		</section>
-
-		<section class="band">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'07',
-					'How to start',
-					'Start with the journey that would cost the most to get wrong.'
-				);
-				?>
-				<div class="au-engage ac-engage reveal">
-					<?php foreach ( $engage as $item ) : ?>
-						<article>
-							<span><?php echo esc_html( $item['label'] ); ?></span>
-							<h3><?php echo esc_html( $item['title'] ); ?></h3>
-							<p><?php echo esc_html( $item['text'] ); ?></p>
-						</article>
-					<?php endforeach; ?>
-				</div>
-			</div>
-		</section>
-
-		<section class="band band--alt">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'08',
-					'Questions before you buy',
-					'Agree the standard and journeys before testing.'
-				);
-				ow_service_faq( $faq );
-				?>
-			</div>
-		</section>
-
-		<section class="band band--alt2 au-close">
-			<div class="wrap reveal">
-				<div class="fr-finale">
-					<div>
-						<span class="eyebrow">Start with one journey</span>
-						<h2>Assess one agreed journey with keyboard and screen reader.</h2>
-						<p>
-							Bring the journey, the platforms and the finding that concerns your team. We will
-							identify the smallest useful slice for keyboard and screen reader evidence against
-							a named standard.
-						</p>
-					</div>
-					<div class="fr-close-actions">
-						<a href="<?php echo ow_home( '/contact#pilot' ); ?>" class="btn btn-brand">
-							Start a Pilot Week <?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						</a>
-						<a href="<?php echo ow_home( '/contact#form' ); ?>" class="fr-close-link">
-							Or discuss the current access risk
-						</a>
-					</div>
-				</div>
-			</div>
-		</section>
-	</div>
-<?php
-ow_service_frame_end();
+ow_render_service_buying_page( $p );
 get_footer();

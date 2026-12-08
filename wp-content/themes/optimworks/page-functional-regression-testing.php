@@ -3,7 +3,7 @@
 Template Name: Functional Regression Testing
 */
 /**
- * Functional & Regression Testing — custom Core QA page (not ServiceBuyingPage).
+ * Functional & Regression Testing — ServiceBuyingPage via ow_render_service_buying_page.
  *
  * @package OptimWorks
  */
@@ -11,532 +11,290 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$ow_img = get_template_directory_uri() . '/assets/images';
-
-$faq = array(
-	array(
-		'q' => 'How do you prioritise a large regression estate?',
-		'a' => 'We rank coverage by the cost and likelihood of failure. Revenue, trust, compliance and frequently changing journeys are tested first. Stable areas with lower risk remain visible in the coverage model but do not automatically receive the same execution depth on every release.',
-	),
-	array(
-		'q' => 'What remains manual and what should be automated?',
-		'a' => 'New behaviour, changed rules, exploratory work and scenarios requiring judgement begin with an engineer. Stable journeys that need repeatable execution can move into regression automation. We make that decision from risk and maintenance value, not from an automation percentage target.',
-	),
-	array(
-		'q' => 'Can you support business users during UAT?',
-		'a' => 'Yes. We prepare scenarios written for business users, suitable test data and an evidence structure for UAT. Business owners validate the decisions that belong to them while the QA team manages readiness, defects and retesting.',
-	),
-	array(
-		'q' => 'How is this different from Automation Testing?',
-		'a' => 'Functional and regression testing establishes what correct behaviour means and whether a release meets that expectation. Automation Testing builds the framework and CI/CD system that executes approved coverage repeatedly. The services work together but solve different problems.',
-	),
-	array(
-		'q' => 'Who makes the final release decision?',
-		'a' => 'Your authorised release owner retains the final decision. Optimworks provides a named QA recommendation with the tested scope, evidence, unresolved defects and residual risk needed to make that decision.',
-	),
-	array(
-		'q' => 'Can you work with our existing process and tools?',
-		'a' => 'Yes. We work inside the requirements, test management, defect and delivery systems your teams already use. The first step is to understand the current operating model before recommending any process or tooling change.',
-	),
-);
-
-$scope = array(
-	array(
-		'n'           => '01',
-		'icon'        => 'i-compass',
-		'title'       => 'Complete business journeys',
-		'description' => 'Customer, operator and partner workflows validated across connected systems, including state changes, notifications and downstream effects.',
-		'output'      => 'Journey coverage',
-	),
-	array(
-		'n'           => '02',
-		'icon'        => 'i-shield',
-		'title'       => 'Business rules and permissions',
-		'description' => 'Pricing, eligibility, approvals, roles and regulated rules tested across positive, negative and boundary conditions.',
-		'output'      => 'Rule and role evidence',
-	),
-	array(
-		'n'           => '03',
-		'icon'        => 'i-cloud',
-		'title'       => 'System and integration behaviour',
-		'description' => 'Application modules, APIs and third parties exercised together so a working screen cannot hide a failed handoff.',
-		'output'      => 'Integration results',
-	),
-	array(
-		'n'           => '04',
-		'icon'        => 'i-gear',
-		'title'       => 'Regression and change impact',
-		'description' => 'Existing behaviour revalidated according to what changed, the likely blast radius and the business importance of the affected journey.',
-		'output'      => 'Release regression',
-	),
-	array(
-		'n'           => '05',
-		'icon'        => 'i-monitor',
-		'title'       => 'Exploratory and usability risk',
-		'description' => 'Focused exploration of behaviours that scripted checks do not anticipate, guided by a clear charter and documented for product and engineering teams.',
-		'output'      => 'Exploratory findings',
-	),
-	array(
-		'n'           => '06',
-		'icon'        => 'i-users',
-		'title'       => 'UAT preparation and support',
-		'description' => 'Scenarios written for business users, suitable data, readiness checks and defect coordination without turning business users into the test team.',
-		'output'      => 'UAT evidence pack',
-	),
-);
-
-$delivery = array(
-	array(
-		'phase'  => 'Discover',
-		'owner'  => 'QA lead + product',
-		'text'   => 'Review the product, release scope, architecture, existing coverage and the consequences of failure.',
-		'output' => 'Release risk brief',
-	),
-	array(
-		'phase'  => 'Prioritise',
-		'owner'  => 'QA lead',
-		'text'   => 'Identify revenue, trust, compliance and frequently changing journeys. Agree what is in scope and what is consciously deferred.',
-		'output' => 'Prioritised journey map',
-	),
-	array(
-		'phase'  => 'Design',
-		'owner'  => 'QA engineer',
-		'text'   => 'Create positive, negative, boundary, permission and integration scenarios. Drafts supported by AI remain subject to engineering review before they enter the pack.',
-		'output' => 'Reviewed test pack',
-	),
-	array(
-		'phase'  => 'Execute',
-		'owner'  => 'QA team',
-		'text'   => 'Validate changed behaviour, run relevant regression and conduct focused exploratory testing in the agreed environments.',
-		'output' => 'Results and defect evidence',
-	),
-	array(
-		'phase'  => 'Recommend',
-		'owner'  => 'Named QA owner',
-		'text'   => 'Retest fixes, report residual risk and issue a named QA recommendation for the authorised release owner.',
-		'output' => 'QA release recommendation',
-	),
-);
-
-$triggers = array(
-	array(
-		'icon'  => 'i-compass',
-		'title' => 'Coverage is not tied to business risk',
-		'text'  => 'The pack contains thousands of cases without showing which customer or business risks it covers.',
-	),
-	array(
-		'icon'  => 'i-gauge',
-		'title' => 'Regression no longer fits the release cycle',
-		'text'  => 'A complete pass is too slow to run regularly, so teams choose between delayed delivery and unmeasured risk.',
-	),
-	array(
-		'icon'  => 'i-users',
-		'title' => 'UAT is finding defects too late',
-		'text'  => 'Business users find broken rules and incomplete journeys that should have been resolved before handover.',
-	),
-	array(
-		'icon'  => 'i-shield',
-		'title' => 'Release status lacks clear ownership',
-		'text'  => 'The tested scope, unresolved risks and basis for the release recommendation are not clear to decision makers.',
-	),
-);
-
-$gov_docs = array(
-	array( 'Scope', 'Release risk brief', 'Scope, critical journeys and known dependencies.' ),
-	array( 'Coverage', 'Coverage and traceability', 'Requirements, scenarios, status and ownership.' ),
-	array( 'Defects', 'Defect evidence', 'Steps, data, expected behaviour and observed behaviour.' ),
-	array( 'Decision', 'QA recommendation', 'Build, tested scope, unresolved risk and named owner.' ),
-);
-
-$engage = array(
-	array(
-		'label' => 'Establish',
-		'title' => 'Pilot Week',
-		'text'  => 'Use a contained release area to expose coverage gaps, clarify risk and produce evidence on your systems before a longer engagement.',
-	),
-	array(
-		'label' => 'Embed',
-		'title' => 'Inside your delivery team',
-		'text'  => 'QA engineers work in your planning, sprint and release cadence with defined ownership for coverage, defects and recommendations.',
-	),
-	array(
-		'label' => 'Operate',
-		'title' => 'Managed quality function',
-		'text'  => 'Optimworks owns the agreed testing operating model across releases while your product and engineering leaders retain business decisions.',
-	),
-);
-
 $ai_steps = array(
 	array(
 		'n'     => 'Source',
 		'title' => 'Use approved delivery material',
-		'text'  => 'Requirements, Jira stories, designs and existing cases provide the context for drafting coverage.',
+		'text'  => 'Requirements, Jira stories, designs, and old test cases give the draft its context.',
 	),
 	array(
 		'n'     => 'Draft',
 		'title' => 'Prepare candidate scenarios',
-		'text'  => 'AI can help draft positive, negative, boundary and journey scenarios for an engineer to assess.',
+		'text'  => 'AI can draft good, bad, edge, and journey scenarios. An engineer then checks them.',
 	),
 	array(
 		'n'     => 'Review',
 		'title' => 'Review before use',
-		'text'  => 'A QA engineer edits and approves the test pack. Exploratory testing and release recommendations remain the responsibility of the team.',
+		'text'  => 'A QA engineer edits and approves the test pack. Exploratory testing and release advice stay with the team.',
 	),
 );
 
-get_header();
-ow_service_frame_start();
-?>
-	<div class="service-page fr-enterprise ac-page">
-		<section class="fr-hero">
-			<div class="wrap">
-				<nav class="sv-crumb" aria-label="Breadcrumb">
-					<a href="<?php echo ow_home( '/' ); ?>">Home</a>
-					<span>/</span>
-					<a href="<?php echo ow_home( '/services' ); ?>">Services</a>
-					<span>/</span>
-					<strong>Functional &amp; regression testing</strong>
-				</nav>
-				<div class="fr-hgrid fr-hgrid-visual">
-					<div class="fr-hcopy">
-						<div class="kicker an d1">Core QA Services</div>
-						<h1 class="an d2">
-							Functional Testing Services for Critical Release Journeys
-						</h1>
-						<div class="fr-ai-signal an d3">
-							<?php echo ow_icon( 'i-bot' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<span>AI supported test design</span>
-							<i aria-hidden="true"></i>
-							<span>Engineer reviewed coverage</span>
-							<i aria-hidden="true"></i>
-							<span>Named QA recommendation</span>
-						</div>
-						<p class="fr-lede an d3">
-							We combine functional testing, integration testing and regression guided by risk
-							across web, mobile, APIs and integrated systems. Each release closes with
-							traceable evidence and a recommendation from an experienced QA engineer.
-						</p>
-						<div class="fr-covers an d3" aria-label="Service coverage">
-							<span>Functional</span>
-							<span>Integration</span>
-							<span>Regression</span>
-							<span>Exploratory</span>
-							<span>UAT support</span>
-						</div>
-						<div class="hero-ctas an d4">
-							<a href="<?php echo ow_home( '/contact#form' ); ?>" class="btn btn-brand">
-								Talk to an engineer <?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							</a>
-							<a href="#scope" class="btn btn-ghost">
-								See what this covers
-							</a>
-						</div>
-					</div>
-					<figure class="fr-hero-art an d3">
-						<?php ow_service_workflow_hero( 'functional-testing-concept.jpg', 'Functional, integration, regression and API testing progressing towards release readiness' ); ?>
-					</figure>
+$p = array(
+	'crumb'           => 'Functional & regression testing',
+	'kicker'          => 'Core QA Services',
+	'title'           => 'Functional & Regression Testing Services',
+	'heroTitleHtml'   => 'Functional &amp;<br><span>Regression Testing</span><br>Services',
+	'heroDescription' => 'Optimworks provides functional testing services. They show you whether a release is ready. We test functions, integrations, and regressions. We focus on risk. We cover web, mobile, APIs, and connected systems. Each release ends with clear evidence. An experienced QA engineer gives you a recommendation.',
+	'heroCta'         => 'Talk to an engineer',
+	'ghostCta'        => 'See what this covers',
+	'signalIcon'      => 'i-bot',
+	'signal'          => array( 'AI-supported test design', 'Engineer-reviewed coverage', 'Named QA recommendation' ),
+	'lede'            => 'Optimworks provides functional testing services. They show you whether a release is ready. We test functions, integrations, and regressions. We focus on risk. We cover web, mobile, APIs, and connected systems. Each release ends with clear evidence. An experienced QA engineer gives you a recommendation.',
+	'covers'          => array( 'Functional', 'Integration', 'Regression', 'Exploratory', 'UAT support' ),
+	'cta'             => 'Talk to an engineer',
+	'scopeId'         => 'scope',
+	'image'           => 'functional-testing-concept.jpg',
+	'imageAlt'        => 'Functional, integration, regression and API testing progressing towards release readiness',
+	'heroBg'          => 'functional-regression-testing-background.jpg',
+	'triggerTitle'    => 'When Large Test Packs Do Not Show Release Readiness',
+	'triggerText'     => 'Your team needs tests tied to business risk. It needs to know how the product works today. It needs a clear release call. That is what release readiness testing gives you.',
+	'triggers'        => array(
+		array(
+			'icon'  => 'i-compass',
+			'title' => 'Coverage is not tied to business risk',
+			'text'  => 'The pack has thousands of cases. It does not say which business risks they cover.',
+		),
+		array(
+			'icon'  => 'i-gauge',
+			'title' => 'Regression no longer fits the release cycle',
+			'text'  => 'A full pass takes too long. So teams pick one of two bad options. They ship late, or they ship with unknown risk.',
+		),
+		array(
+			'icon'  => 'i-users',
+			'title' => 'UAT is finding defects too late',
+			'text'  => 'Business users find broken rules. They find unfinished journeys. Your team should have fixed these before handover.',
+		),
+		array(
+			'icon'  => 'i-shield',
+			'title' => 'Release status lacks clear ownership',
+			'text'  => 'Decision makers cannot see what was tested. They cannot see the open risks. They do not know why QA gave its advice.',
+		),
+	),
+	'scopeTitle' => 'What We Cover: Coverage Built Around Business Behaviour',
+	'scopeText'  => 'Our functional testing services bring together the test types a release needs. We draw clear lines between them.',
+	'scope'      => array(
+		array(
+			'icon'   => 'i-compass',
+			'title'  => 'Complete Business Journeys',
+			'text'   => 'We test customer, operator, and partner workflows. We follow them across your connected systems. That includes state changes, alerts, and downstream effects.',
+			'output' => 'journey coverage',
+		),
+		array(
+			'icon'   => 'i-shield',
+			'title'  => 'Business Rules and Permissions',
+			'text'   => 'We test prices, eligibility, approvals, and user roles. We test rules set by regulators too. We try good input, bad input, and edge values.',
+			'output' => 'rule and role evidence',
+		),
+		array(
+			'icon'   => 'i-monitor',
+			'title'  => 'Web and Mobile Functional Testing',
+			'text'   => 'Our web and mobile functional testing runs the same journey on the devices your users have. That means Chrome, Firefox, Safari, Edge, Android, iOS, and iPadOS.',
+			'output' => 'cross-platform journey results',
+		),
+		array(
+			'icon'   => 'i-cloud',
+			'title'  => 'API and System Integration Testing',
+			'text'   => 'Our integration testing services test modules, APIs, and third parties together. A screen can work while a handoff fails. API and system integration testing finds that.',
+			'output' => 'integration results',
+		),
+		array(
+			'icon'   => 'i-gear',
+			'title'  => 'Risk-Based Regression Testing',
+			'text'   => 'Our regression testing services recheck old behaviour after a change. We use risk-based regression testing. We ask two questions. What could this change break? How much does that journey matter to the business?',
+			'output' => 'release regression',
+		),
+		array(
+			'icon'   => 'i-pulse',
+			'title'  => 'Exploratory Testing Services',
+			'text'   => 'Our exploratory testing services find problems that scripts miss. Each session has a clear charter. We write up what we find for product and engineering teams.',
+			'output' => 'exploratory findings',
+		),
+		array(
+			'icon'   => 'i-users',
+			'title'  => 'UAT Support Services',
+			'text'   => 'Our UAT support services get business users ready. We write scenarios and prepare data. We check readiness and track defects. Your business users do not become the test team.',
+			'output' => 'UAT evidence pack',
+		),
+	),
+	'boundaryLabel' => 'Where this service stops',
+	'boundary'      => 'This service sets expected behaviour. It checks the release and reports what risk remains. Framework design, CI/CD setup, and suite engineering belong to <a href="' . ow_home( '/services/test-automation-services' ) . '">Automation Testing</a>. Keyboard, screen reader, and WCAG evidence belong to <a href="' . ow_home( '/services/accessibility-testing' ) . '">Accessibility Testing</a>.',
+	'spotlight'     => function () use ( $ai_steps ) {
+		?>
+		<div class="fr-callout reveal"><div>
+			<h2>Why Teams Choose QA Outsourcing for Release Testing</h2>
+			<p>Release testing peaks before each launch. Hiring for that peak is slow and costly.</p>
+			<p>QA outsourcing for release testing gives you experienced engineers. They join your cadence. They own the evidence.</p>
+			<p>Your product and engineering leaders still make the business calls. We keep our work in plain view. You always know what we tested, what we skipped, and why.</p>
+		</div></div>
+		<aside class="fr-ai-governance reveal" aria-labelledby="fr-ai-title">
+			<div class="fr-ai-product">
+				<div class="fr-ai-product-top">
+					<span class="fr-ai-icon" aria-hidden="true">
+						<?php echo ow_icon( 'i-bot' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</span>
+					<span>Optional Test Design Support</span>
 				</div>
+				<h3 id="fr-ai-title">AI-Supported Drafting with Human Review</h3>
+				<p>
+					Our internal TestsBuddi platform can draft test scenarios. We use it where it helps. The QA engineer stays in charge of coverage and advice.
+				</p>
 			</div>
-		</section>
-
-		<section class="band fr-trigger-band">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'01',
-					'The problem this service solves',
-					'Large test packs do not always show whether the release is ready.',
-					'Teams need coverage tied to business risk, current product behaviour and a clear release recommendation.'
-				);
-				?>
-				<div class="ac-triggers stag reveal">
-					<?php foreach ( $triggers as $item ) : ?>
-						<article>
-							<span class="fr-trigger-mark" aria-hidden="true">
-								<?php echo ow_icon( $item['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							</span>
-							<h3><?php echo esc_html( $item['title'] ); ?></h3>
-							<p><?php echo esc_html( $item['text'] ); ?></p>
-						</article>
-					<?php endforeach; ?>
-				</div>
-			</div>
-		</section>
-
-		<section class="band band--alt" id="scope">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'02',
-					'What we cover',
-					'Coverage organised around business behaviour.',
-					'We combine the test disciplines a release needs and make the boundary between them explicit.'
-				);
-				?>
-				<div class="fr-scope-ledger reveal">
-					<?php foreach ( $scope as $item ) : ?>
-						<article>
-							<span class="fr-scope-n"><?php echo esc_html( $item['n'] ); ?></span>
-							<span class="fr-scope-ico">
-								<?php echo ow_icon( $item['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							</span>
-							<div>
-								<h3><?php echo esc_html( $item['title'] ); ?></h3>
-								<p><?php echo esc_html( $item['description'] ); ?></p>
-							</div>
-							<span class="fr-scope-out"><?php echo esc_html( $item['output'] ); ?></span>
-						</article>
-					<?php endforeach; ?>
-				</div>
-				<div class="fr-boundary reveal">
-					<span>Where this service stops</span>
-					<p>
-						This service establishes expected behaviour, validates the release and reports
-						residual risk. Framework architecture, CI/CD implementation and ongoing suite
-						engineering belong to
-						<a href="<?php echo ow_home( '/services/test-automation-services' ); ?>">Automation Testing</a>. Keyboard,
-						screen reader and WCAG evidence belong to
-						<a href="<?php echo ow_home( '/services/accessibility-testing' ); ?>">Accessibility Testing</a>.
-					</p>
-				</div>
-				<aside class="fr-ai-governance reveal" aria-labelledby="fr-ai-title">
-					<div class="fr-ai-product">
-						<div class="fr-ai-product-top">
-							<span class="fr-ai-icon" aria-hidden="true">
-								<?php echo ow_icon( 'i-bot' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							</span>
-							<span>Optional test design support</span>
-						</div>
-						<h3 id="fr-ai-title">AI supported drafting with human review</h3>
-						<p>
-							Where appropriate, our internal TestsBuddi platform can help prepare candidate scenarios.
-							The QA engineer remains responsible for coverage and recommendations.
-						</p>
-					</div>
-					<div class="fr-ai-flow">
-						<span class="fr-ai-eyebrow">How assisted drafting is controlled</span>
-						<ol>
-							<?php foreach ( $ai_steps as $step ) : ?>
-								<li>
-									<span><?php echo esc_html( $step['n'] ); ?></span>
-									<div>
-										<h4><?php echo esc_html( $step['title'] ); ?></h4>
-										<p><?php echo esc_html( $step['text'] ); ?></p>
-									</div>
-								</li>
-							<?php endforeach; ?>
-						</ol>
-						<footer>
-							<?php echo ow_icon( 'i-shield' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							Candidate scenarios do not enter release coverage without engineering review.
-						</footer>
-					</div>
-				</aside>
-			</div>
-		</section>
-
-		<section class="band">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'03',
-					'How the work runs',
-					'From release scope to an evidence based recommendation.',
-					'Every phase has an accountable owner and a controlled output. Work remains visible inside your delivery process.'
-				);
-				?>
-				<ol class="fr-delivery reveal">
-					<?php foreach ( $delivery as $i => $item ) : ?>
+			<div class="fr-ai-flow">
+				<span class="fr-ai-eyebrow">How assisted drafting is controlled</span>
+				<ol>
+					<?php foreach ( $ai_steps as $step ) : ?>
 						<li>
-							<span class="fr-delivery-n"><?php echo esc_html( str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT ) ); ?></span>
-							<div class="fr-delivery-main">
-								<span class="fr-delivery-owner"><?php echo esc_html( $item['owner'] ); ?></span>
-								<h3><?php echo esc_html( $item['phase'] ); ?></h3>
-								<p><?php echo esc_html( $item['text'] ); ?></p>
-							</div>
-							<div class="fr-delivery-out">
-								<span>Controlled output</span>
-								<b><?php echo esc_html( $item['output'] ); ?></b>
+							<span><?php echo esc_html( $step['n'] ); ?></span>
+							<div>
+								<h4><?php echo esc_html( $step['title'] ); ?></h4>
+								<p><?php echo esc_html( $step['text'] ); ?></p>
 							</div>
 						</li>
 					<?php endforeach; ?>
 				</ol>
+				<footer>
+					<?php echo ow_icon( 'i-shield' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					Candidate scenarios do not enter release coverage without engineering review.
+				</footer>
 			</div>
-		</section>
+		</aside>
+		<?php
+	},
+	'deliveryTitle' => 'How the Work Runs: From Release Scope to an Evidence-Based Recommendation',
+	'deliveryText'  => 'Each phase has a named owner. Each phase has a clear output. You can see the work inside your own delivery process.',
+	'delivery'      => array(
+		array(
+			'phase'  => 'Discover (QA lead and product)',
+			'owner'  => 'QA lead and product',
+			'text'   => 'Review the product, the release scope, and the architecture. Look at current coverage. Ask what a failure would cost.',
+			'output' => 'release risk brief',
+		),
+		array(
+			'phase'  => 'Prioritise (QA lead)',
+			'owner'  => 'QA lead',
+			'text'   => 'Find the journeys that matter most. Think revenue, trust, and compliance. Add the ones that change often. Agree what is in scope. Agree what you will skip on purpose.',
+			'output' => 'prioritised journey map',
+		),
+		array(
+			'phase'  => 'Design (QA engineer)',
+			'owner'  => 'QA engineer',
+			'text'   => 'Write good, bad, edge, permission, and integration scenarios. AI drafts get an engineer\'s review before they join the pack.',
+			'output' => 'reviewed test pack',
+		),
+		array(
+			'phase'  => 'Execute (QA team)',
+			'owner'  => 'QA team',
+			'text'   => 'Test what changed. Run the regression that matters. Do focused exploratory testing in the agreed setups.',
+			'output' => 'results and defect evidence',
+		),
+		array(
+			'phase'  => 'Recommend (named QA owner)',
+			'owner'  => 'Named QA owner',
+			'text'   => 'Retest the fixes. Report the risk that remains. Give a named QA recommendation to your release owner.',
+			'output' => 'QA release recommendation',
+		),
+	),
+	'ownershipTitle' => 'Governance and Evidence for the Release Decision',
+	'ownershipHead'  => 'Risk and scope agreed before testing starts',
+	'ownershipText'  => 'A release owner should see what we tested and what we did not. They should see why we gave our advice. Our functional testing services follow four controls. Together, they support release readiness testing you can defend. Risk and scope agreed before testing starts. Requirements traced to reviewed coverage. Defects reported with proof you can repeat. QA recommendation owned by a named engineer.',
+	'ownershipItems' => array(
+		array( 'Release risk brief', 'Scope, key journeys, and known dependencies.' ),
+		array( 'Coverage and traceability', 'Requirements, scenarios, status, and owners.' ),
+		array( 'Defect evidence', 'Steps, data, expected behaviour, and what we saw.' ),
+		array( 'QA recommendation', 'Build, tested scope, remaining risk, and named owner.' ),
+	),
+	'ownershipIcon' => 'i-shield',
+	'proofTitle'    => 'Relevant Proof: Regression Time Cut from Three Weeks to One',
+	'proofText'     => 'In a real project, 2,000+ regression cases moved into repeatable automated coverage. The cycle fell from three weeks to one. The client stays anonymous. This shows what our regression testing services can support when suitable tests move into automation. Actual result. Not a forecast for every programme.',
+	'proofLeft'     => array(
+		'kicker' => '3 weeks',
+		'title'  => 'Relevant Proof: Regression Time Cut from Three Weeks to One',
+		'text'   => 'Actual result. Not a forecast for every programme.',
+	),
+	'proofMid' => array(
+		'from'  => '3 weeks',
+		'to'    => '1 week',
+		'title' => 'Relevant Proof: Regression Time Cut from Three Weeks to One',
+		'text'  => 'In a real project, 2,000+ regression cases moved into repeatable automated coverage. The cycle fell from three weeks to one. The client stays anonymous. This shows what our regression testing services can support when suitable tests move into automation.',
+	),
+	'proofRight' => array(
+		'kicker' => '1 week',
+		'title'  => 'Relevant Proof: Regression Time Cut from Three Weeks to One',
+		'text'   => 'Actual result. Not a forecast for every programme.',
+	),
+	'ecoTitle' => 'Tools on the Engagement',
+	'ecoText'  => 'We pick tools for the agreed scope. We cover web, mobile, tablets and APIs. Test management stays in the tools your team already uses.',
+	'tools'    => array(
+		array(
+			't'     => 'Web, mobile and tablet',
+			'tools' => array(
+				ow_tool( 'chrome', 'Chrome' ),
+				ow_tool( 'firefox', 'Firefox' ),
+				ow_tool( 'safari', 'Safari' ),
+				ow_tool( 'edge', 'Edge' ),
+				ow_tool( 'android', 'Android' ),
+				ow_tool( 'apple', 'iOS & iPadOS' ),
+			),
+		),
+		array(
+			't'     => 'Test management and API checks',
+			'tools' => array(
+				ow_tool( 'jira', 'Jira' ),
+				ow_tool( 'azuredevops', 'Azure DevOps' ),
+				ow_tool( 'testrail', 'TestRail' ),
+				ow_tool( 'postman', 'Postman' ),
+			),
+		),
+	),
+	'engageTitle' => 'How to Start: Start at the Level of Ownership Your Release Needs',
+	'engage'      => array(
+		array(
+			'label' => 'Establish',
+			'title' => 'Pilot Week',
+			'text'  => 'Pick one release area. We find coverage gaps and clarify risk. You get evidence on your own systems. The pilot week is free.',
+		),
+		array(
+			'label' => 'Embed',
+			'title' => 'Inside Your Delivery Team',
+			'text'  => 'Our QA engineers join your planning, sprint, and release cadence. They own coverage, defects, and advice.',
+		),
+		array(
+			'label' => 'Operate',
+			'title' => 'Managed Quality Function',
+			'text'  => 'Optimworks owns the agreed testing model across releases. Your leaders keep the business calls.',
+		),
+	),
+	'faqTitle' => 'Frequently Asked Questions',
+	'faq'      => array(
+		array(
+			'q' => 'What are functional testing services?',
+			'a' => 'They show whether a release is ready. We test functions, integrations, and regressions, guided by risk. Each release ends with clear evidence and a named QA recommendation.',
+		),
+		array(
+			'q' => 'What is risk-based regression testing?',
+			'a' => 'It rechecks old behaviour after a change, based on what the change could break. We weigh how much each journey matters to the business and test the riskiest ones first.',
+		),
+		array(
+			'q' => 'What is release readiness testing?',
+			'a' => 'It checks whether a release is safe to ship. You get coverage tied to business risk, evidence you can repeat, and a clear go or no-go recommendation.',
+		),
+		array(
+			'q' => 'What do UAT support services include?',
+			'a' => 'We write scenarios for business users, prepare data, check readiness, and track defects. Business users confirm the product. They do not become the test team.',
+		),
+		array(
+			'q' => 'What is QA outsourcing for release testing?',
+			'a' => 'It gives you experienced QA engineers who join your cadence and own the evidence. Your product and engineering leaders keep the business decisions.',
+		),
+	),
+	'closeEyebrow' => 'Start with Evidence',
+	'closeTitle'   => 'Review the release risk on your own product.',
+	'closeText'    => 'Bring the release scope, your test estate, and the journeys that worry you. We will show you where confidence feels real and where people merely assume it.',
+	'closeLink'    => 'Or start with Pilot Week',
+	'closeCta'     => 'Talk to an engineer',
+	'closeHref'    => '/contact#form',
+);
 
-		<section class="band band--alt">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'04',
-					'Governance and evidence',
-					'Clear evidence for the release decision.'
-				);
-				?>
-				<div class="fr-gov reveal">
-					<div class="fr-gov-principles">
-						<span class="eyebrow">Delivery controls</span>
-						<h3>Visible scope. Traceable decisions. Named ownership.</h3>
-						<p>
-							Enterprise testing is credible when a release owner can see what was tested, what was not
-							tested and why the recommendation was made.
-						</p>
-						<ul>
-							<li>
-								<?php echo ow_icon( 'i-shield' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-								Risk and scope agreed before execution
-							</li>
-							<li>
-								<?php echo ow_icon( 'i-compass' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-								Requirements traced to reviewed coverage
-							</li>
-							<li>
-								<?php echo ow_icon( 'i-monitor' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-								Defects reported with reproducible evidence
-							</li>
-							<li>
-								<?php echo ow_icon( 'i-users' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-								QA recommendation owned by a named engineer
-							</li>
-						</ul>
-					</div>
-					<div class="fr-gov-docs">
-						<?php foreach ( $gov_docs as $doc ) : ?>
-							<article>
-								<span><?php echo esc_html( $doc[0] ); ?></span>
-								<div>
-									<h4><?php echo esc_html( $doc[1] ); ?></h4>
-									<p><?php echo esc_html( $doc[2] ); ?></p>
-								</div>
-							</article>
-						<?php endforeach; ?>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<section class="band fr-proof-band">
-			<div class="wrap">
-				<div class="fr-proof-story reveal">
-					<div>
-						<span class="eyebrow">05 · Relevant proof</span>
-						<strong>3 weeks</strong>
-						<span class="fr-proof-arrow" aria-hidden="true">
-							<?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						</span>
-						<strong>1 week</strong>
-					</div>
-					<div>
-						<h2>Regression time reduced on a 2,000+ case estate.</h2>
-						<p>
-							In a real engagement, 2,000+ regression cases were moved into repeatable automated
-							coverage and the cycle fell from three weeks to one week. It shows the related
-							outcome available when suitable regression coverage moves into automation
-							engineering. The client remains anonymised.
-						</p>
-						<span class="fr-proof-note">
-							Actual engagement result · Not a forecast for every programme
-						</span>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<section class="band band--alt">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'06',
-					'Tools on the engagement',
-					'Tools and environments selected for the agreed scope.',
-					'Coverage spans web, mobile, tablets and APIs. Test management stays in the systems your team already uses.'
-				);
-				ow_logo_bench(
-					array(
-						array(
-							't'     => 'Web, mobile and tablet coverage',
-							'tools' => array(
-								ow_tool( 'chrome', 'Chrome' ),
-								ow_tool( 'firefox', 'Firefox' ),
-								ow_tool( 'safari', 'Safari' ),
-								ow_tool( 'edge', 'Edge' ),
-								ow_tool( 'android', 'Android' ),
-								ow_tool( 'apple', 'iOS & iPadOS' ),
-							),
-						),
-						array(
-							't'     => 'Test management and API validation',
-							'tools' => array(
-								ow_tool( 'jira', 'Jira' ),
-								ow_tool( 'azuredevops', 'Azure DevOps' ),
-								ow_tool( 'testrail', 'TestRail' ),
-								ow_tool( 'postman', 'Postman' ),
-							),
-						),
-					)
-				);
-				?>
-			</div>
-		</section>
-
-		<section class="band">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'07',
-					'How to start',
-					'Start at the level of ownership your release needs.'
-				);
-				?>
-				<div class="fr-engage ac-engage reveal">
-					<?php foreach ( $engage as $item ) : ?>
-						<article>
-							<span><?php echo esc_html( $item['label'] ); ?></span>
-							<h3><?php echo esc_html( $item['title'] ); ?></h3>
-							<p><?php echo esc_html( $item['text'] ); ?></p>
-						</article>
-					<?php endforeach; ?>
-				</div>
-			</div>
-		</section>
-
-		<section class="band band--alt">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'08',
-					'Questions before you buy',
-					'Clarify the operating model before the first release.'
-				);
-				ow_service_faq( $faq );
-				?>
-			</div>
-		</section>
-
-		<section class="band band--alt2 fr-enterprise-close">
-			<div class="wrap reveal">
-				<div class="fr-finale">
-					<div>
-						<span class="eyebrow">Start with evidence</span>
-						<h2>Review the release risk on your own product.</h2>
-						<p>
-							Bring the release scope, the current test estate and the journeys that concern
-							your team. We will help identify where confidence is supported and where it is
-							assumed.
-						</p>
-					</div>
-					<div class="fr-close-actions">
-						<a href="<?php echo ow_home( '/contact#form' ); ?>" class="btn btn-brand">
-							Talk to an engineer <?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						</a>
-						<a href="<?php echo ow_home( '/contact#pilot' ); ?>" class="fr-close-link">
-							Or start with Pilot Week
-						</a>
-					</div>
-				</div>
-			</div>
-		</section>
-	</div>
-<?php
-ow_service_frame_end();
+get_header();
+ow_render_service_buying_page( $p );
 get_footer();

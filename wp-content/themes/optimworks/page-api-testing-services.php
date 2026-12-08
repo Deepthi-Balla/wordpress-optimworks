@@ -3,7 +3,7 @@
 Template Name: API Testing Services
 */
 /**
- * API Testing Services — custom Core QA page (not ServiceBuyingPage).
+ * API Testing Services — ServiceBuyingPage via ow_render_service_buying_page.
  *
  * @package OptimWorks
  */
@@ -11,481 +11,255 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$ow_img = get_template_directory_uri() . '/assets/images';
-
-$faq = array(
-	array(
-		'q' => 'Do you cover REST, GraphQL and gRPC?',
-		'a' => 'Yes. The method follows the product. We test the contracts, authentication, negative paths and handoffs your services actually expose rather than forcing a single style of collection.',
+$p = array(
+	'crumb'           => 'API testing',
+	'kicker'          => 'Core QA Services',
+	'title'           => 'Best API Testing Services',
+	'heroTitleHtml'   => 'Best API<br><span>Testing</span><br>Services',
+	'heroDescription' => 'Optimworks provides API testing services for REST, GraphQL, and gRPC. We test contracts, authentication, negative paths, and system handoffs below the user interface. Every failed call comes with the payload, status, and context your team needs to reproduce it. A named engineer gives you a clear view of the remaining risk.',
+	'heroCta'         => 'Talk to an engineer',
+	'ghostCta'        => 'See what this covers',
+	'signalIcon'      => 'i-cloud',
+	'signal'          => array( 'Contracts checked', 'Auth exercised', 'Handoffs evidenced' ),
+	'lede'            => 'Optimworks provides API testing services for REST, GraphQL, and gRPC. We test contracts, authentication, negative paths, and system handoffs below the user interface. Every failed call comes with the payload, status, and context your team needs to reproduce it. A named engineer gives you a clear view of the remaining risk.',
+	'covers'          => array( 'Contract', 'Auth', 'Handoff', 'Schema', 'Ready' ),
+	'cta'             => 'Talk to an engineer',
+	'scopeId'         => 'api-scope',
+	'image'           => 'api-testing-concept.jpg',
+	'imageAlt'        => 'API path from contract and auth through handoff and schema to a readiness verdict',
+	'heroBg'          => 'api-testing-services-background.jpg',
+	'triggerTitle'    => 'When You Need API Testing',
+	'triggerText'     => 'API testing makes contracts, access rules, and downstream effects visible before integration failures reach customers.',
+	'triggers'        => array(
+		array(
+			'icon'  => 'i-monitor',
+			'title' => 'The first response hides a downstream failure',
+			'text'  => 'The screen looks fine. Behind it, a timeout, a dropped event, or an unusable payload breaks another system.',
+		),
+		array(
+			'icon'  => 'i-compass',
+			'title' => 'The documented contract is never verified',
+			'text'  => 'Schemas and examples exist. Nobody has shown they match the running service.',
+		),
+		array(
+			'icon'  => 'i-shield',
+			'title' => 'Authentication is only partly tested',
+			'text'  => 'Tokens, roles, and expiry are trusted because the happy path works. Refused and replayed calls are not tested.',
+		),
+		array(
+			'icon'  => 'i-gear',
+			'title' => 'Consumers find breaking changes after merge',
+			'text'  => 'A field, status, or permission changes. Consumers learn in their own testing, not at the provider boundary.',
+		),
 	),
-	array(
-		'q' => 'Can you work with the collections we already have?',
-		'a' => 'Yes. We assess structure, environment control, data, assertions and whether a failed call produces enough evidence to assign ownership. We repair or rebuild only when the current collection cannot support that.',
+	'scopeTitle' => 'What We Cover: Contracts, Access and Handoffs at the Service Boundary',
+	'scopeText'  => 'This service proves contracts, authentication, and handoffs. Functional Testing still owns the journeys above the interface.',
+	'scope'      => array(
+		array(
+			'icon'   => 'i-cloud',
+			'title'  => 'REST API Testing Services',
+			'text'   => 'Our REST API testing services exercise endpoints, methods, status codes, and payloads against what your documentation promises. We run positive cases and failure cases side by side.',
+			'output' => 'REST test results',
+		),
+		array(
+			'icon'   => 'i-monitor',
+			'title'  => 'GraphQL API Testing',
+			'text'   => 'GraphQL API testing checks queries, mutations, and error handling against your schema. We look for fields that return incorrect data and requests that we should refuse.',
+			'output' => 'GraphQL test results',
+		),
+		array(
+			'icon'   => 'i-compass',
+			'title'  => 'API Contract Testing Services',
+			'text'   => 'Our API contract testing services run your published agreements, schemas, and examples against the running service. They show where the actual payloads differ from the promise.',
+			'output' => 'contract evidence',
+		),
+		array(
+			'icon'   => 'i-shield',
+			'title'  => 'API Authentication and Authorization Testing',
+			'text'   => 'API authentication and authorization testing covers tokens, roles, expiry, replay, and least privilege. We test the calls that should succeed and the calls that the system should refuse.',
+			'output' => 'Auth and role results',
+		),
+		array(
+			'icon'   => 'i-users',
+			'title'  => 'API Integration Testing Services',
+			'text'   => 'Our API integration testing services exercise service calls, events, and downstream effects together. They find failures that appear after the first response.',
+			'output' => 'handoff results',
+		),
+		array(
+			'icon'   => 'i-pulse',
+			'title'  => 'API Negative and Boundary Testing',
+			'text'   => 'API negative and boundary testing covers malformed input, missing fields, duplicates, ordering, and timeouts. We record the response and status for each case.',
+			'output' => 'Negative path evidence',
+		),
+		array(
+			'icon'   => 'i-gear',
+			'title'  => 'Data and Idempotency',
+			'text'   => 'We check create, update, and retry behavior to catch unwanted state changes and duplicate records.',
+			'output' => 'Data behavior evidence',
+		),
+		array(
+			'icon'   => 'i-book',
+			'title'  => 'Evidence and Recommendation',
+			'text'   => 'A failed call returns enough context to reproduce it. The pack ends with a named view of the risk that remains at the service boundary.',
+			'output' => 'named recommendation',
+		),
 	),
-	array(
-		'q' => 'How is this different from Functional Testing?',
-		'a' => 'Functional Testing validates journeys as a user or operator experiences them. API Testing examines the contracts, authentication, data and handoffs beneath the interface.',
+	'boundaryLabel' => 'Where this service stops',
+	'boundary'      => 'This service tests APIs and the systems they connect. User journeys belong to <a href="' . ow_home( '/services/functional-regression-testing' ) . '">Functional Testing</a>. Capacity under load belongs to <a href="' . ow_home( '/services/performance-load-testing' ) . '">Performance Testing</a>. Authorized access and residual risk belong to <a href="' . ow_home( '/services/security-penetration-testing' ) . '">Security Testing</a>.',
+	'spotlight'     => '<div class="fr-callout reveal"><div><h2>What Is API Testing?</h2><p>API testing checks how services talk to each other, without going through the screen. It finds faults a user interface hides, such as dropped events, broken fields, or missing permissions.</p></div></div><div class="fr-callout reveal"><div><h2>Microservices API Testing</h2><p>In a microservices system, one change can break many consumers. Our microservices API testing checks each service boundary on its own, and then checks how the services work together. You see which handoffs hold and which one failed first.</p></div></div><div class="fr-callout reveal"><div><h2>API Testing in CI/CD</h2><p>API problems are cheapest to fix on the build that caused them. API testing in CI/CD runs agreed checks inside your pipeline.</p><p>Collections, environments, and fixtures are stored in your repository. Changes follow the same review path as the rest of your code. A breaking change then appears before it merges, not after consumers hit it.</p></div></div>',
+	'deliveryTitle' => 'How the Work Runs',
+	'deliveryText'  => 'Map the boundary before expanding the collection. Each phase has a named owner and an output your engineering team can inspect.',
+	'delivery'      => array(
+		array(
+			'phase'  => 'Map (QA lead and engineering)',
+			'owner'  => 'QA lead and engineering',
+			'text'   => 'Identify the services, contracts, consumers, auth model, and the handoffs that would cost the most if they failed.',
+			'output' => 'Boundary map',
+		),
+		array(
+			'phase'  => 'Specify (QA lead)',
+			'owner'  => 'QA lead',
+			'text'   => 'Agree what correct looks like for contracts, permissions, negative paths, and downstream effects. Record what you include in scope and what you defer.',
+			'output' => 'API risk brief',
+		),
+		array(
+			'phase'  => 'Design (QA engineer)',
+			'owner'  => 'QA engineer',
+			'text'   => 'Build collections or suites for positive, negative, auth, and integration cases. Drafts stay subject to review.',
+			'output' => 'Reviewed collection',
+		),
+		array(
+			'phase'  => 'Exercise (QA team)',
+			'owner'  => 'QA team',
+			'text'   => 'Run the agreed cases against representative environments. Capture payloads, status, timing, and downstream effects when a call fails.',
+			'output' => 'Results and defect evidence',
+		),
+		array(
+			'phase'  => 'Recommend (named QA owner)',
+			'owner'  => 'Named QA owner',
+			'text'   => 'Retest fixes and issue a named recommendation on the risk at the service boundary.',
+			'output' => 'QA recommendation',
+		),
 	),
-	array(
-		'q' => 'How is this different from Performance Testing?',
-		'a' => 'API Testing asks whether the contract and the handoff are correct. Performance Testing asks whether that behaviour still holds under an agreed load. The two services work together but answer different questions.',
+	'ownershipTitle' => 'What You Receive and Who Owns the Outcome',
+	'ownershipHead'  => 'Your team keeps the contracts, collections, and evidence.',
+	'ownershipText'  => 'We organize them so the team that inherits them can repeat the tests and investigate failures.',
+	'ownershipItems' => array(
+		array( 'Agreements made testable', 'Schemas, examples, and expected statuses are written, so a later engineer can see what was promised.' ),
+		array( 'Failures you can replay', 'Payload, status, and downstream effects are captured, so ownership is clear when a boundary breaks.' ),
+		array( 'Collections in your repository', 'Collections, environments and fixtures stay in your source control.' ),
+		array( 'A named recommendation', 'You see what held, what failed, and what risk remains.' ),
+		array( 'Continuity', 'A named owner on your team can explain the last result and the next change.' ),
 	),
-	array(
-		'q' => 'Do you write consumer contracts?',
-		'a' => 'When consumer and provider teams need a shared, testable agreement we help specify and exercise it. The contract remains in your repository and follows the same review path as other engineering change.',
+	'ownershipIcon' => 'i-shield',
+	'proofTitle'    => 'What You Receive',
+	'proofText'     => 'Your team keeps the contracts, collections, and evidence.',
+	'proofLeft'     => array(
+		'kicker' => 'Contract',
+		'title'  => 'Agreements made testable',
+		'text'   => 'Schemas, examples, and expected statuses are written, so a later engineer can see what was promised.',
 	),
-	array(
-		'q' => 'Who owns the collection when you leave?',
-		'a' => 'You do from the first day. Collections, environments, data and evidence remain in your systems. Handover includes a practical walkthrough and a named owner on your team.',
+	'proofMid' => array(
+		'from'  => 'Call',
+		'to'    => 'Handoff',
+		'title' => 'Failures you can replay',
+		'text'  => 'Payload, status, and downstream effects are captured, so ownership is clear when a boundary breaks.',
 	),
-);
-
-$scope = array(
-	array(
-		'icon'   => 'i-compass',
-		'title'  => 'Contracts and schemas',
-		'text'   => 'Published agreements, schemas and examples exercised against running services to identify differences in actual payloads.',
-		'output' => 'Contract evidence',
+	'proofRight' => array(
+		'kicker' => 'Verdict',
+		'title'  => 'A named recommendation',
+		'text'   => 'You see what held, what failed, and what risk remains.',
 	),
-	array(
-		'icon'   => 'i-shield',
-		'title'  => 'Authentication and permissions',
-		'text'   => 'Tokens, roles, expiry, replay and least privilege tested across positive and negative paths, including calls that should be refused.',
-		'output' => 'Auth and role results',
+	'ecoTitle' => 'Tools on the Engagement',
+	'ecoText'  => 'We select clients and runners for your environment. We work with the API, schema, and CI tools your engineering team already uses and can own.',
+	'tools'    => array(
+		array(
+			't'     => 'API clients',
+			'tools' => array(
+				ow_tool( 'postman', 'Postman' ),
+				ow_tool( 'insomnia', 'Insomnia' ),
+				ow_tool( 'bruno', 'Bruno' ),
+				ow_tool( 'hoppscotch', 'Hoppscotch' ),
+				ow_tool( 'swagger', 'Swagger' ),
+			),
+		),
+		array(
+			't'     => 'Contracts and schemas',
+			'tools' => array(
+				ow_tool( 'openapi', 'OpenAPI' ),
+				ow_tool( 'graphql', 'GraphQL' ),
+			),
+		),
+		array(
+			't'     => 'Language runners',
+			'tools' => array(
+				ow_tool( 'pytest', 'pytest' ),
+				ow_tool( 'junit5', 'JUnit' ),
+				ow_tool( 'jest', 'Jest' ),
+				ow_tool( 'k6', 'k6' ),
+			),
+		),
+		array(
+			't'     => 'CI and environments',
+			'tools' => array(
+				ow_tool( 'githubactions', 'GitHub Actions' ),
+				ow_tool( 'jenkins', 'Jenkins' ),
+				ow_tool( 'gitlab', 'GitLab CI' ),
+				ow_tool( 'azuredevops', 'Azure DevOps' ),
+				ow_tool( 'docker', 'Docker' ),
+			),
+		),
 	),
-	array(
-		'icon'   => 'i-cloud',
-		'title'  => 'Integration handoffs',
-		'text'   => 'Service calls, events and downstream effects exercised together to find failures beyond the initial response.',
-		'output' => 'Handoff results',
+	'extra' => '<div class="fr-callout reveal"><div><h3>Postman API Testing Services</h3><p>Our Postman API testing services build collections your team can open, read, and run. If you already use Postman, we work in your collections and keep them in your repository.</p></div></div>',
+	'engageTitle' => 'How to Start',
+	'engage'      => array(
+		array(
+			'label' => 'Establish',
+			'title' => 'Pilot Week',
+			'text'  => 'We prove one critical service boundary in your environment before you commit to a wider API testing program.',
+		),
+		array(
+			'label' => 'Build',
+			'title' => 'Embedded API testing',
+			'text'  => 'Our engineers work inside your release cadence and keep contracts, collections, and evidence current as services change.',
+		),
+		array(
+			'label' => 'Operate',
+			'title' => 'Managed API quality',
+			'text'  => 'Optimworks runs the agreed collection and reporting. Your team keeps the contracts and the release decision.',
+		),
 	),
-	array(
-		'icon'   => 'i-pulse',
-		'title'  => 'Negative and boundary cases',
-		'text'   => 'Malformed input, missing fields, duplicates, ordering and timeout behaviour documented with the observed response and status.',
-		'output' => 'Negative path evidence',
+	'faqTitle' => 'Frequently Asked Questions',
+	'faq'      => array(
+		array(
+			'q' => 'What are API testing services?',
+			'a' => 'They check how services talk to each other, below the user interface. We test contracts, authentication, negative paths, and handoffs. Every failed call comes with the payload, status, and context to reproduce it.',
+		),
+		array(
+			'q' => 'What is API contract testing?',
+			'a' => 'It runs your published schemas and examples against the running service. It shows where real payloads differ from what the contract promises.',
+		),
+		array(
+			'q' => 'What is API authentication and authorization testing?',
+			'a' => 'It checks tokens, roles, expiry, replay, and least privilege. We test the calls that should succeed and the calls the system should refuse.',
+		),
+		array(
+			'q' => 'What is microservices API testing?',
+			'a' => 'It tests each service boundary on its own, then tests how the services work together. You see which handoffs hold and which one failed first.',
+		),
+		array(
+			'q' => 'Can you run API tests in our CI/CD pipeline?',
+			'a' => 'Yes. API testing in CI/CD runs agreed checks inside your pipeline. Collections and fixtures stay in your repository, so a breaking change shows up before it merges.',
+		),
 	),
-	array(
-		'icon'   => 'i-gear',
-		'title'  => 'Data and idempotency',
-		'text'   => 'Create, update and retry behaviour checked to identify unintended state changes or duplicate records.',
-		'output' => 'Data behaviour evidence',
-	),
-	array(
-		'icon'   => 'i-monitor',
-		'title'  => 'Evidence and recommendation',
-		'text'   => 'A failed call returns enough context to reproduce it. The pack closes with a named view of residual risk at the service boundary.',
-		'output' => 'Named recommendation',
-	),
-);
-
-$delivery = array(
-	array(
-		'phase'  => 'Map',
-		'owner'  => 'QA lead + engineering',
-		'text'   => 'Identify the services, contracts, consumers, auth model and the handoffs whose failure would cost the most.',
-		'output' => 'Boundary map',
-	),
-	array(
-		'phase'  => 'Specify',
-		'owner'  => 'QA lead',
-		'text'   => 'Agree what correct looks like for contracts, permissions, negative paths and downstream effects. Record what is in scope and what is deferred.',
-		'output' => 'API risk brief',
-	),
-	array(
-		'phase'  => 'Design',
-		'owner'  => 'QA engineer',
-		'text'   => 'Build collections or suites for positive, negative, auth and integration cases. Drafts remain subject to review before they enter the pack.',
-		'output' => 'Reviewed collection',
-	),
-	array(
-		'phase'  => 'Exercise',
-		'owner'  => 'QA team',
-		'text'   => 'Run the agreed cases against representative environments. Capture payloads, status, timing and downstream effects when a call fails.',
-		'output' => 'Results and defect evidence',
-	),
-	array(
-		'phase'  => 'Recommend',
-		'owner'  => 'Named QA owner',
-		'text'   => 'Retest fixes and issue a named recommendation on residual risk at the service boundary.',
-		'output' => 'QA recommendation',
-	),
-);
-
-$triggers = array(
-	array(
-		'icon'  => 'i-monitor',
-		'title' => 'The initial response hides a downstream failure',
-		'text'  => 'The interface appears to work while a timeout, dropped event or unusable payload affects the downstream system.',
-	),
-	array(
-		'icon'  => 'i-compass',
-		'title' => 'The documented contract is not being verified',
-		'text'  => 'Schemas and examples exist, but there is no evidence that they were exercised against the running service.',
-	),
-	array(
-		'icon'  => 'i-shield',
-		'title' => 'Authentication behaviour is only partly tested',
-		'text'  => 'Tokens, roles and expiry are trusted because the happy path works. Refused and replayed calls are not evidenced.',
-	),
-	array(
-		'icon'  => 'i-gear',
-		'title' => 'Consumers find breaking changes after merge',
-		'text'  => 'A field, status or permission change lands and consumers discover it in their own testing rather than at the provider boundary.',
-	),
-);
-
-$ownership = array(
-	array( 'Repository', 'Collections, environments and fixtures remain in your source control.' ),
-	array( 'Review', 'Changes follow the same review path as other engineering work.' ),
-	array( 'Evidence', 'A failed call returns payload, status and enough context to reproduce it.' ),
-	array( 'Continuity', 'A named owner on your team can explain the last result and the next change.' ),
-);
-
-$engage = array(
-	array(
-		'label' => 'Establish',
-		'title' => 'Pilot Week',
-		'text'  => 'Prove one critical service boundary in your environment before committing to a broader API testing programme.',
-	),
-	array(
-		'label' => 'Build',
-		'title' => 'Embedded API testing',
-		'text'  => 'Engineers work inside your release cadence to keep contracts, collections and evidence current as services change.',
-	),
-	array(
-		'label' => 'Operate',
-		'title' => 'Managed API quality',
-		'text'  => 'Optimworks operates the agreed collection and reporting while your team retains the contracts and the release decision.',
-	),
+	'closeEyebrow' => 'Start with One Service',
+	'closeTitle'   => 'Prove one critical boundary in your environment.',
+	'closeText'    => 'Bring the contract, the collection, and the handoff that worries your team. We will identify the smallest useful slice for proving correctness at the boundary.',
+	'closeLink'    => 'Discuss your current APIs',
+	'closeCta'     => 'Start a Pilot Week',
+	'closeHref'    => '/contact#pilot',
 );
 
 get_header();
-ow_service_frame_start();
-?>
-	<div class="service-page fr-enterprise au-enterprise ac-page">
-		<section class="fr-hero">
-			<div class="wrap">
-				<nav class="sv-crumb" aria-label="Breadcrumb">
-					<a href="<?php echo ow_home( '/' ); ?>">Home</a>
-					<span>/</span>
-					<a href="<?php echo ow_home( '/services' ); ?>">Services</a>
-					<span>/</span>
-					<strong>API testing</strong>
-				</nav>
-				<div class="fr-hgrid fr-hgrid-visual">
-					<div class="fr-hcopy">
-						<div class="kicker an d1">Core QA Services</div>
-						<h1 class="an d2">
-							Best API Testing Services
-						</h1>
-						<div class="fr-ai-signal an d3">
-							<?php echo ow_icon( 'i-cloud' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<span>Contracts checked</span>
-							<i aria-hidden="true"></i>
-							<span>Auth exercised</span>
-							<i aria-hidden="true"></i>
-							<span>Handoffs evidenced</span>
-						</div>
-						<p class="fr-lede an d3">
-							Service contracts, authentication, negative paths and system handoffs tested below
-							the user interface, with reproducible evidence.
-						</p>
-						<div class="fr-covers an d3" aria-label="Service coverage">
-							<span>REST</span>
-							<span>GraphQL</span>
-							<span>gRPC</span>
-							<span>Auth</span>
-							<span>Contracts</span>
-							<span>Integrations</span>
-						</div>
-						<div class="hero-ctas an d4">
-							<a href="<?php echo ow_home( '/contact#form' ); ?>" class="btn btn-brand">
-								Talk to an engineer <?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							</a>
-							<a href="#api-scope" class="btn btn-ghost">
-								See what this covers
-							</a>
-						</div>
-					</div>
-					<figure class="fr-hero-art an d3">
-						<?php ow_service_workflow_hero( 'api-testing-concept.jpg', 'API path from contract and auth through handoff and schema to a readiness verdict' ); ?>
-					</figure>
-				</div>
-			</div>
-		</section>
-
-		<section class="band fr-trigger-band">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'01',
-					'The problem this service solves',
-					'User interface testing can miss faults between services.',
-					'API testing makes contracts, access rules and downstream effects visible before integration failures reach customers.'
-				);
-				?>
-				<div class="ac-triggers stag reveal">
-					<?php foreach ( $triggers as $item ) : ?>
-						<article>
-							<span class="fr-trigger-mark" aria-hidden="true">
-								<?php echo ow_icon( $item['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							</span>
-							<h3><?php echo esc_html( $item['title'] ); ?></h3>
-							<p><?php echo esc_html( $item['text'] ); ?></p>
-						</article>
-					<?php endforeach; ?>
-				</div>
-			</div>
-		</section>
-
-		<section class="band" id="api-scope">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'02',
-					'What we cover',
-					'Contracts, access and handoffs at the service boundary.',
-					'The service proves contracts, auth and handoffs. Functional Testing remains responsible for journeys above the interface.'
-				);
-				?>
-				<div class="ac-scope stag reveal">
-					<?php foreach ( $scope as $item ) : ?>
-						<article>
-							<span class="ac-card-icon">
-								<?php echo ow_icon( $item['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							</span>
-							<h3><?php echo esc_html( $item['title'] ); ?></h3>
-							<p><?php echo esc_html( $item['text'] ); ?></p>
-							<b><?php echo esc_html( $item['output'] ); ?></b>
-						</article>
-					<?php endforeach; ?>
-				</div>
-				<div class="au-boundary reveal">
-					<span>Where this service stops</span>
-					<p>
-						This service tests APIs and the systems they connect. User journeys belong to
-						<a href="<?php echo ow_home( '/services/functional-regression-testing' ); ?>">Functional Testing</a>. Capacity
-						under an agreed load belongs to
-						<a href="<?php echo ow_home( '/services/performance-load-testing' ); ?>">Performance Testing</a>. Authorised
-						access and residual risk belong to
-						<a href="<?php echo ow_home( '/services/security-penetration-testing' ); ?>">Security Testing</a>.
-					</p>
-				</div>
-			</div>
-		</section>
-
-		<section class="band band--alt">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'03',
-					'How the work runs',
-					'Map the boundary before expanding the collection.',
-					'Each phase has a named owner and an output your engineering team can inspect.'
-				);
-				?>
-				<ol class="ac-delivery">
-					<?php foreach ( $delivery as $i => $item ) : ?>
-						<li class="reveal">
-							<div class="au-delivery-copy">
-								<span><?php echo esc_html( $item['owner'] ); ?></span>
-								<h3><?php echo esc_html( $item['phase'] ); ?></h3>
-								<p><?php echo esc_html( $item['text'] ); ?></p>
-							</div>
-							<div class="au-delivery-output">
-								<span>Output</span>
-								<b><?php echo esc_html( $item['output'] ); ?></b>
-							</div>
-						</li>
-					<?php endforeach; ?>
-				</ol>
-			</div>
-		</section>
-
-		<section class="band">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'04',
-					'Who owns the outcome',
-					'Collections and evidence remain usable by your team.'
-				);
-				?>
-				<div class="au-ownership reveal">
-					<div>
-						<span class="eyebrow">Ownership principle</span>
-						<h3>Your team keeps the contracts, collections and evidence.</h3>
-						<p>
-							We organise the contract, collection, evidence and recommendation so the team that
-							inherits them can repeat tests and investigate failures.
-						</p>
-					</div>
-					<div class="au-ownership-list">
-						<?php foreach ( $ownership as $row ) : ?>
-							<article>
-								<?php echo ow_icon( 'i-shield' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-								<div>
-									<h4><?php echo esc_html( $row[0] ); ?></h4>
-									<p><?php echo esc_html( $row[1] ); ?></p>
-								</div>
-							</article>
-						<?php endforeach; ?>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<section class="band au-proof-band">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'05',
-					'What you keep',
-					'Testable contracts and reproducible failures.',
-					'Generic pass rates do not explain service risk. We provide testable agreements, reusable collections, failure evidence and a clear recommendation.'
-				);
-				?>
-				<div class="au-proof reveal">
-					<article>
-						<strong>Contract</strong>
-						<h3>Agreement made testable</h3>
-						<p>
-							Schemas, examples and expected status written so a later engineer can see what was
-							promised.
-						</p>
-					</article>
-					<article class="is-featured">
-						<div>
-							<strong>Call</strong>
-							<?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<strong>Handoff</strong>
-						</div>
-						<h3>Failures you can replay</h3>
-						<p>
-							Payload, status and downstream effect captured so ownership is clear when a boundary
-							breaks.
-						</p>
-					</article>
-					<article>
-						<strong>Verdict</strong>
-						<h3>Named recommendation</h3>
-						<p>What held, what failed and residual risk at the service boundary.</p>
-					</article>
-				</div>
-			</div>
-		</section>
-
-		<section class="band band--alt">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'06',
-					'Tools on the engagement',
-					'Clients and runners selected for your environment.',
-					'We work with the API, schema and CI tools your engineering team already uses and can own.'
-				);
-				ow_logo_bench(
-					array(
-						array(
-							't'     => 'API clients',
-							'tools' => array(
-								ow_tool( 'postman', 'Postman' ),
-								ow_tool( 'insomnia', 'Insomnia' ),
-								ow_tool( 'bruno', 'Bruno' ),
-								ow_tool( 'hoppscotch', 'Hoppscotch' ),
-								ow_tool( 'swagger', 'Swagger' ),
-							),
-						),
-						array(
-							't'     => 'Contracts and schemas',
-							'tools' => array(
-								ow_tool( 'openapi', 'OpenAPI' ),
-								ow_tool( 'graphql', 'GraphQL' ),
-							),
-						),
-						array(
-							't'     => 'Language runners',
-							'tools' => array(
-								ow_tool( 'pytest', 'pytest' ),
-								ow_tool( 'junit5', 'JUnit' ),
-								ow_tool( 'jest', 'Jest' ),
-								ow_tool( 'k6', 'k6' ),
-							),
-						),
-						array(
-							't'     => 'CI and environments',
-							'tools' => array(
-								ow_tool( 'githubactions', 'GitHub Actions' ),
-								ow_tool( 'jenkins', 'Jenkins' ),
-								ow_tool( 'gitlab', 'GitLab CI' ),
-								ow_tool( 'azuredevops', 'Azure DevOps' ),
-								ow_tool( 'docker', 'Docker' ),
-							),
-						),
-					)
-				);
-				?>
-			</div>
-		</section>
-
-		<section class="band">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'07',
-					'How to start',
-					'Start with the boundary that would cost the most to get wrong.'
-				);
-				?>
-				<div class="au-engage ac-engage reveal">
-					<?php foreach ( $engage as $item ) : ?>
-						<article>
-							<span><?php echo esc_html( $item['label'] ); ?></span>
-							<h3><?php echo esc_html( $item['title'] ); ?></h3>
-							<p><?php echo esc_html( $item['text'] ); ?></p>
-						</article>
-					<?php endforeach; ?>
-				</div>
-			</div>
-		</section>
-
-		<section class="band band--alt">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'08',
-					'Questions before you buy',
-					'Set the contract before the collection grows.'
-				);
-				ow_service_faq( $faq );
-				?>
-			</div>
-		</section>
-
-		<section class="band band--alt2 au-close">
-			<div class="wrap reveal">
-				<div class="fr-finale">
-					<div>
-						<span class="eyebrow">Start with one service</span>
-						<h2>Prove one critical boundary in your environment.</h2>
-						<p>
-							Bring the contract, the collection and the handoff that concerns your team. We
-							will identify the smallest useful slice for proving correctness at the boundary.
-						</p>
-					</div>
-					<div class="fr-close-actions">
-						<a href="<?php echo ow_home( '/contact#pilot' ); ?>" class="btn btn-brand">
-							Start a Pilot Week <?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						</a>
-						<a href="<?php echo ow_home( '/contact#form' ); ?>" class="fr-close-link">
-							Or discuss the current APIs
-						</a>
-					</div>
-				</div>
-			</div>
-		</section>
-	</div>
-<?php
-ow_service_frame_end();
+ow_render_service_buying_page( $p );
 get_footer();

@@ -26,6 +26,7 @@ get_header();
 	get_template_part( 'template-parts/home/engagement' );
 	get_template_part( 'template-parts/home/industries' );
 	get_template_part( 'template-parts/home/proof-quotes' );
+	get_template_part( 'template-parts/home/faq' );
 	get_template_part( 'template-parts/home/finale' );
 	?>
 </main>

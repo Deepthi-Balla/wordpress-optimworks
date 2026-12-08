@@ -289,8 +289,39 @@ html[data-theme="dark"] .ac-page { --ac-mesh-a:radial-gradient(120% 90% at 0% 0%
   left: 0;
   background-image: url('../images/ai-assisted-test-case-generation-background.png');
   background-repeat: no-repeat;
-  background-position: center right;
-  background-size: cover;
+  /* Fit full image height so hero art is not vertically cropped/zoomed by cover. */
+  background-position: right center;
+  background-size: auto 100%;
+}
+.ow-aitc-design-system .ow-scope__boundary {
+  margin-top: 36px;
+  max-width: 920px;
+}
+.ow-aitc-design-system .ow-scope__content .fr-ai-governance,
+.ow-aitc-design-system .ow-scope__content .au-accel {
+  margin-top: 36px;
+}
+.ow-tools__brand img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.ow-tools__brand .flow-bench-own {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
+  font-weight: 700;
+}
+/* Keep tools panels usable when a stage has more than four logos. */
+.ow-tools__panel .ow-tools__tool-list {
+  max-height: 210px;
+  overflow: auto;
+}
+.ow-aitc-design-system .ow-scope__steps {
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
 }
 .ow-aitc-hero.fr-hero::before { display: none; }
 .ow-aitc-hero__inner {

@@ -62,7 +62,7 @@ $ow_quotes = array(
 ?>
 <section class="band" id="proof">
 	<div class="wrap">
-		<div class="mqlbl reveal">Trusted by engineering teams worldwide</div>
+		<div class="mqlbl reveal">Trusted by Engineering Teams Worldwide</div>
 		<div class="mq reveal">
 			<div class="mqt">
 				<?php

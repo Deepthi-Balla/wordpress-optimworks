@@ -3,7 +3,7 @@
 Template Name: Performance Load Testing
 */
 /**
- * Performance & Load Testing — custom Core QA page (not ServiceBuyingPage).
+ * Performance & Load Testing — ServiceBuyingPage via ow_render_service_buying_page.
  *
  * @package OptimWorks
  */
@@ -11,477 +11,252 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$ow_img = get_template_directory_uri() . '/assets/images';
-
-$faq = array(
-	array(
-		'q' => 'How many virtual users will you run?',
-		'a' => 'The profile follows your expected traffic, peak events and agreed thresholds. We do not substitute a generic user count for that profile.',
+$p = array(
+	'crumb'           => 'Performance testing',
+	'kicker'          => 'Core QA Services',
+	'title'           => 'Best AI Performance Testing Services',
+	'heroTitleHtml'   => 'Best AI<br><span>Performance Testing</span><br>Services',
+	'heroDescription' => 'Optimworks provides performance testing services that show how your system behaves under real demand. We run load, stress, and soak tests against thresholds you agree on in advance. Where AI helps, such as drafting workload models and sorting run results, an engineer reviews every output. You get a named recommendation on whether your system is ready for the traffic you expect.',
+	'heroCta'         => 'Talk to an engineer',
+	'ghostCta'        => 'See what this covers',
+	'signalIcon'      => 'i-gauge',
+	'signal'          => array( 'Thresholds agreed', 'Workload-based', 'Evidence returned' ),
+	'lede'            => 'Optimworks provides performance testing services that show how your system behaves under real demand. We run load, stress, and soak tests against thresholds you agree on in advance. Where AI helps, such as drafting workload models and sorting run results, an engineer reviews every output. You get a named recommendation on whether your system is ready for the traffic you expect.',
+	'covers'          => array( 'Load', 'Stress', 'Soak', 'Spike', 'APIs', 'Web' ),
+	'cta'             => 'Talk to an engineer',
+	'scopeId'         => 'performance-scope',
+	'image'           => 'performance-testing-concept.jpg',
+	'imageAlt'        => 'Performance path from baseline and load through stress and soak to a readiness verdict',
+	'heroBg'          => 'performance-load-testing-background.jpg',
+	'triggerTitle'    => 'When You Need Performance Evidence',
+	'triggerText'     => 'Buyers need a realistic workload, agreed thresholds, and proof that links system behavior to capacity limits.',
+	'triggers'        => array(
+		array(
+			'icon'  => 'i-gauge',
+			'title' => 'Expected demand is not modeled',
+			'text'  => 'Campaigns, launches, and seasonal events are planned with no written traffic profile.',
+		),
+		array(
+			'icon'  => 'i-monitor',
+			'title' => 'Quiet environments give misleading results',
+			'text'  => 'Functional checks pass when the system is idle. Real traffic then brings delays, errors, and timeouts.',
+		),
+		array(
+			'icon'  => 'i-compass',
+			'title' => 'Readiness thresholds are not agreed',
+			'text'  => 'Teams argue about slowness with no written limit for response time, errors, or resources.',
+		),
+		array(
+			'icon'  => 'i-users',
+			'title' => 'Earlier runs cannot be repeated',
+			'text'  => 'Scripts, data, configuration, and evidence from past runs are missing, or hard for another engineer to use.',
+		),
 	),
-	array(
-		'q' => 'Can you use the tools we already have?',
-		'a' => 'Yes. We start with the runners, observability and CI you already own when they can produce a reproducible run. A new tool is justified only when the current stack cannot support the agreed profile.',
+	'scopeTitle' => 'What We Cover: Capacity and Stability Under an Agreed Profile',
+	'scopeText'  => 'This service proves whether approved behavior still holds under load. Functional Testing still defines what correct behavior is.',
+	'scope'      => array(
+		array(
+			'icon'   => 'i-compass',
+			'title'  => 'Workload Design',
+			'text'   => 'We model journeys, traffic mix, ramp pattern, peak events, and think time based on how users actually use your product.',
+			'output' => 'workload profile',
+		),
+		array(
+			'icon'   => 'i-gauge',
+			'title'  => 'Thresholds and Baseline',
+			'text'   => 'We agree on response, error, and resource limits before any run starts. A baseline records today\'s behavior, so later runs have something to compare against.',
+			'output' => 'agreed thresholds',
+		),
+		array(
+			'icon'   => 'i-users',
+			'title'  => 'Load Testing',
+			'text'   => 'We apply expected traffic in a controlled way and look for the point where the system starts saturating.',
+			'output' => 'load evidence',
+		),
+		array(
+			'icon'   => 'i-pulse',
+			'title'  => 'Stress and Soak Testing Services',
+			'text'   => 'Our stress and soak testing services push past expected peak to find the breaking point. They then hold sustained load to expose memory leaks, drift, and slow recovery.',
+			'output' => 'Stress and soak results',
+		),
+		array(
+			'icon'   => 'i-cloud',
+			'title'  => 'API and Backend Performance Testing',
+			'text'   => 'API and backend performance testing exercises service boundaries, queues, and data paths below the interface. It shows where backend limits sit, even when the front end looks fine.',
+			'output' => 'backend evidence',
+		),
+		array(
+			'icon'   => 'i-tools',
+			'title'  => 'Performance Bottleneck Analysis',
+			'text'   => 'Performance bottleneck diagnosis ties what we see in the run to a cause. We use graphs, logs, and monitoring data to show what slowed down and where.',
+			'output' => 'bottleneck findings',
+		),
+		array(
+			'icon'   => 'i-shield',
+			'title'  => 'Evidence and Recommendation',
+			'text'   => 'You get graphs, logs, and a plain account of what held, what saturated, and whether the system is ready for the agreed peak.',
+			'output' => 'named recommendation',
+		),
 	),
-	array(
-		'q' => 'Do you test in production?',
-		'a' => 'A representative environment is preferred. When production is the only place the traffic shape is real we agree a controlled window, what will be measured and how the run will be stopped.',
+	'boundaryLabel' => 'Where this service stops',
+	'boundary'      => 'This service exercises approved journeys and APIs under load. Defining correct behavior belongs to <a href="' . ow_home( '/services/functional-regression-testing' ) . '">Functional Testing</a>. Repeatable functional runs belong to <a href="' . ow_home( '/services/test-automation-services' ) . '">Automation Testing</a>.',
+	'spotlight'     => '<div class="fr-callout reveal"><div><h2>What Is Performance and Load Testing?</h2><p>Functional checks tell you if a feature works. Performance testing tells you if it still works when many people use it at once. Each type of run answers a different question.</p></div></div><div class="fr-callout reveal"><div><h2>Peak Traffic Readiness and Capacity Planning</h2><p>The hardest traffic spike is the one you did not rehearse. We help you test the peak you are worried about before it arrives.</p><h3>Peak Traffic Readiness Testing</h3><p>Peak traffic readiness testing proves whether your system can support a launch, a campaign, or a seasonal event. You get a clear yes or no, with the reasons behind it.</p><h3>Scalability and Capacity Testing</h3><p>Scalability and capacity testing shows how far the system can grow before limits appear. You can plan infrastructure and releases with real numbers from your own runs.</p></div></div><div class="fr-callout reveal"><div><h2>Performance Testing in CI/CD</h2><p>Performance problems are cheaper to fix early. Performance testing in CI/CD runs agreed checks inside your pipeline, so a slowdown appears on the build that caused it. Scripts, data, and configuration live in your repository, and results sit beside your other test evidence.</p></div></div>',
+	'deliveryTitle' => 'How the Work Runs',
+	'deliveryText'  => 'Agree on the profile before the first peak run. Each phase has a named owner and an output your engineering team can inspect and replay.',
+	'delivery'      => array(
+		array(
+			'phase'  => 'Profile (performance lead and product)',
+			'owner'  => 'Performance lead and product',
+			'text'   => 'Agree on the journeys, traffic shape, peak events, environments, and the thresholds that will decide readiness.',
+			'output' => 'Workload profile',
+		),
+		array(
+			'phase'  => 'Instrument (performance engineer)',
+			'owner'  => 'Performance engineer',
+			'text'   => 'Prepare scripts, data, monitoring, and stop conditions, so someone who was not in the room can repeat the run.',
+			'output' => 'Runnable configuration',
+		),
+		array(
+			'phase'  => 'Baseline (performance engineer)',
+			'owner'  => 'Performance engineer',
+			'text'   => 'Record current behavior under a known load before the peak profile is applied.',
+			'output' => 'Baseline record',
+		),
+		array(
+			'phase'  => 'Exercise (performance team)',
+			'owner'  => 'Performance team',
+			'text'   => 'Run load, stress, and soak as the profile says. Capture saturation points and recovery as they appear.',
+			'output' => 'Run evidence',
+		),
+		array(
+			'phase'  => 'Recommend (named QA owner)',
+			'owner'  => 'Named QA owner',
+			'text'   => 'Explain what held, what failed, the risk that remains, and whether the agreed peak is supportable.',
+			'output' => 'Readiness recommendation',
+		),
 	),
-	array(
-		'q' => 'How is this different from Functional Testing?',
-		'a' => 'Functional Testing establishes whether behaviour is correct. Performance testing asks whether that behaviour still holds under the agreed load, for the agreed duration, against the agreed thresholds.',
+	'ownershipTitle' => 'What You Receive and Who Owns the Outcome',
+	'ownershipHead'  => 'Your team keeps the inputs and evidence needed to repeat each run.',
+	'ownershipText'  => 'The workload profile, configuration, evidence, and recommendation stay available after handover, so you can compare with later releases.',
+	'ownershipItems' => array(
+		array( 'Workload written first', 'Traffic shape, peak events, and thresholds are agreed before a run starts.' ),
+		array( 'Runs you can replay', 'Configuration, graphs, and logs let another engineer repeat the exercise.' ),
+		array( 'Scripts in your repository', 'Scripts, data and configuration stay in your source control.' ),
+		array( 'A named recommendation', 'You see what held, what saturated, and whether the agreed peak is supportable.' ),
+		array( 'Continuity', 'A named owner on your team can explain the last result and the next peak.' ),
 	),
-	array(
-		'q' => 'What do we receive after a run?',
-		'a' => 'The workload profile, the configuration used, reproducible graphs and logs, the defects or saturation points found and a named recommendation on readiness.',
+	'ownershipIcon' => 'i-shield',
+	'proofTitle'    => 'What You Receive',
+	'proofText'     => 'Your team keeps the inputs and evidence needed to repeat each run.',
+	'proofLeft'     => array(
+		'kicker' => 'Profile',
+		'title'  => 'Workload written first',
+		'text'   => 'Traffic shape, peak events, and thresholds are agreed before a run starts.',
 	),
-	array(
-		'q' => 'Who decides if the system is ready?',
-		'a' => 'Your authorised owner retains the decision. Optimworks provides a named recommendation with the profile, evidence, saturation points and residual risk needed to make that decision.',
+	'proofMid' => array(
+		'from'  => 'Baseline',
+		'to'    => 'Peak',
+		'title' => 'Runs you can replay',
+		'text'  => 'Configuration, graphs, and logs let another engineer repeat the exercise.',
 	),
-);
-
-$scope = array(
-	array(
-		'icon'   => 'i-compass',
-		'title'  => 'Workload design',
-		'text'   => 'Journeys, traffic mix, ramp pattern, peak events and think time modelled from expected product use.',
-		'output' => 'Workload profile',
+	'proofRight' => array(
+		'kicker' => 'Verdict',
+		'title'  => 'A named recommendation',
+		'text'   => 'You see what held, what saturated, and whether the agreed peak is supportable.',
 	),
-	array(
-		'icon'   => 'i-gauge',
-		'title'  => 'Thresholds and baseline',
-		'text'   => 'Response, error and resource limits agreed before a run starts. A baseline captures current behaviour so later runs have a comparison.',
-		'output' => 'Agreed thresholds',
+	'ecoTitle' => 'Tools on the Engagement',
+	'ecoText'  => 'We select runners and monitoring for your environment. We work with the load, monitoring, and CI tools your engineering team already uses and can own.',
+	'tools'    => array(
+		array(
+			't'     => 'Load runners',
+			'tools' => array(
+				ow_tool( 'jmeter', 'JMeter' ),
+				ow_tool( 'k6', 'k6' ),
+				ow_tool( 'gatling', 'Gatling' ),
+				ow_tool( 'locust', 'Locust' ),
+				ow_tool( 'blazemeter', 'BlazeMeter' ),
+			),
+		),
+		array(
+			't'     => 'Observability',
+			'tools' => array(
+				ow_tool( 'grafana', 'Grafana' ),
+				ow_tool( 'prometheus', 'Prometheus' ),
+				ow_tool( 'influxdb', 'InfluxDB' ),
+				ow_tool( 'datadog', 'Datadog' ),
+			),
+		),
+		array(
+			't'     => 'Frontend performance',
+			'tools' => array(
+				ow_tool( 'lighthouse', 'Lighthouse' ),
+				ow_tool( 'chrome', 'Chrome' ),
+				ow_tool( 'firefox', 'Firefox' ),
+				ow_tool( 'edge', 'Edge' ),
+			),
+		),
+		array(
+			't'     => 'CI and environments',
+			'tools' => array(
+				ow_tool( 'githubactions', 'GitHub Actions' ),
+				ow_tool( 'jenkins', 'Jenkins' ),
+				ow_tool( 'gitlab', 'GitLab CI' ),
+				ow_tool( 'azuredevops', 'Azure DevOps' ),
+				ow_tool( 'docker', 'Docker' ),
+				ow_tool( 'kubernetes', 'Kubernetes' ),
+			),
+		),
 	),
-	array(
-		'icon'   => 'i-users',
-		'title'  => 'Load testing',
-		'text'   => 'Expected traffic exercised in a controlled way to identify saturation against the agreed profile.',
-		'output' => 'Load evidence',
+	'extra' => '<div class="fr-callout reveal"><div><h3>JMeter, k6 and Gatling Performance Testing</h3><p>Our JMeter, k6, and Gatling performance testing uses the runner that fits your stack and your team\'s skills. We write scripts your engineers can read, run, and change.</p></div></div>',
+	'engageTitle' => 'How to Start: Performance Testing Outsourcing',
+	'engage'      => array(
+		array(
+			'label' => 'Establish',
+			'title' => 'Pilot Week',
+			'text'  => 'We prove one critical journey under an agreed profile before you commit to a wider performance program.',
+		),
+		array(
+			'label' => 'Build',
+			'title' => 'Embedded performance team',
+			'text'  => 'Our engineers work inside your release cadence and keep the profile, scripts, and evidence current as the product changes.',
+		),
+		array(
+			'label' => 'Operate',
+			'title' => 'Managed performance',
+			'text'  => 'Optimworks runs the agreed tests and reporting. Your team keeps the scripts and the readiness decision.',
+		),
 	),
-	array(
-		'icon'   => 'i-pulse',
-		'title'  => 'Stress and soak',
-		'text'   => 'Beyond expected peak to find the breaking point, then sustained load to expose leaks, drift and recovery behaviour.',
-		'output' => 'Stress and soak results',
+	'faqTitle' => 'Frequently Asked Questions',
+	'faq'      => array(
+		array(
+			'q' => 'What are performance testing services?',
+			'a' => 'They show how your system behaves under real demand. We run load, stress, and soak tests against thresholds you agree in advance. You get a named recommendation on whether the system is ready.',
+		),
+		array(
+			'q' => 'What is the difference between load, stress, and soak testing?',
+			'a' => 'Load testing applies expected traffic. Stress testing pushes past peak to find the breaking point. Soak testing holds sustained load to expose memory leaks and slow recovery.',
+		),
+		array(
+			'q' => 'What is peak traffic readiness testing?',
+			'a' => 'It proves whether your system can support a launch, campaign, or seasonal event. You get a clear yes or no, with the reasons behind it.',
+		),
+		array(
+			'q' => 'What is performance bottleneck analysis?',
+			'a' => 'It ties what we see in a run to a cause. We use graphs, logs, and monitoring data to show what slowed down and where.',
+		),
+		array(
+			'q' => 'Can you run performance tests in our CI/CD pipeline?',
+			'a' => 'Yes. Performance testing in CI/CD runs agreed checks inside your pipeline, so a slowdown shows up on the build that caused it. Scripts and configuration stay in your repository.',
+		),
 	),
-	array(
-		'icon'   => 'i-cloud',
-		'title'  => 'API and backend performance',
-		'text'   => 'Service boundaries, queues and data paths exercised below the interface to locate backend constraints.',
-		'output' => 'Backend evidence',
-	),
-	array(
-		'icon'   => 'i-shield',
-		'title'  => 'Evidence and recommendation',
-		'text'   => 'Graphs, logs and a readable account of what held, what saturated and whether the system is ready for the agreed peak.',
-		'output' => 'Named recommendation',
-	),
-);
-
-$delivery = array(
-	array(
-		'phase'  => 'Profile',
-		'owner'  => 'Performance lead + product',
-		'text'   => 'Agree journeys, traffic shape, peak events, environments and the thresholds that will decide readiness.',
-		'output' => 'Workload profile',
-	),
-	array(
-		'phase'  => 'Instrument',
-		'owner'  => 'Performance engineer',
-		'text'   => 'Prepare scripts, data, monitoring and stop conditions so the run can be repeated by someone who was not in the room.',
-		'output' => 'Runnable configuration',
-	),
-	array(
-		'phase'  => 'Baseline',
-		'owner'  => 'Performance engineer',
-		'text'   => 'Record current behaviour under a known load before the peak profile is applied.',
-		'output' => 'Baseline record',
-	),
-	array(
-		'phase'  => 'Exercise',
-		'owner'  => 'Performance team',
-		'text'   => 'Run load, stress and soak according to the profile. Capture saturation points and recoverability as they appear.',
-		'output' => 'Run evidence',
-	),
-	array(
-		'phase'  => 'Recommend',
-		'owner'  => 'Named QA owner',
-		'text'   => 'Explain what held, what failed, residual risk and whether the agreed peak is supportable.',
-		'output' => 'Readiness recommendation',
-	),
-);
-
-$triggers = array(
-	array(
-		'icon'  => 'i-gauge',
-		'title' => 'Expected demand is not modelled',
-		'text'  => 'Campaigns, launches and seasonal events are planned without a documented traffic profile for the system.',
-	),
-	array(
-		'icon'  => 'i-monitor',
-		'title' => 'Results from quiet environments are misleading',
-		'text'  => 'Functional checks pass in a quiet environment while real traffic produces delay, errors or timeouts.',
-	),
-	array(
-		'icon'  => 'i-compass',
-		'title' => 'Readiness thresholds are not agreed',
-		'text'  => 'Teams argue about slowness without a written response, error or resource limit that the run was meant to prove.',
-	),
-	array(
-		'icon'  => 'i-users',
-		'title' => 'Previous runs cannot be repeated',
-		'text'  => 'Previous scripts, data, configuration and evidence are not available in a form another engineer can use.',
-	),
-);
-
-$ownership = array(
-	array( 'Repository', 'Scripts, data and configuration remain in your source control.' ),
-	array( 'Repeatability', 'A later run uses the same profile, configuration and stop conditions.' ),
-	array( 'Evidence', 'Graphs and logs are readable without the original engineer in the room.' ),
-	array( 'Continuity', 'A named owner on your team can explain the last result and the next peak.' ),
-);
-
-$engage = array(
-	array(
-		'label' => 'Establish',
-		'title' => 'Pilot Week',
-		'text'  => 'Prove one critical journey under an agreed profile before committing to a broader performance programme.',
-	),
-	array(
-		'label' => 'Build',
-		'title' => 'Embedded performance team',
-		'text'  => 'Engineers work inside your release cadence to keep the profile, scripts and evidence current as the product changes.',
-	),
-	array(
-		'label' => 'Operate',
-		'title' => 'Managed performance',
-		'text'  => 'Optimworks operates the agreed runs and reporting while your team retains the scripts and the readiness decision.',
-	),
+	'closeEyebrow' => 'Start with One Journey',
+	'closeTitle'   => 'Prove one critical journey under an agreed profile.',
+	'closeText'    => 'Bring the peak you are worried about, your current environment, and any earlier results. We will identify the smallest useful run for proving readiness.',
+	'closeLink'    => 'Discuss your next peak',
+	'closeCta'     => 'Start a Pilot Week',
+	'closeHref'    => '/contact#pilot',
 );
 
 get_header();
-ow_service_frame_start();
-?>
-	<div class="service-page fr-enterprise au-enterprise ac-page">
-		<section class="fr-hero">
-			<div class="wrap">
-				<nav class="sv-crumb" aria-label="Breadcrumb">
-					<a href="<?php echo ow_home( '/' ); ?>">Home</a>
-					<span>/</span>
-					<a href="<?php echo ow_home( '/services' ); ?>">Services</a>
-					<span>/</span>
-					<strong>Performance testing</strong>
-				</nav>
-				<div class="fr-hgrid fr-hgrid-visual">
-					<div class="fr-hcopy">
-						<div class="kicker an d1">Core QA Services</div>
-						<h1 class="an d2">
-							Performance Testing Services
-						</h1>
-						<div class="fr-ai-signal an d3">
-							<?php echo ow_icon( 'i-gauge' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<span>Thresholds agreed</span>
-							<i aria-hidden="true"></i>
-							<span>Workload based</span>
-							<i aria-hidden="true"></i>
-							<span>Evidence returned</span>
-						</div>
-						<p class="fr-lede an d3">
-							Load, stress and soak runs against agreed thresholds, with a named recommendation
-							on whether the system is ready for expected traffic.
-						</p>
-						<div class="fr-covers an d3" aria-label="Service coverage">
-							<span>Load</span>
-							<span>Stress</span>
-							<span>Soak</span>
-							<span>Spike</span>
-							<span>APIs</span>
-							<span>Web</span>
-						</div>
-						<div class="hero-ctas an d4">
-							<a href="<?php echo ow_home( '/contact#form' ); ?>" class="btn btn-brand">
-								Talk to an engineer <?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							</a>
-							<a href="#performance-scope" class="btn btn-ghost">
-								See what this covers
-							</a>
-						</div>
-					</div>
-					<figure class="fr-hero-art an d3">
-						<?php ow_service_workflow_hero( 'performance-testing-concept.jpg', 'Performance path from baseline and load through stress and soak to a readiness verdict' ); ?>
-					</figure>
-				</div>
-			</div>
-		</section>
-
-		<section class="band fr-trigger-band">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'01',
-					'The problem this service solves',
-					'Functional checks do not show how a system behaves under demand.',
-					'Buyers need a realistic workload, agreed thresholds and evidence that links system behaviour to capacity constraints.'
-				);
-				?>
-				<div class="ac-triggers stag reveal">
-					<?php foreach ( $triggers as $item ) : ?>
-						<article>
-							<span class="fr-trigger-mark" aria-hidden="true">
-								<?php echo ow_icon( $item['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							</span>
-							<h3><?php echo esc_html( $item['title'] ); ?></h3>
-							<p><?php echo esc_html( $item['text'] ); ?></p>
-						</article>
-					<?php endforeach; ?>
-				</div>
-			</div>
-		</section>
-
-		<section class="band" id="performance-scope">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'02',
-					'What we cover',
-					'Capacity and stability under an agreed profile.',
-					'The service proves whether approved behaviour still holds under load. Functional Testing remains responsible for defining correct behaviour.'
-				);
-				?>
-				<div class="ac-scope stag reveal">
-					<?php foreach ( $scope as $item ) : ?>
-						<article>
-							<span class="ac-card-icon">
-								<?php echo ow_icon( $item['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							</span>
-							<h3><?php echo esc_html( $item['title'] ); ?></h3>
-							<p><?php echo esc_html( $item['text'] ); ?></p>
-							<b><?php echo esc_html( $item['output'] ); ?></b>
-						</article>
-					<?php endforeach; ?>
-				</div>
-				<div class="au-boundary reveal">
-					<span>Where this service stops</span>
-					<p>
-						This service exercises approved journeys and APIs under load. Establishing correct
-						behaviour belongs to
-						<a href="<?php echo ow_home( '/services/functional-regression-testing' ); ?>">Functional Testing</a>. Repeatable
-						functional execution belongs to
-						<a href="<?php echo ow_home( '/services/test-automation-services' ); ?>">Automation Testing</a>.
-					</p>
-				</div>
-			</div>
-		</section>
-
-		<section class="band band--alt">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'03',
-					'How the work runs',
-					'Agree the profile before the first peak run.',
-					'Each phase has a named owner and an output your engineering team can inspect and replay.'
-				);
-				?>
-				<ol class="ac-delivery">
-					<?php foreach ( $delivery as $i => $item ) : ?>
-						<li class="reveal">
-							<div class="au-delivery-copy">
-								<span><?php echo esc_html( $item['owner'] ); ?></span>
-								<h3><?php echo esc_html( $item['phase'] ); ?></h3>
-								<p><?php echo esc_html( $item['text'] ); ?></p>
-							</div>
-							<div class="au-delivery-output">
-								<span>Output</span>
-								<b><?php echo esc_html( $item['output'] ); ?></b>
-							</div>
-						</li>
-					<?php endforeach; ?>
-				</ol>
-			</div>
-		</section>
-
-		<section class="band">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'04',
-					'Who owns the outcome',
-					'Repeatable runs support future capacity decisions.'
-				);
-				?>
-				<div class="au-ownership reveal">
-					<div>
-						<span class="eyebrow">Ownership principle</span>
-						<h3>Your team keeps the inputs and evidence needed to repeat each run.</h3>
-						<p>
-							The workload profile, configuration, evidence and recommendation remain available after
-							handover for comparison with later releases.
-						</p>
-					</div>
-					<div class="au-ownership-list">
-						<?php foreach ( $ownership as $row ) : ?>
-							<article>
-								<?php echo ow_icon( 'i-shield' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-								<div>
-									<h4><?php echo esc_html( $row[0] ); ?></h4>
-									<p><?php echo esc_html( $row[1] ); ?></p>
-								</div>
-							</article>
-						<?php endforeach; ?>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<section class="band au-proof-band">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'05',
-					'What a run leaves behind',
-					'A workload, repeatable run and readiness recommendation.',
-					'Generic user counts do not describe your workload. We provide the agreed profile, run configuration, evidence and recommendation.'
-				);
-				?>
-				<div class="au-proof reveal">
-					<article>
-						<strong>Profile</strong>
-						<h3>Workload written first</h3>
-						<p>Traffic shape, peak events and thresholds agreed before a run starts.</p>
-					</article>
-					<article class="is-featured">
-						<div>
-							<strong>Baseline</strong>
-							<?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<strong>Peak</strong>
-						</div>
-						<h3>Runs that can be replayed</h3>
-						<p>Configuration, graphs and logs another engineer can use to repeat the exercise.</p>
-					</article>
-					<article>
-						<strong>Verdict</strong>
-						<h3>Named recommendation</h3>
-						<p>What held, what saturated and whether the agreed peak is supportable.</p>
-					</article>
-				</div>
-			</div>
-		</section>
-
-		<section class="band band--alt">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'06',
-					'Tools on the engagement',
-					'Runners and observability selected for your environment.',
-					'We work with the load, monitoring and CI tools your engineering team already uses and can own.'
-				);
-				ow_logo_bench(
-					array(
-						array(
-							't'     => 'Load runners',
-							'tools' => array(
-								ow_tool( 'jmeter', 'JMeter' ),
-								ow_tool( 'k6', 'k6' ),
-								ow_tool( 'gatling', 'Gatling' ),
-								ow_tool( 'locust', 'Locust' ),
-								ow_tool( 'blazemeter', 'BlazeMeter' ),
-							),
-						),
-						array(
-							't'     => 'Observability',
-							'tools' => array(
-								ow_tool( 'grafana', 'Grafana' ),
-								ow_tool( 'prometheus', 'Prometheus' ),
-								ow_tool( 'influxdb', 'InfluxDB' ),
-								ow_tool( 'datadog', 'Datadog' ),
-							),
-						),
-						array(
-							't'     => 'Frontend performance',
-							'tools' => array(
-								ow_tool( 'lighthouse', 'Lighthouse' ),
-								ow_tool( 'chrome', 'Chrome' ),
-								ow_tool( 'firefox', 'Firefox' ),
-								ow_tool( 'edge', 'Edge' ),
-							),
-						),
-						array(
-							't'     => 'CI and environments',
-							'tools' => array(
-								ow_tool( 'githubactions', 'GitHub Actions' ),
-								ow_tool( 'jenkins', 'Jenkins' ),
-								ow_tool( 'gitlab', 'GitLab CI' ),
-								ow_tool( 'azuredevops', 'Azure DevOps' ),
-								ow_tool( 'docker', 'Docker' ),
-								ow_tool( 'kubernetes', 'Kubernetes' ),
-							),
-						),
-					)
-				);
-				?>
-			</div>
-		</section>
-
-		<section class="band">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'07',
-					'How to start',
-					'Start with the expected peak.'
-				);
-				?>
-				<div class="au-engage ac-engage reveal">
-					<?php foreach ( $engage as $item ) : ?>
-						<article>
-							<span><?php echo esc_html( $item['label'] ); ?></span>
-							<h3><?php echo esc_html( $item['title'] ); ?></h3>
-							<p><?php echo esc_html( $item['text'] ); ?></p>
-						</article>
-					<?php endforeach; ?>
-				</div>
-			</div>
-		</section>
-
-		<section class="band band--alt">
-			<div class="wrap">
-				<?php
-				ow_flow_head(
-					'08',
-					'Questions before you buy',
-					'Set the profile before the first run.'
-				);
-				ow_service_faq( $faq );
-				?>
-			</div>
-		</section>
-
-		<section class="band band--alt2 au-close">
-			<div class="wrap reveal">
-				<div class="fr-finale">
-					<div>
-						<span class="eyebrow">Start with one journey</span>
-						<h2>Prove one critical journey under an agreed profile.</h2>
-						<p>
-							Bring the peak you are worried about, the current environment and any previous
-							results. We will identify the smallest useful run for proving readiness.
-						</p>
-					</div>
-					<div class="fr-close-actions">
-						<a href="<?php echo ow_home( '/contact#pilot' ); ?>" class="btn btn-brand">
-							Start a Pilot Week <?php echo ow_icon( 'i-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						</a>
-						<a href="<?php echo ow_home( '/contact#form' ); ?>" class="fr-close-link">
-							Or discuss the next peak
-						</a>
-					</div>
-				</div>
-			</div>
-		</section>
-	</div>
-<?php
-ow_service_frame_end();
+ow_render_service_buying_page( $p );
 get_footer();

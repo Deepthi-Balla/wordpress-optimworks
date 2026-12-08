@@ -54,7 +54,7 @@ function ow_seo_data() {
 			),
 		),
 		'ai-assisted-test-case-generation' => array(
-			'h1'               => 'AI Test Case Generation Services',
+			'h1'               => 'Best AI Test Case Generation Services',
 			'meta_title'       => 'AI Test Case Generation Services | Optimworks',
 			'meta_description' => 'AI test case generation services by Optimworks: TestsBuddi drafts cases from Jira and requirements, engineers review and approve. Start a free pilot week.',
 			'keywords'         => array(
@@ -86,7 +86,7 @@ function ow_seo_data() {
 			),
 		),
 		'predictive-risk-defect-intelligence' => array(
-			'h1'               => 'Risk-Based Testing Services & Defect Prediction',
+			'h1'               => 'AI Risk-Based Testing Services',
 			'meta_title'       => 'Risk-Based Testing Services & Defect Prediction',
 			'meta_description' => 'Risk-based testing services that rank test effort by defect history, change and business impact. Engineer-signed risk register. Try a free pilot week.',
 			'keywords'         => array(
@@ -102,7 +102,7 @@ function ow_seo_data() {
 			),
 		),
 		'visual-ai-ui-regression-testing' => array(
-			'h1'               => 'Visual Regression Testing Services Against Approved Baselines',
+			'h1'               => 'Automated Visual Regression Testing Services',
 			'meta_title'       => 'Visual Regression Testing Services | UI Diff Review',
 			'meta_description' => 'Visual regression testing services with approved baselines, multi-viewport capture and engineer-reviewed diffs in your CI. Start a free pilot week.',
 			'keywords'         => array(
@@ -118,7 +118,7 @@ function ow_seo_data() {
 			),
 		),
 		'test-impact-analysis' => array(
-			'h1'               => 'Test Impact Analysis Services',
+			'h1'               => 'AI Test Impact Analysis Services',
 			'meta_title'       => 'Test Impact Analysis Services | Change-Based Testing',
 			'meta_description' => 'Test impact analysis services that map code changes to the right tests, cut CI runtime and keep every skip documented. Try a free pilot week today.',
 			'keywords'         => array(
@@ -134,7 +134,7 @@ function ow_seo_data() {
 			),
 		),
 		'chaos-resilience-engineering' => array(
-			'h1'               => 'Chaos and Resilience Engineering Testing Services',
+			'h1'               => 'Chaos Engineering & Resilience Testing',
 			'meta_title'       => 'Chaos Engineering Services | Resilience Testing',
 			'meta_description' => 'Chaos engineering services with agreed faults, defined halt conditions and recovery evidence in a controlled environment. Start a free pilot week today.',
 			'keywords'         => array(
@@ -182,7 +182,7 @@ function ow_seo_data() {
 			),
 		),
 		'ai-agent-testing' => array(
-			'h1'               => 'AI Agent Testing Services',
+			'h1'               => 'Best AI Agent Testing Services',
 			'meta_title'       => 'AI Agent Testing Services | Agentic AI Evaluation',
 			'meta_description' => 'AI agent testing services for task completion, tool use, retries and halt conditions, with replayable traces. Start a free pilot week with an engineer.',
 			'keywords'         => array(
@@ -198,7 +198,7 @@ function ow_seo_data() {
 			),
 		),
 		'prompt-hallucination-testing' => array(
-			'h1'               => 'Professional AI Hallucination Testing Services',
+			'h1'               => 'AI Hallucination Testing Services',
 			'meta_title'       => 'AI Hallucination Testing Services | Grounding QA',
 			'meta_description' => 'AI hallucination testing services: responses checked against named sources, prompt variations, refusals and traces. Start a free pilot week.',
 			'keywords'         => array(
@@ -230,7 +230,7 @@ function ow_seo_data() {
 			),
 		),
 		'functional-regression-testing' => array(
-			'h1'               => 'Functional Testing Services for Critical Release Journeys',
+			'h1'               => 'Functional & Regression Testing Services',
 			'meta_title'       => 'Functional Testing Services | Regression & UAT Support',
 			'meta_description' => 'Functional testing services covering integration, regression and UAT support, with traceable evidence and a QA release recommendation. Free pilot week.',
 			'keywords'         => array(
@@ -246,7 +246,7 @@ function ow_seo_data() {
 			),
 		),
 		'test-automation-services' => array(
-			'h1'               => 'Test Automation Services That Survive Product Change',
+			'h1'               => 'Best AI Automation Testing Services',
 			'meta_title'       => 'Test Automation Services | Selenium, Playwright & CI',
 			'meta_description' => 'Test automation services for web, mobile, desktop and API in your own repository, with CI gates and failure evidence. Start a free pilot week today.',
 			'keywords'         => array(
@@ -278,7 +278,7 @@ function ow_seo_data() {
 			),
 		),
 		'performance-load-testing' => array(
-			'h1'               => 'Performance Testing Services',
+			'h1'               => 'Best AI Performance Testing Services',
 			'meta_title'       => 'Performance Testing Services | Load, Stress & Soak',
 			'meta_description' => 'Performance testing services with load, stress and soak runs against agreed thresholds, plus a named readiness recommendation. Start a free pilot week.',
 			'keywords'         => array(
@@ -310,7 +310,7 @@ function ow_seo_data() {
 			),
 		),
 		'security-penetration-testing' => array(
-			'h1'               => 'Application Security Testing Services',
+			'h1'               => 'Best Security Testing Services',
 			'meta_title'       => 'Application Security Testing Services | Optimworks',
 			'meta_description' => 'Application security testing services within a written scope: access control, session and configuration checks with reproducible findings. Free pilot week.',
 			'keywords'         => array(
@@ -342,7 +342,7 @@ function ow_seo_data() {
 			),
 		),
 		'agile-continuous-testing' => array(
-			'h1'               => 'Agile and Continuous Testing services',
+			'h1'               => 'Agile and Continuous Testing Services',
 			'meta_title'       => 'Agile and Continuous Testing services | Optimworks',
 			'meta_description' => 'Integrate agile and continuous testing into every sprint with risk-based QA, faster feedback, visible test coverage, and reliable release decisions.',
 			'keywords'         => array(
@@ -358,7 +358,7 @@ function ow_seo_data() {
 			),
 		),
 		'etl-data-pipeline-testing' => array(
-			'h1'               => 'Data Pipeline Testing Services',
+			'h1'               => 'Best AI Data Pipeline Testing Services',
 			'meta_title'       => 'Data Pipeline Testing Services | ETL Validation',
 			'meta_description' => 'Data pipeline testing services for batch and streaming ETL: contracts, transformations and reconciliation with signed samples. Start a free pilot week.',
 			'keywords'         => array(
@@ -374,7 +374,7 @@ function ow_seo_data() {
 			),
 		),
 		'ai-model-data-quality-testing' => array(
-			'h1'               => 'AI Model Data Quality Testing',
+			'h1'               => 'AI & Data Quality Testing Services',
 			'meta_title'       => 'AI Model & Data Quality Testing | Drift and Leakage',
 			'meta_description' => 'AI model data quality testing for training and inference data: drift, leakage, quality checks and coverage gaps for release decisions. Free pilot week.',
 			'keywords'         => array(
@@ -390,7 +390,7 @@ function ow_seo_data() {
 			),
 		),
 		'test-data-management' => array(
-			'h1'               => 'Test Data Management Services',
+			'h1'               => 'Best AI Test Data Management Services',
 			'meta_title'       => 'Test Data Management Services | Masking & Synthetic',
 			'meta_description' => 'Test data management services: masked, synthetic and subset data that protects sensitive information and keeps relationships intact. Free pilot week.',
 			'keywords'         => array(
@@ -454,7 +454,7 @@ function ow_seo_data() {
 			),
 		),
 		'ai-qa-readiness-assessment' => array(
-			'h1'               => 'AI in software testing assessment',
+			'h1'               => 'AI in Software Testing Assessment',
 			'meta_title'       => 'AI QA Readiness Assessment | AI in Testing Roadmap',
 			'meta_description' => 'AI QA readiness assessment: see where AI can speed up testing, where human review must stay, and get a funded roadmap for your next decision. Talk to us.',
 			'keywords'         => array(
@@ -534,7 +534,7 @@ function ow_seo_data() {
 			),
 		),
 		'financial-services' => array(
-			'h1'               => 'Software Testing Services for Financial Industry',
+			'h1'               => 'Software Testing Services for the Financial Industry',
 			'meta_title'       => 'Financial Services Software Testing | Payments QA',
 			'meta_description' => 'Financial services software testing for payments, portfolios, reporting and APIs, with traceable evidence and a release recommendation. Free pilot week.',
 			'keywords'         => array(
@@ -566,7 +566,7 @@ function ow_seo_data() {
 			),
 		),
 		'ecommerce-retail' => array(
-			'h1'               => 'eCommerce Testing Services',
+			'h1'               => 'Ecommerce Software Testing Services',
 			'meta_title'       => 'eCommerce Testing Services | Checkout & Retail QA',
 			'meta_description' => 'eCommerce testing services for catalogue, cart, checkout, payments and promotions, with peak-season performance checks. Start a free pilot week today.',
 			'keywords'         => array(
@@ -598,7 +598,7 @@ function ow_seo_data() {
 			),
 		),
 		'education' => array(
-			'h1'               => 'Software Testing Services for Education industry',
+			'h1'               => 'Software Testing Services for the Education Industry',
 			'meta_title'       => 'Education Software Testing Services | LMS & eLearning',
 			'meta_description' => 'Education software testing services for learning platforms: enrolment, access, content, assessments and accessibility. Start a free pilot week with us.',
 			'keywords'         => array(

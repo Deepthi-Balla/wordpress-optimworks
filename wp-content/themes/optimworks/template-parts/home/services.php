@@ -44,7 +44,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 			<div class="scard">
 				<span class="snum">03</span>
 				<h3>Core QA and Test Automation Services</h3>
-				<p>Functional, regression, performance, and test automation services form the base of every engagement. We build automation in tools such as Selenium, Playwright, Cucumber, and Appium. Regression is guided by risk, so effort goes where defects actually escape.</p>
+				<p>Functional, regression, performance, and test automation services form the base of every engagement. We build automation in tools such as Selenium, Playwright, Cucumber, and Appium. Regression is guided by risk, so effort goes where defects actually escape. Our API testing services check contracts, data flows, and integrations across cloud and security layers. They catch the failures that a clean user interface can hide. Our mobile app testing services cover Android and iOS, across the device and OS mix your users actually carry. Accessibility checks are part of the scope.</p>
 				<div class="chips">
 					<span class="chip">Functional and Regression Testing</span>
 					<span class="chip">Test Automation Services</span>

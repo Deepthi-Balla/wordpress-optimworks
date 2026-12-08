@@ -32,9 +32,5 @@ if ( ! $p ) :
 	return;
 endif;
 
-if ( 'ai-assisted-test-case-generation' === $slug && function_exists( 'ow_render_ai_case_experience' ) ) {
-	ow_render_ai_case_experience( $p );
-} else {
-	ow_render_service_buying_page( $p );
-}
+ow_render_service_buying_page( $p );
 get_footer();

@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 			<div class="reveal">
 				<span class="eyebrow">How AI software testing works</span>
 				<h2 class="qj-title">
-					Models Accelerate,
+					How AI Software Testing Works: Models Accelerate,
 					<br />
 					<em>a Person Signs</em>
 				</h2>
